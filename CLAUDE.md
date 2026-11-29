@@ -331,6 +331,13 @@ Tanggal acuan: 2026-11-29. Papan lengkap: `docs/WORKPLAN.md`.
   Rujukan Boxology [50]–[52] diverifikasi. Teks pengganti Google Doc: `docs/paper/revisi/REVISI_MAKALAH_29NOV.md`, **sudah diterapkan**
   lewat Claude in Chrome (C1–C9, D1–D9, Gambar 30; diff teks = rencana persis); sisa sampul & banner header (gambar). pytest 445 lolos
   (2 tes beranda baru); `dist/kagami_code.zip` dibangun ulang (90 file); zip juri dibangun ulang sesudah PDF final diekspor.
+- **Gambar 10 diperdalam (D-189, 2026-11-30):** tujuh lapis = langkah kode (fitur → praproses → CV α / 300 pohon → Σ M0–M3 → horizon →
+  subset origin → metrik & uji).
+- **Gambar 10 jaringan Task 4 (D-188, 2026-11-29):** 3.3.4: 16 fitur → M0–M3 → ramalan h 4/8 → evaluasi (`make_figure_task4_network.py`);
+  Gambar 10–30 lama → 11–31 (makalah kini 31 gambar). Task 2 & 3 sengaja tanpa diagram jaringan (bukan model input–bobot–keluaran).
+- **Gambar 8 Sankey & Gambar 9 jaringan LP (D-187, 2026-11-29):** Gambar 8 = Sankey penggerak → jalur paparan → komoditas
+  (`make_figure_eksposur.py`), Gambar 9 = proyeksi lokal sebagai jaringan input (22 regresor) → bobot β(h)/ω(h) → 13 keluaran Σ y⁽ʰ⁾
+  (`make_figure_lp_network.py`); menggantikan versi editor lain (jaringan komputasi Task 1–3, rincian Task 4); nomor gambar tetap 1–30.
 - **Gambar 28 use case direvisi (D-185, 2026-11-29):** hitam-putih, empat aktor (Analis TPID, Masyarakat & jurnalis, Peneliti, Pengelola;
   tanpa juri), 11 use case fungsional + «include» (pilih komoditas & wilayah, batas Rupiah, kualitas data) & «extend» (rentang 95%,
   rincian episode); paragraf aktor 5.7 & keterangan di Google Doc diperbarui.
@@ -1750,6 +1757,9 @@ hipotesis benar. D-172: kalimat app tanpa titik koma (pecah jadi dua kalimat); t
 | D-118 | LP cepat: bagian desain tanpa horizon dibangun sekali, numpy per horizon; hasil identik; `national_profiles` ± 6 dtk | FINAL (teknis) |
 | D-119 | `ols_cluster` membuang baris dengan grup kosong (NaT/NaN) alih-alih crash (regresi D-118) | FINAL (teknis) |
 | D-186 | Jawaban pertanyaan pemandu seragam (findings teks + bug angka, beranda dari `variance_decomposition`), studi kasus pelemahan Mei–Juli 2026 (makalah), zip memuat PDF final bukan draf LaTeX, rujukan Boxology diverifikasi | FINAL |
+| D-189 | Gambar 10 Task 4 diperdalam menjadi tujuh lapis langkah kode (praproses, CV α, ansambel pohon, subset origin, uji) | FINAL |
+| D-188 | Gambar 10 baru (3.3.4): model prediksi Task 4 sebagai jaringan fitur → M0–M3 → ramalan → evaluasi; Gambar 10–30 lama jadi 11–31 | FINAL |
+| D-187 | Gambar 8 diagram Sankey eksposur, Gambar 9 proyeksi lokal sebagai jaringan input–bobot–keluaran; gambar rincian Task 4 dilepas | FINAL |
 | D-185 | Gambar 28 use case: empat aktor tanpa juri, use case fungsional, «include»/«extend», hitam-putih; paragraf aktor 5.7 diperbarui | FINAL |
 | D-184 | Gambar 8 jaringan eksposur digambar ulang polos ala diagram jaringan (4 lapis, 337 seri provinsi), keterangan diperbarui | FINAL |
 | D-183 | Makalah Google Docs: angka diselaraskan (42 artefak, 443 tes), kata yang terdengar galat/belum selesai ditulis ulang, uji bersama TPID tidak dicantumkan, aktor + diagram use case Gambar 28 | FINAL |

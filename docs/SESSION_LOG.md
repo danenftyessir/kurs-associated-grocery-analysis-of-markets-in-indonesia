@@ -9,6 +9,17 @@ diubah, yang belum selesai/diblokir. Pesan ke anggota lain (artefak terbit, perm
 
 ## Danen
 
+### 2026-11-30 — Danen: WP-33 ✅ (Gambar 10 diperdalam, D-189)
+- `make_figure_task4_network.py` → tujuh lapis langkah kode; gambar & keterangan Gambar 10 di Google Doc diganti (dicek lewat mobilebasic).
+
+### 2026-11-29 — Danen: WP-33 ✅ (Gambar 10 jaringan Task 4, D-188)
+- Baru `make_figure_task4_network.py` → `figures/jaringan_task4.png`; Google Doc: Gambar 10–30 → 11–31 (regex `Gambar N\b` menurun), Gambar 10
+  + kalimat pengantar di 3.3.4. Task 1 tetap satu lapis bobot; Task 2 & 3 tidak dibuatkan diagram jaringan. Diff teks lain 0.
+
+### 2026-11-29 — Danen: WP-33 ✅ (Gambar 8 Sankey & Gambar 9 jaringan LP, D-187)
+- `make_figure_eksposur.py` → Sankey (16 pita); baru `make_figure_lp_network.py` → `figures/jaringan_lp.png` (22 input → 13 keluaran Σ).
+- Google Doc: Gambar 8 & 9 versi editor lain diganti atas pilihan Danen, teks 3.3 & 3.3.4 disesuaikan, nomor gambar tetap; diff lain 0.
+
 ### 2026-11-29 — Danen: WP-31/32/33 ✅ (audit makalah, pertanyaan pemandu seragam, studi kasus 2026, D-186)
 - Makalah Google Docs dibaca penuh (mobilebasic) dan angkanya dicocokkan dengan artefak: abstrak, Tabel 13–19, 23, 25 cocok; koreksi kecil:
   "rupiah melemah 35%" (kurs +35,4%, nilai rupiah −26,2%), pembulatan ganda M0/M1 gula 0,84 & minyak goreng 0,88, H5 input impor 1,11,
