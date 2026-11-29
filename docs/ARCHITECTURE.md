@@ -65,7 +65,8 @@ app/                Home.py (router st.navigation, D-170/D-171/D-173/D-175) + pa
 tests/              config · loaders · stats · weekly · drivers · panel · local_projection · power · event_study · qa · robustness · heterogeneity · planted · forecast_eval · regimes · asymmetry · calibration · reference · deviations · inference · response · clustering · task2 · association · forecast · synthetic · app_data · package · task1 · runtime · notebooks · viz · app · wiring · claude_md · handoff · docs_sync · drive · download · tracking · direction · direction_tuned · neural · paper
 docs/               dokumen ini + NOTEBOOKS, WORKPLAN, METHODS, DATASETS, DECISIONS, OPEN_ISSUES, PREREGISTRATION, SESSION_LOG,
                     PEMBAGIAN_TUGAS, HANDOFF + handoff/ (satu file per serah-terima)
-  paper/            makalah lomba (WP-33, D-177): kagami_makalah.tex/.pdf, figures/ (dibuat scripts/make_figures.py dari artefak,
+  paper/            makalah lomba (WP-33, D-177, D-186): PDF final ekspor Google Docs (KAGAMI_Data_Mining_INDONERIS_2026.pdf, ikut zip),
+                    draf LaTeX kagami_makalah.tex/.pdf (arsip, tidak ikut zip), revisi/ (catatan kerja, tidak ikut zip), figures/ (dibuat scripts/make_figures.py dari artefak,
                     scripts/capture_app.py dari app), RUJUKAN.md (verifikasi rujukan, U12), NASKAH_VIDEO.md
   audit/            laporan audit & eksperimen bertanggal (catatan sejarah); teks .md ikut zip juri (D-176)
 ```

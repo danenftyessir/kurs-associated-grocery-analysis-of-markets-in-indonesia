@@ -70,6 +70,17 @@ Kajian pustaka makalah bersifat tematik, bukan tinjauan sistematis (tanpa protok
 | widarjono2023 | Widarjono dkk. (2023), BMEB 26(1) 105–124 | DOI 10.59091/1410-8046.2047 | – |
 | worldbank2026 | World Bank, Pink Sheet rilis 3 Nov 2026 | halaman resmi | sumber data, CC BY 4.0 |
 
+### 1a. Tambahan pada makalah versi Google Docs (diverifikasi 2026-11-29, D-186)
+
+Makalah yang dikumpulkan (Google Docs, penomoran IEEE [1]–[59]) memuat tiga rujukan notasi arsitektur Boxology untuk Gambar 5 yang
+tidak ada di `kagami_makalah.tex`. Ketiganya dicocokkan dengan sumber resmi sebelum makalah diekspor.
+
+| No. | Rujukan | Cara verifikasi | Catatan |
+|---|---|---|---|
+| [50] | van Bekkum, de Boer, van Harmelen, Meyer-Vitali & ten Teije (2021), Applied Intelligence 51, 6528–6546 | DOI 10.1007/s10489-021-02394-3 (Crossref) | judul di Crossref tanpa subjudul "a taxonomy, patterns and use cases" |
+| [51] | Ekaputra, Prock & Kiesling (2025), "Towards supporting AI system engineering with an extended boxology notation", CEUR Workshop Proceedings | OpenAlex (judul, penulis, tahun, CEUR) | tanpa DOI; nama lokakarya KG-STAR @ ESWC 2025 tidak dapat dicek di dblp (halaman pemeriksaan bot) |
+| [52] | Bendler, Chudasama, Forghani, Iglesias, Purohit, Roney, ten Teije, van Harmelen & Vidal (2026), "Tool4Boxology", The Semantic Web (ESWC 2026), LNCS, 191–211 | DOI 10.1007/978-3-032-25159-6_11 (Crossref) | nomor volume LNCS tidak tercantum di Crossref |
+
 ## 2. Rujukan proposal yang tidak dikutip
 
 | Rujukan | Alasan |

@@ -1,7 +1,13 @@
-"""Gambar jaringan eksposur kurs (Bab 3.3 makalah) dari tabel referensi KAGAMI. Tidak ada estimasi baru.
+"""Gambar jaringan eksposur kurs (Gambar 8 makalah versi Google Doc, Bab 3.3) dari tabel referensi KAGAMI. Tidak ada estimasi baru.
 
-Masukan: `configs/commodities.yaml` (jalur eksposur, padanan Pink Sheet & bobot pakan) dan `data/reference/exposure.csv`
-(rasio impor langsung, keluaran WP-07). Keluaran: `docs/paper/figures/jaringan_eksposur.png` (300 dpi) dan `.pdf`.
+Gaya polos ala diagram jaringan saraf: empat lapis simpul lingkaran seragam dan garis hitam tipis.
+Lapis 1 penggerak mentah (JISDOR, Brent, enam seri Pink Sheet USD) -> lapis 2 penggerak dalam model (Δe, Δe⁺, Δe⁻,
+harga dunia dalam rupiah w, Δ Brent) -> lapis 3 sepuluh komoditas menurut jalur paparan -> lapis 4 seri provinsi yang layak.
+
+Masukan: `configs/commodities.yaml` (jalur paparan, padanan Pink Sheet & bobot pakan), `data/reference/exposure.csv`
+(rasio impor langsung), `data/reference/province_hex.csv` & `region_crosswalk.csv` (nama & wilayah provinsi),
+`results/stage0/eligibility.csv` (seri layak; cabai rawit 31 provinsi).
+Keluaran: `docs/paper/figures/jaringan_eksposur.png` (300 dpi) dan `.pdf`.
 
 Jalankan dari root project:  python docs/paper/scripts/make_figure_eksposur.py
 """
@@ -17,21 +23,24 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "docs" / "paper" / "figures"
-DARK, GREY, LIGHT = "#2c2c2a", "#5f5e5a", "#b4b2ab"
-PATH_COLORS = {"direct_import": "#2a78d6", "imported_input": "#eb6834", "export_parity": "#1baf7a", "domestic": "#898781"}
-PATH_NAMES = {"direct_import": "Impor langsung", "imported_input": "Input impor (pakan)",
-              "export_parity": "Paritas ekspor", "domestic": "Domestik (kontrol)"}
+INK, GREY, FILL = "#222222", "#6b6b6b", "#cfe3ef"
 NAMES = {"bawang_putih": "Bawang putih", "gula_pasir": "Gula pasir", "daging_sapi": "Daging sapi", "beras": "Beras",
          "daging_ayam": "Daging ayam", "telur_ayam": "Telur ayam", "minyak_goreng": "Minyak goreng",
          "bawang_merah": "Bawang merah", "cabai_merah": "Cabai merah", "cabai_rawit": "Cabai rawit"}
-WORLD_NAMES = {"Sugar, world": "Gula dunia", "Beef": "Daging sapi dunia", "Rice, Thai 5%": "Beras Thai 5%",
-               "Maize": "Jagung", "Soybean meal": "Bungkil kedelai", "Palm oil": "Minyak sawit"}
+PATH_NAMES = {"direct_import": "impor langsung", "imported_input": "input impor (pakan)",
+              "export_parity": "paritas ekspor", "domestic": "domestik (kontrol)"}
+# seri Pink Sheet -> (label simpul mentah, kunci simpul w)
+WORLD = {"Sugar, world": ("Gula dunia", "w_gula"), "Beef": ("Daging sapi dunia", "w_sapi"),
+         "Rice, Thai 5%": ("Beras Thai 5%", "w_beras"), "Maize": ("Jagung", "w_pakan"),
+         "Soybean meal": ("Bungkil kedelai", "w_pakan"), "Palm oil": ("Minyak sawit", "w_sawit")}
+W_LABELS = {"w_gula": "w gula", "w_sapi": "w daging sapi", "w_beras": "w beras", "w_pakan": "w pakan",
+            "w_sawit": "w minyak sawit"}
+PROV_FULL = {"Bkl": "Bengkulu", "Lpg": "Lampung", "Gtlo": "Gorontalo"}
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "text.color": DARK, "pdf.fonttype": 42,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.5, "text.color": INK, "pdf.fonttype": 42,
                      "savefig.bbox": "tight", "savefig.pad_inches": 0.03})
 
 
@@ -39,111 +48,132 @@ def _num(v: float) -> str:
     return f"{v:.2f}".replace(".", ",")
 
 
-def _box(ax, x, y, text, w, h, face, edge, weight="normal", size=7.3, color=DARK):
-    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.18",
-                                fc=face, ec=edge, lw=0.9, zorder=3))
-    ax.text(x, y, text, ha="center", va="center", fontsize=size, fontweight=weight, color=color, zorder=4)
+def _spread(n: int, top: float, bot: float) -> list[float]:
+    return [top - i * (top - bot) / (n - 1) for i in range(n)] if n > 1 else [(top + bot) / 2]
+
+
+def _node(ax, x, y, r=0.075):
+    ax.add_patch(plt.Circle((x, y), r, fc=FILL, ec=INK, lw=0.55, zorder=4))
+
+
+def _edge(ax, a, b, lw=0.45, color=INK, alpha=0.85, ls="-", z=2):
+    ax.plot([a[0], b[0]], [a[1], b[1]], color=color, lw=lw, alpha=alpha, ls=ls, zorder=z, solid_capstyle="round")
 
 
 def main() -> None:
     com = yaml.safe_load((ROOT / "configs" / "commodities.yaml").read_text(encoding="utf-8"))
     exp = pd.read_csv(ROOT / "data" / "reference" / "exposure.csv").set_index("commodity")
+    hexes = pd.read_csv(ROOT / "data" / "reference" / "province_hex.csv").set_index("province_id")
+    regions = pd.read_csv(ROOT / "data" / "reference" / "region_crosswalk.csv").set_index("province_id")["region"]
+    elig = pd.read_csv(ROOT / "results" / "stage0" / "eligibility.csv")
+    elig = elig[elig["eligible"].astype(bool)]
     order = list(NAMES)
-    # posisi tegak komoditas: kelompok jalur dipisah celah
-    ys, y = {}, 10.0
-    prev = None
+    top, bot = 5.05, 0.25
+    XA, XB, XC, XD = 0.95, 2.2, 3.55, 5.0
+
+    # lapis 3: komoditas berkelompok menurut jalur, label jalur di celah antarkelompok
+    ys, group_y, y, prev = {}, {}, top - 0.2, None
     for c in order:
         path = com[c]["exposure_path"]
-        if prev is not None and path != prev:
-            y -= 0.45
+        if path != prev:
+            if prev is not None:
+                y -= 0.1
+            group_y[path] = y
+            y -= 0.5
         ys[c] = y
-        y -= 1.0
+        y -= 0.42
         prev = path
-    world = []
-    for c in order:
-        for s in com[c]["pinksheet"]:
-            if s not in world:
-                world.append(s)
-    # harga dunia di samping komoditas pertama yang memakainya; pakan: jagung & bungkil di antara ayam & telur
-    wy = {"Sugar, world": ys["gula_pasir"], "Beef": ys["daging_sapi"], "Rice, Thai 5%": ys["beras"],
-          "Maize": ys["daging_ayam"] + 0.15, "Soybean meal": ys["telur_ayam"] - 0.15, "Palm oil": ys["minyak_goreng"]}
+    scale = (ys[order[0]] - bot) / (ys[order[0]] - min(ys.values()))
+    ys = {c: ys[order[0]] - (ys[order[0]] - v) * scale for c, v in ys.items()}
+    group_y = {p: ys[order[0]] - (ys[order[0]] - v) * scale for p, v in group_y.items()}
 
-    fig, ax = plt.subplots(figsize=(6.3, 4.0))
-    ax.set_xlim(-0.2, 11.75)
-    ax.set_ylim(min(ys.values()) - 1.75, 11.7)
+    # lapis 1 & 2
+    a_keys = ["jisdor", "Sugar, world", "Beef", "Rice, Thai 5%", "Maize", "Soybean meal", "Palm oil", "brent"]
+    a_lab = {"jisdor": "Kurs JISDOR (Rp/USD)", "brent": "Minyak Brent (kontrol)"} | {k: v[0] for k, v in WORLD.items()}
+    ya = dict(zip(a_keys, _spread(len(a_keys), top - 0.15, bot + 0.1)))
+    b_keys = ["de", "de_pos", "de_neg", "w_gula", "w_sapi", "w_beras", "w_pakan", "w_sawit", "db"]
+    b_lab = {"de": "Δe", "de_pos": "Δe⁺", "de_neg": "Δe⁻", "db": "Δ Brent"} | W_LABELS
+    yb = dict(zip(b_keys, _spread(len(b_keys), top - 0.15, bot + 0.1)))
+    # lapis 4: provinsi menurut id (barat ke timur)
+    pids = list(hexes.index)
+    yd = dict(zip(pids, _spread(len(pids), top - 0.05, bot - 0.05)))
+
+    fig, ax = plt.subplots(figsize=(6.3, 5.5))
+    ax.set_xlim(-0.55, 6.55)
+    ax.set_ylim(-0.55, 5.6)
     ax.axis("off")
-    XK, XW, XC = 0.95, 4.3, 7.85             # kolom: kurs, harga dunia dalam rupiah, komoditas eceran
-    WK, WW, WC, H = 1.95, 2.4, 2.2, 0.66
-    yk = 10.45
+    nl = chr(10)
+    for x, t in ((XA, f"Penggerak{nl}mentah"), (XB, f"Penggerak{nl}dalam model"), (XC, f"Komoditas{nl}(nasional)"),
+                 (XD, f"Seri{nl}provinsi")):
+        ax.text(x, 5.45, t, ha="center", va="center", fontsize=6.8, fontweight="bold", linespacing=1.1)
 
-    for x, t in ((XK, "Penggerak"), (XW, "Harga dunia × kurs (w)"), (XC, "Harga eceran PIHPS")):
-        ax.text(x, 11.5, t, ha="center", va="center", fontsize=7.4, fontweight="bold", color=GREY)
+    # garis lapis 1 -> 2
+    for k in ("de", "de_pos", "de_neg") + tuple(W_LABELS):
+        _edge(ax, (XA, ya["jisdor"]), (XB, yb[k]))
+    weights = {s: w for c in order for s, w in com[c]["pinksheet"].items()}
+    for s, (_, wk) in WORLD.items():
+        _edge(ax, (XA, ya[s]), (XB, yb[wk]), lw=0.45 + 0.6 * weights[s])
+        if weights[s] < 1:
+            mx, my = XA + 0.62 * (XB - XA), ya[s] + 0.62 * (yb[wk] - ya[s])
+            ax.text(mx, my + 0.05, _num(weights[s]).rstrip("0"), ha="center", va="bottom", fontsize=5.4, color=GREY,
+                    zorder=5, bbox=dict(fc="white", ec="none", pad=0.4))
+    _edge(ax, (XA, ya["brent"]), (XB, yb["db"]), ls=(0, (3, 2)), color=GREY)
 
-    # pita kelompok jalur di kolom komoditas + rasio impor + label kelompok di kanan
-    for path in PATH_NAMES:
-        members = [c for c in order if com[c]["exposure_path"] == path]
-        top, bot = ys[members[0]] + 0.5, ys[members[-1]] - 0.5
-        ax.add_patch(FancyBboxPatch((XC - WC / 2 - 0.12, bot + 0.04), WC + 1.35, top - bot - 0.08,
-                                    boxstyle="round,pad=0,rounding_size=0.15", fc=PATH_COLORS[path], ec="none",
-                                    alpha=0.10, zorder=1))
-        ax.text(XC + WC / 2 + 1.4, (top + bot) / 2, PATH_NAMES[path].replace(" (", "\n("), ha="left",
-                va="center", fontsize=6.9, color=PATH_COLORS[path], fontweight="bold")
+    # garis lapis 2 -> 3: semua komoditas pada kurs (Δe tebal ∝ rasio impor) dan Brent; w hanya untuk padanannya
     for c in order:
         r = float(exp.loc[c, "import_ratio_direct"])
-        txt = f"impor {_num(r)}" if r >= 0.005 else "impor ≈ 0"
-        ax.text(XC + WC / 2 + 0.12, ys[c], txt, ha="left", va="center", fontsize=6.2, color=GREY)
+        _edge(ax, (XB, yb["de"]), (XC, ys[c]), lw=0.4 + 2.4 * r)
+        _edge(ax, (XB, yb["de_pos"]), (XC, ys[c]), lw=0.3, alpha=0.55)
+        _edge(ax, (XB, yb["de_neg"]), (XC, ys[c]), lw=0.3, alpha=0.55)
+        _edge(ax, (XB, yb["db"]), (XC, ys[c]), lw=0.35, color=GREY, alpha=0.7, ls=(0, (3, 2)))
+        for s in com[c]["pinksheet"]:
+            _edge(ax, (XB, yb[WORLD[s][1]]), (XC, ys[c]), lw=0.9)
 
-    # kurs -> harga dunia (konversi ke rupiah)
-    ax.plot([XK, XK], [yk - 0.45, min(wy.values())], color=LIGHT, lw=0.8, zorder=2, solid_capstyle="butt")
-    for s in world:
-        ax.annotate("", xy=(XW - WW / 2, wy[s]), xytext=(XK, wy[s]), zorder=2,
-                    arrowprops=dict(arrowstyle="-|>,head_length=0.3,head_width=0.15", lw=0.8, color=LIGHT,
-                                    shrinkA=0, shrinkB=1))
-    ax.text(XK + 0.12, yk - 0.95, "harga USD × kurs bulanan", ha="left", va="center", fontsize=6.2, color=GREY)
-
-    # kurs -> komoditas impor langsung (tebal ∝ rasio impor), lengkung di atas kolom harga dunia
-    x0, x1 = XK + WK / 2, XC - WC / 2
-    rad = {"bawang_putih": -0.05, "gula_pasir": -0.2, "daging_sapi": -0.3, "beras": -0.36}
+    # garis lapis 3 -> 4: seri provinsi yang layak
     for c in order:
-        if com[c]["exposure_path"] != "direct_import":
-            continue
+        for pid in elig.loc[elig["commodity"] == c, "province_id"]:
+            _edge(ax, (XC, ys[c]), (XD, yd[int(pid)]), lw=0.22, color="#555555", alpha=0.45, z=1)
+
+    # simpul & label
+    for k in a_keys:
+        _node(ax, XA, ya[k])
+        ax.text(XA - 0.13, ya[k], a_lab[k], ha="right", va="center", fontsize=6.3)
+    for k in b_keys:
+        _node(ax, XB, yb[k])
+        ax.text(XB, yb[k] + 0.1, b_lab[k], ha="center", va="bottom", fontsize=5.9, zorder=5,
+                bbox=dict(fc="white", ec="none", pad=0.3))
+    for c in order:
+        _node(ax, XC, ys[c], r=0.072)
         r = float(exp.loc[c, "import_ratio_direct"])
-        ax.annotate("", xy=(x1, ys[c] + 0.12), xytext=(x0, yk), zorder=2,
-                    arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", lw=0.7 + 5.0 * r,
-                                    color=PATH_COLORS["direct_import"], alpha=0.85, shrinkA=0, shrinkB=1,
-                                    connectionstyle=f"arc3,rad={rad[c]}"))
+        imp = f"impor {_num(r)}" if r >= 0.005 else "impor ≈ 0"
+        ax.text(XC, ys[c] + 0.125, f"{NAMES[c]} ({imp})", ha="center", va="bottom", fontsize=5.8, zorder=5,
+                bbox=dict(fc="white", ec="none", pad=0.3))
+    for path, gy in group_y.items():
+        ax.text(XC, gy + 0.03, PATH_NAMES[path].upper(), ha="center", va="center", fontsize=5.3, color=GREY,
+                zorder=5, bbox=dict(fc="white", ec="none", pad=0.4))
+    for pid in pids:
+        _node(ax, XD, yd[pid], r=0.045)
+        lab = hexes.loc[pid, "label"]
+        ax.text(XD + 0.08, yd[pid], PROV_FULL.get(lab, lab), ha="left", va="center", fontsize=4.9)
+    # wilayah di kanan provinsi
+    for reg in dict.fromkeys(regions.loc[pids]):
+        members = [p for p in pids if regions[p] == reg]
+        y0, y1 = yd[members[0]] + 0.04, yd[members[-1]] - 0.04
+        ax.plot([5.72, 5.72], [y0, y1], color=GREY, lw=0.6)
+        ax.text(5.78, (y0 + y1) / 2, reg, ha="left", va="center", fontsize=5.6, color=GREY)
 
-    # harga dunia -> komoditas (omega); tebal ∝ bobot komposit
-    for c in order:
-        for s, wgt in com[c]["pinksheet"].items():
-            path = com[c]["exposure_path"]
-            ys_end = ys[c] - (0.12 if path == "direct_import" else 0.0)
-            ax.annotate("", xy=(x1, ys_end), xytext=(XW + WW / 2, wy[s]), zorder=2,
-                        arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", lw=0.6 + 1.8 * wgt,
-                                        color=PATH_COLORS[path], shrinkA=0, shrinkB=1))
-
-    # simpul
-    _box(ax, XK, yk, "Kurs JISDOR\n(Rp per USD)", WK, 1.0, "#e8f1fc", "#1c5cab", weight="bold")
-    weights = {s: w for c in order for s, w in com[c]["pinksheet"].items() if w < 1}
-    for s in world:
-        if s in weights:
-            _box(ax, XW, wy[s], f"{WORLD_NAMES[s]}" + chr(10) + f"bobot pakan {_num(weights[s]).rstrip('0')}", WW, 0.98,
-                 "white", GREY)
-        else:
-            _box(ax, XW, wy[s], WORLD_NAMES[s], WW, H, "white", GREY)
-    for c in order:
-        _box(ax, XC, ys[c], NAMES[c], WC, H, "white", PATH_COLORS[com[c]["exposure_path"]], weight="bold")
-
-    handles = [Line2D([], [], color=PATH_COLORS["direct_import"], lw=3.0, label="Kurs → komoditas impor langsung (tebal ∝ rasio impor)"),
-               Line2D([], [], color=PATH_COLORS["imported_input"], lw=1.6, label="Harga dunia dalam rupiah → komoditas (ω)"),
-               Line2D([], [], color=LIGHT, lw=0.9, label="Konversi harga dunia USD ke rupiah")]
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.01, 0.075), ncol=2, frameon=False,
-              fontsize=6.3, handlelength=2.4, columnspacing=1.2)
+    n_series = len(elig)
+    handles = [Line2D([], [], color=INK, lw=2.2, label="Δe → komoditas (tebal ∝ rasio impor langsung)"),
+               Line2D([], [], color=INK, lw=0.9, label="harga dunia dalam rupiah (w) → komoditas berpadanan"),
+               Line2D([], [], color=GREY, lw=0.8, ls=(0, (3, 2)), label="Brent sebagai kontrol"),
+               Line2D([], [], color="#555555", lw=0.6, alpha=0.6, label=f"komoditas → {n_series} seri provinsi yang layak")]
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.065), ncol=2, frameon=False, fontsize=5.9,
+              handlelength=2.6, columnspacing=1.4)
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "jaringan_eksposur.png", dpi=300)
     fig.savefig(OUT / "jaringan_eksposur.pdf")
     plt.close(fig)
-    print("[figures] jaringan_eksposur.png/.pdf")
+    print(f"[figures] jaringan_eksposur.png/.pdf ({n_series} seri provinsi)")
 
 
 if __name__ == "__main__":

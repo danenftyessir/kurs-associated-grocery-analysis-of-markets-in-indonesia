@@ -72,7 +72,7 @@ Tidak dapat dijawab: biaya pengadaan importir, market power, mata uang invoice, 
 | "Tidak ada pengaruh kurs" | "Pengaruh di atas X dapat dikesampingkan pada horizon 8 minggu" |
 | "Kerentanan provinsi" | "Kepekaan harga eceran terhadap kurs" |
 | "Dataset kami" (untuk PIHPS mentah) | "Dataset turunan kami yang dibangun dari PIHPS (Bank Indonesia)" |
-| "Komoditas lebih menentukan daripada lokasi" | "Dalam sampel 10 komoditas, estimasi respons bervariasi antarkomoditas, sedangkan heterogenitas provinsi di atas plasebo hanya terdeteksi pada telur & daging ayam" (bukan dekomposisi varians formal) |
+| "Komoditas lebih menentukan daripada lokasi" tanpa batasan | "Dalam sampel ini, kepekaan lebih ditentukan oleh komoditas daripada lokasi: provinsi tidak membentuk kelompok (praregistrasi), heterogenitas di atas plasebo hanya pada telur & daging ayam, dan dekomposisi eksploratif menempatkan 93–96% variasi di atas plasebo pada komoditas" (D-182, D-186: porsi selalu berlabel eksploratif) |
 | "Sisanya berasal dari faktor lain" (dari hasil nol) | "Bagian yang tidak dijelaskan asosiasi kurs dalam model perlu ditelusuri ke faktor lain (pasokan, musim, kebijakan, faktor tak teramati)" |
 | "DM p = 0,009" tanpa arah | "DM = −2,70: M2 kurang akurat dari M1 (p dua sisi 0,009; p satu sisi untuk keunggulan M2 0,996)" |
 | "Sistem peringatan dini" / "nilai ekonomi daftar pantau" | "Prototipe riset & analitik pendukung keputusan"; tabel rasio biaya = "analisis kepekaan, bukan nilai harapan tervalidasi" |
