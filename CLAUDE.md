@@ -108,7 +108,7 @@ bukan kegagalan. k = 1, asosiasi nol, rasio MAE ≈ 1 adalah hasil sah. Tabel "J
 
 ## 2. Status saat ini (perbarui setiap akhir sesi)
 
-Tanggal acuan: 2026-11-28. Papan lengkap: `docs/WORKPLAN.md`.
+Tanggal acuan: 2026-11-29. Papan lengkap: `docs/WORKPLAN.md`.
 
 - **Selesai:** WP-00 (skeleton v2: src berlapis + 6 notebook), WP-01 (snapshot), WP-02 (loader semua sumber), WP-03 (panel mingguan),
   WP-04 (kelayakan: 337/340 layak), WP-05 (penggerak & harga dunia rupiah), WP-06 (13 episode), WP-08 (panel 7 wilayah),
@@ -209,7 +209,7 @@ Tanggal acuan: 2026-11-28. Papan lengkap: `docs/WORKPLAN.md`.
 - **Validasi `IW_NAT` (D-152, 2026-11-25):** tanpa kandidat baru. Kebocoran fitur intraminggu diuji di 83 origin + 2 data penuh (84/84
   lolos, kontrol positif terdeteksi); `available_at` = Sabtu (revisi H+1). Dev: LOO ≈ rerata nasional (+0,005 / +0,001) → sinyal dari provinsi
   lain; tanpa Jumat −0,010 (h 4) → separuh keuntungan h 4 = nowcast harga terkini. Prediksi maju C1-tuned & `IW_NAT` dibekukan (12 origin
-  2026-09-28..11-16, 8.112 baris, `docs/audit/20261125_iw_validasi/hasil/forward_preds.csv` + manifest; perlu di-commit sebelum 27 Nov; target
+  2026-09-28..11-16, 8.112 baris, `docs/audit/20261125_iw_validasi/hasil/forward_preds.csv` + manifest; di-commit `ca53742` 2026-11-25; target
   lengkap 2026-11-27..2027-01-15). Daya: konfirmasi +0,0085 butuh ± 14 tahun origin → validasi maju hanya penjaga. Laporan
   `docs/audit/20261125_iw_validasi.md`.
 - **Alur CRISP-DM Task 4 (D-153, 2026-11-25):** eksperimen eksploratif wajib kartu 8 komponen + layar Data Understanding sebelum
@@ -241,7 +241,7 @@ Tanggal acuan: 2026-11-28. Papan lengkap: `docs/WORKPLAN.md`.
   presisi daftar pantau 2/provinsi 0,293 / 0,272 vs 0,249 / 0,221; peluang h 4 terkalibrasi (ECE 0,023, Brier < C1-tuned terkalibrasi), h 8 tidak terbukti
   → **PARTIAL**, operasional **BLOCKED** (U109). Test sekali: ΔAP +0,045 (0,017..0,083) / +0,015 (memuat 0). Koreksi D-154: pembanding laju-dasar
   komoditas wajib (h 8 C1-tuned tidak terbukti di atasnya; EKSPERIMEN §5). Prediksi maju beku `docs/audit/20261126_k4_risiko_material/hasil/k4_forward_preds.csv`
-  (perlu di-commit sebelum target 2026-12-18 / 2027-01-15). `src/` tidak berubah. Laporan `docs/audit/20261126_k4_risiko_material/RESULTS.md`.
+  (versi beku `eb1f10db…` di-commit `044873c` 2026-11-27). `src/` tidak berubah. Laporan `docs/audit/20261126_k4_risiko_material/RESULTS.md`.
 - **Validasi K4 (D-166, 2026-11-27, EKSPLORATIF, baca-saja):** target benar (target tak teramati z = 0 hanya di evaluasi, 4 baris dev, ΔAP ≤ 0,0004; kolom z
   prediksi maju = 0, **bukan label**: evaluasi maju menghitung label dari panel baru dengan `thr_*` beku). 0/6 kalibrator walk-forward memperbaiki Brier; ekor h 8
   = 5 origin (rezim kebijakan & salah alokasi komoditas). Pada ambang seragam 5% / 10% skor K4-E80 kalah dari C1-tuned (ΔAP h 8 −0,079 / −0,092) → ambang TPID
@@ -270,7 +270,7 @@ Tanggal acuan: 2026-11-28. Papan lengkap: `docs/WORKPLAN.md`.
   sejak 2017-03-27, opsional); Bapanas kab/kota tidak dapat diakses (U111). Iterasi 1 (breadth kota, lapisan nasional → lokal) Δ −0,008..+0,003;
   konsensus C1t sendiri prediktor arah nasional terbaik (AUC ± 0,75). Iterasi 2: koreksi nasional increment-only +0,009 / ≤ +0,002 (gagal);
   FR_CITY +0,024 / +0,008 lolos aturan tetapi = keluarga intraminggu (tanpa kota +0,024 / +0,004; kontribusi kota ≈ 0) → C1-tuned tetap;
-  prediksi maju base/FR_REF/FR_CITY dibekukan (`docs/audit/20261126_nasional_lokal/hasil/forward_preds_d158.csv`, perlu di-commit).
+  prediksi maju base/FR_REF/FR_CITY dibekukan (`docs/audit/20261126_nasional_lokal/hasil/forward_preds_d158.csv`, di-commit `ec6dd19` 2026-11-26).
 - **Pilot cuaca sentra & impor Task 4 arah (D-157, 2026-11-26, EKSPLORATIF):** sumber baru `nasa_power` (opsional, 34 titik harian
   2016–2026). Informasi sempurna arah nasional per komoditas × origin bernilai +0,105 (hortikultura +0,049 / +0,042). Cuaca tertimbang
   produksi ATAP −0,003 / −0,003, + cuaca lokal +0,002 / −0,003, impor bulanan −0,006 / −0,015 (lebih buruk), koreksi logit walk-forward
@@ -315,6 +315,27 @@ Tanggal acuan: 2026-11-28. Papan lengkap: `docs/WORKPLAN.md`.
   di-commit `8c7677a` 10.28 WIB). Unduh PIHPS eceran = snapshot beku (0 revisi). Putaran evaluasi ≥ 2026-11-29 (Minggu, D-155), 2026-12-20, 2027-01-17;
   cek dulu `python -X utf8 docs/audit/20261127_prospective_validation/scripts/integrity_check.py` (harus keluar 0; tanpa `-X utf8` skrip
   beku ini crash cp1252 saat keluaran ke pipa/berkas, D-169).
+- **Validasi prospektif putaran E1 (2026-11-29, interim, 1 origin per horizon):** integritas lolos; snapshot eceran s.d. 2026-11-27 di
+  `data/raw/bi_pihps/forward/` (tidak terdaftar di `sources.yaml`; sha256 `24b079be…`, 0 galat), 0 revisi historis s.d. 2026-11-18
+  (`scripts/snapshot_check.py`). Penanda beku: `IW_NAT` KONSISTEN h 4 / h 8 (Δ macro F1 +0,021 / +0,001); `FR_REF` KONSISTEN (+0,035 /
+  +0,016); `FR_CITY` KONSISTEN h 4 (+0,060), TIDAK_TERBUKTI h 8 (−0,005); K4-E80 NOT_PROVEN (ΔAP −0,091 / −0,069, ambang gagal −0,14).
+  Tidak ada kegagalan besar; interim ≠ konfirmasi; tidak masuk `results/`, app, atau makalah. Rincian `FORWARD_VALIDATION_RESULTS.md` §E1;
+  E2 2026-12-20, E3 2027-01-17. `dist/kagami_submission.zip` dibangun ulang sesudahnya (394 file, 48,4 MB; + dokumen E1, `RESULTS.md` feedback
+  juri, gambar jaringan eksposur); kode tidak berubah sejak bundle 2026-11-28, jadi `dist/kagami_code.zip` tetap.
+- **Perbaikan metode berprinsip (D-182, 2026-11-29, eksploratif, masuk pipeline):** protokol beku sebelum run
+  (`docs/audit/20261129_perbaikan_metode/`). `kagami task2 --extras` → `variance_decomposition` (REML berbobot presisi, 10 komoditas,
+  menggantikan subset enam komoditas D-181: komoditas 93% / 96% variasi di atas plasebo pada h 4 / 8, p 0,005 / 0,010; interaksi 7% h 4;
+  provinsi umum ≤ 1%, tidak terdeteksi; h 12 tidak ada) & `cluster_sensitivity` (15 varian termasuk skala derau, Holm: 0 lolos → k = 1).
+  `kagami task1 --blocks` → `block_sensitivity` (blok 13/26/52: median boot_ratio 0,43/0,61/0,65, SD boot/plasebo 1,11/1,08/0,98; tahan
+  di blok panjang: minyak goreng ω h 4/8/12 & daging ayam β_e(8)). 42 artefak; 39 lama tidak berubah; tidak ada kunci params baru. `dist/` dibangun ulang (bundle 90 file, package 403 file); pytest 443 lolos.
+- **Makalah Google Docs & feedback juri (D-181, 2026-11-29):** makalah yang dikumpulkan kini versi Google Docs
+  (`Template_Makalah_Data_Mining_INDONERIS_2026.docx`, 57 halaman; `kagami_makalah.tex` tidak ikut direvisi). Gambar 8 baru = jaringan
+  eksposur di Bab 3.3 (`docs/paper/scripts/make_figure_eksposur.py`), Gambar 8–26 lama → 9–27; 29 revisi teks tanpa bab/subbab baru.
+  Eksploratif (tingkat 3, `docs/audit/20261129_feedback_juri/`): dekomposisi varians respons provinsi terhadap plasebo (6 komoditas presisi,
+  h 8: komoditas 75%, interaksi 19%, provinsi umum 6% dari variasi di atas plasebo; 10 komoditas atau h 12 tidak ada komponen di atas
+  plasebo), kepekaan k (9/10 kombinasi linkage/jarak/normalisasi tidak lolos; 1 lolos tipis = pola daging ayam 6 provinsi timur), interval
+  resmi vs terkalibrasi (3 keduanya, 4 hanya terkalibrasi, 0 hanya resmi dari 48 sel), penelusuran OpenAlex (1.822 judul → 43, tidak ada studi
+  serupa). Koreksi: studi peristiwa 19/360 sel teramati = 5,3%, app 9 halaman hasil + 2 lampiran, 35 artefak = run 24 Nov (registri kini 39).
 - **Audit kata ambigu (D-180, 2026-11-28):** beranda & Cerita data dibaca ulang dari teks render: "kebetulan" menggantikan "hasil kurs
   acak", "rupiah melemah" menggantikan "kurs naik", "paling banyak" untuk batas atas, "kepekaan" didefinisikan, perubahan "naik/turun x%",
   model dasar & hub dijelaskan; "sama dengan nasional" → "tidak berbeda nyata". Penjaga istilah di `test_app_data`.
@@ -757,7 +778,7 @@ Saat mengimplementasikan stub: ganti `⬜ WP-xx` menjadi `✔` dan perbarui kete
 #### src/cli.py
 - `status` · ✔ · cetak sumber mentah (ada/tidak) dan artefak (ada, lokasi, WP, ship).
 - `runs` · ✔ · riwayat run tercatat (`logs/`) + input yang berubah setelah run terakhir tiap tahap (WP-36).
-- `main` · ✔ · argparse: status, snapshot, download, stage0..robustness, all (satu pipeline_id), evaluate [TAHAP|all], runs,
+- `main` · ✔ · argparse: status, snapshot, download, stage0..robustness (+ task1 --blocks, task2 --extras, task4 --direction/--direction-tuned/--deep), all (satu pipeline_id), evaluate [TAHAP|all], runs,
   package, bundle [--raw], app, drive-pull [TAHAP|all] (+ log), drive-push TAHAP, drive-push-raw, drive-pull-raw,
   drive-auth --client-secret.
 
@@ -801,7 +822,7 @@ Saat mengimplementasikan stub: ganti `⬜ WP-xx` menjadi `✔` dan perbarui kete
 - `todo` · ✔ · lempar `NotImplementedYet("WP-xx ...")`.
 
 #### src/utils/artifacts.py
-(Tidak ada fungsi publik; berisi dataclass `Artifact` dan dict `ARTIFACTS` — 39 artefak (`province_calibrated` D-163); `direction_preds` (D-141), `direction_tuned_preds` (D-145) & `deep_preds` (D-142) eksploratif.)
+(Tidak ada fungsi publik; berisi dataclass `Artifact` dan dict `ARTIFACTS` — 42 artefak (`province_calibrated` D-163; `block_sensitivity`, `variance_decomposition`, `cluster_sensitivity` eksploratif D-182); `direction_preds` (D-141), `direction_tuned_preds` (D-145) & `deep_preds` (D-142) eksploratif.)
 
 ### 9.2 Lapisan data
 
@@ -975,15 +996,20 @@ Saat mengimplementasikan stub: ganti `⬜ WP-xx` menjadi `✔` dan perbarui kete
 - `joint_bootstrap` · ✔ · moving-block 13 minggu, satu indeks per replikasi untuk semua seri (selisih di-resample, level dibangun ulang); `done`/`checkpoint` untuk melanjutkan run (D-204).
 - `circular_placebo` · ✔ · geser de & dw ≥ 52 minggu; profil nasional + provinsi (h kunci) di bawah null, `se` dibawa; `done`/`checkpoint` seperti bootstrap.
 - `bootstrap_ci` · ✔ · CI = yang lebih lebar dari ±1,96·SE dan persentil bootstrap (PT: persentil saja).
+- `block_replicates` · ✔ · D-182 (eksploratif): B replikasi moving-block dengan panjang blok bebas, RNG sama dengan `joint_bootstrap` (blok resmi = replikasi resmi), evaluasi paralel joblib.
+- `block_sensitivity` · ✔ · D-182: ringkasan per panjang blok untuk sel nasional: boot_ratio, sd_ratio vs plasebo, interval persentil & aturan resmi → artefak `block_sensitivity`.
 
 #### src/evaluation/heterogeneity.py
 - `heterogeneity_stats` · ✔ · Q, τ² (DL) & `tau2_reml`, I² (tanpa susut) per komoditas (h=8, driver e) + ρ̄ lintas komoditas; butuh kolom `se` (juga di placebo_stats).
 - `placebo_pvalues` · ✔ · p plasebo satu sisi (1+#≥)/(1+R) + q BH per statistik; `reject` = Q dengan q ≤ fdr_q → artefak heterogeneity.
+- `crossed_reml` · ✔ · D-182: REML (σ²_acak, σ²_sisa) model acak bersilang dengan efek tetap kelompok & varians derau sel diketahui (sel berderau besar berbobot kecil).
+- `variance_decomposition` · ✔ · D-182 (eksploratif): σ² komoditas (τ² REML β̂ nasional), provinsi & interaksi (`crossed_reml` pada δ̂ mentah), derau = varians plasebo per sel, null = replikasi plasebo semua komoditas → artefak `variance_decomposition`.
 
 #### src/evaluation/stability.py
 - `kmeans_agreement` · ✔ · K-Means (n_init=50) + ARI vs Ward; k = 1 → ARI 1.
 - `bootstrap_stability` · ✔ · ko-asignasi + Jaccard per klaster (weak < 0,6); label netral K1, K2, ….
 - `compare_partitions` · ✔ · ARI vs zona HET, Jawa/luar Jawa, kuantil n_kota (dilewati bila tak ada), 7 wilayah; klaster tunggal (k = 1) → ari NaN (D-132).
+- `linkage_sensitivity` · ✔ · D-182 (eksploratif): 3 normalisasi (z-score, satuan respons, skala derau plasebo) × 5 linkage/jarak, ambang p95 plasebo per varian, Holm → artefak `cluster_sensitivity`; k resmi tetap dari `select_k`.
 
 #### src/evaluation/planted.py
 - `deviation_matrices` · ✔ · placebo_stats → per rep (D, S): deviasi provinsi MENTAH & se, kolom = fitur clustering (D-126).
@@ -1048,9 +1074,11 @@ Saat mengimplementasikan stub: ganti `⬜ WP-xx` menjadi `✔` dan perbarui kete
 
 #### src/pipelines/task1.py
 - `run` · ✔ · REQUIRES drivers/world/episodes/region/eligibility; profil wilayah + (bila panel provinsi) nasional, deviasi, bootstrap, plasebo, EB.
+- `run_blocks` · ✔ · EKSPLORATIF (D-182): blok resmi dari `boot_replicates` + blok 2×/4× dihitung ulang → `block_sensitivity` (`kagami task1 --blocks [B..]`).
 
 #### src/pipelines/task2.py
 - `run` · ✔ · heterogenitas vs plasebo → matriks fitur → pilih k → Ward → stabilitas → partisi → struktur tertanam.
+- `run_extras` · ✔ · EKSPLORATIF (D-182): `variance_decomposition` + `cluster_sensitivity`; artefak Task 2 resmi tidak berubah (`kagami task2 --extras`).
 
 #### src/pipelines/task3.py
 - `run` · ✔ · Kendall (selalu) + meta-regresi, FE, H2 `asymmetry`, dan E2 `regime_profiles` (bila panel provinsi; E2 juga butuh `regulation` & harga dunia).
@@ -1253,6 +1281,9 @@ Menunggu diunggah (opsional, U103): `bapanas/panelharga_konsumen_kabkota_snapsho
   kekakuan: FAQ PIHPS menyatakan harga hari sebelumnya dipakai saat pasar tidak beroperasi, dan keduanya tidak dapat dibedakan (D-169).
 - FAQ PIHPS (dibaca 2026-11-27): pencacahan Senin–Jumat 09.00–11.00 WIB, terbit 13.00 WIB, revisi "sampai dengan hari berikutnya" (U110),
   2 pasar/kota, 2 pedagang/komoditas, 82 kota sampel IHK; daftar kota situs PIHPS & `pihps_city` = 110 kota (dipakai `n_kota`).
+- Revisi PIHPS eceran (putaran E1, 2026-11-29): unduhan ulang penuh vs snapshot beku = 0 dari 2,45 juta harga berubah (2017-03-29..2026-11-18);
+  snapshot beku diambil 2026-11-19 00.54 WIB, dan harga 17 & 18 Nov (masih dalam jendela "hari berikutnya") tidak berubah dan tidak terisi
+  belakangan. Satu pengamatan; `available_at` Minggu 00.00 (D-155) tetap.
 - Kelayakan: 337/340 layak. Tidak layak: cabai_rawit Aceh (1), Sumbar (3), Kepri (5) → cabai rawit dianalisis 31 provinsi.
 - Penggerak 2018–2026: sd(de) 0,0082; 259 minggu depresiasi / 200 apresiasi; de maks +0,063 (Mar 2020);
   corr(de, d_dxy) 0,52; 5 minggu tanpa fixing JISDOR (semua cuti Lebaran) diisi level sebelumnya (D-025).
@@ -1502,12 +1533,12 @@ def nama_fungsi(cfg: Config, df: pd.DataFrame) -> pd.DataFrame:
 | `test_asymmetry.py` | H2: Wald = spesifikasi asimetris LP, selisih tertanam terdeteksi, data simetris jarang ditolak, status konfirmatori/bootstrap/plasebo, interval laporan = Wald ∪ bootstrap |
 | `test_calibration.py` | D-129: kontrak & filter (nasional, e/w, h kunci), crit ≥ z, p < α ⇔ interval tidak memuat nol, crit = statistik urutan & p plasebo eksak, q BH, boot_ratio, tanpa plasebo → normal, `se` wajib; D-163: baris PT = baris e / γ (p, q, crit sama), provinsi terkalibrasi (null dipool, provinsi tertanam terdeteksi, derau ≤ 5%, q BH per sel, boot_ratio) |
 | `test_regimes.py` | E2: tanggal perubahan regulasi (filter & gabung), batas rezim, β per rezim pulih pada data sintetis, kalibrasi plasebo (crit ≥ 1,96, p plasebo, q BH, dapat diulang) |
-| `test_heterogeneity.py` | Q/τ²/I² = DL, τ² REML berdampingan, ρ̄, wajib `se`, p plasebo & BH (sintetis); permutasi n!, Kendall eksak vs brute force, E1 10 komoditas |
+| `test_heterogeneity.py` | Q/τ²/I² = DL, τ² REML berdampingan, ρ̄, wajib `se`, p plasebo & BH (sintetis); permutasi n!, Kendall eksak vs brute force, E1 10 komoditas; D-182: REML bersilang memulihkan σ² tertanam & nol, dekomposisi varians mendeteksi komponen komoditas/provinsi tertanam vs plasebo |
 | `test_reference.py` | WP-07: concordance & confidence, rasio impor FAOSTAT (jendela tahun) & bawang putih dari perdagangan, tanggal & verifikasi regulasi, fitur provinsi |
 | `test_deviations.py` | WP-15: demean lintas provinsi, δ tertanam dipulihkan & Σ_r δ = 0, profil wilayah |
-| `test_inference.py` | WP-16: satu indeks blok per replikasi, plasebo geser ≥ 52 minggu (β ≈ 0), CI tidak menyempit |
+| `test_inference.py` | WP-16: satu indeks blok per replikasi, plasebo geser ≥ 52 minggu (β ≈ 0), CI tidak menyempit; D-182: replikasi blok resmi = `joint_bootstrap`, paralel = serial, blok lain berbeda, ringkasan boot_ratio/sd_ratio/interval |
 | `test_response.py` | WP-17: penyusutan EB (τ² = 0 → μ), fitur respons R/W/PT8/t_half/A8 |
-| `test_clustering.py` | WP-19/20: matriks fitur, Ward, pilih k vs plasebo, K-Means ARI, Jaccard, pembanding partisi (k = 1 → ARI NaN) |
+| `test_clustering.py` | WP-19/20: matriks fitur, Ward, pilih k vs plasebo, K-Means ARI, Jaccard, pembanding partisi (k = 1 → ARI NaN); D-182: kepekaan normalisasi × linkage (15 varian, struktur tertanam lolos, derau tidak, Ward z-score = `select_k`) |
 | `test_task2.py` | Task 2 end-to-end pada profil provinsi sintetis dengan 3 kelompok tertanam |
 | `test_association.py` | WP-23/24: meta-regresi & interaksi FE memulihkan koefisien tertanam; p ⇔ interval laporan & q BH (U106), p bootstrap sisi = persentil |
 | `test_forecast.py` | WP-25/26: tanpa kebocoran as-of (termasuk de sesudah t0 → flag `episode` real-time sama, D-162), origin, model M0–M3 & M2_nofx, checkpoint |
@@ -1697,6 +1728,8 @@ hipotesis benar. D-172: kalimat app tanpa titik koma (pecah jadi dua kalimat); t
 | D-117 | Pesan commit & PR tanpa `Co-Authored-By`/atribusi AI (permintaan user) | FINAL |
 | D-118 | LP cepat: bagian desain tanpa horizon dibangun sekali, numpy per horizon; hasil identik; `national_profiles` ± 6 dtk | FINAL (teknis) |
 | D-119 | `ols_cluster` membuang baris dengan grup kosong (NaT/NaN) alih-alih crash (regresi D-118) | FINAL (teknis) |
+| D-182 | Perbaikan metode berprinsip (protokol beku): dekomposisi varians REML berbobot presisi 10 komoditas, kepekaan panjang blok bootstrap 13/26/52, kepekaan 15 normalisasi × linkage (Holm); `task2 --extras`, `task1 --blocks`, 3 artefak eksploratif | FINAL · eksploratif |
+| D-181 | Makalah Google Docs direvisi menurut feedback juri: Gambar 8 jaringan eksposur, dekomposisi varians & kepekaan clustering eksploratif, penelusuran OpenAlex, kriteria matriks SOTA, resmi vs terkalibrasi berdampingan, tiga tingkat manfaat | FINAL · eksploratif |
 | D-180 | Audit kata ambigu teks app: istilah tunggal "kebetulan", "rupiah melemah", "paling banyak", kepekaan didefinisikan, tanda ditulis naik/turun; dijaga tes | FINAL (teknis) |
 | D-179 | Jawaban beranda dibuka dengan hal yang bisa dipakai (batas, angka nasional yang berlaku, pegangan), hasil nol sebagai batas; rambu §20 | FINAL |
 | D-178 | Halaman Cerita data: peta petak heksagon 34 provinsi (harga vs respons kurs, komoditas tanpa heterogenitas terdeteksi abu-abu) & matriks episode × komoditas; beranda memuat peta heksagon | FINAL (teknis) |
@@ -1802,7 +1835,7 @@ hipotesis benar. D-172: kalimat app tanpa titik koma (pecah jadi dua kalimat); t
 | U107 | Bootstrap blok 13 minggu menarik β ke nol (rasio 0,57 / 0,35 / 0,35 pada h 4 / 8 / 12) → interval resmi terlalu konservatif; nasional diatasi D-129, PT & provinsi D-163 (`province_calibrated`); sisa sisi bootstrap H2 & `se_boot` meta-regresi (keterbatasan) | 🟡 |
 | U108 | Flag `episode` (grup fx: M2/M3/C2/C2t) memakai informasi sesudah origin → diperbaiki real-time & Task 4 fx dijalankan ulang 2026-11-26 (D-162) | 🟢 |
 | U109 | Kebutuhan TPID (kapasitas, toleransi alarm palsu, ambang kebijakan, titik akhir vs kejadian, waktu keputusan) belum divalidasi; panduan `docs/PANDUAN_WAWANCARA_TPID.md`; K4 dijalankan dengan proxy statistik (D-164), penggunaan operasional BLOCKED sampai isu ini selesai; instrumen R1–R12 + matriks status (D-166) | 🔴 `[HUMAN]` |
-| U110 | Jendela revisi harga harian PIHPS belum dipastikan → `available_at` konservatif Minggu 00.00 (D-155); FAQ PIHPS: revisi s.d. hari berikutnya (hari kalender/kerja tidak disebut, D-169) | 🔴 `[HUMAN]` |
+| U110 | Jendela revisi harga harian PIHPS belum dipastikan → `available_at` konservatif Minggu 00.00 (D-155); FAQ PIHPS: revisi s.d. hari berikutnya (hari kalender/kerja tidak disebut, D-169); E1 2026-11-29: 0 revisi, termasuk harga yang diambil ± 12 jam sesudah terbit | 🔴 `[HUMAN]` |
 | U111 | Panel kab/kota Bapanas tidak dapat diakses (SAPA); izin BI untuk data PIHPS per kota belum dipastikan (D-158) | 🔴 `[HUMAN]` |
 | U112 | Stok & pasokan SP2KP (mingguan, admin Kemendag) & riwayat PIBC/FDP/GPM tidak tersedia publik → permintaan resmi (D-159); + Proyeksi Neraca Pangan Bapanas & luas tanam/EWS Kementan (D-165) | 🔴 `[HUMAN]` |
 | U113 | Sumber non-harga GDELT & CFSv2 diuji sinyalnya: CFSv2 gagal gerbang 5 (D-161); GDELT gagal gerbang 5 lewat BigQuery sandbox (D-165) | 🟢 |

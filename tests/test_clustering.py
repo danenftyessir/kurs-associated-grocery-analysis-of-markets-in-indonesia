@@ -147,3 +147,23 @@ def test_replicates_require_se_and_order_by_rep(cfg):
     assert len(replicate_feature_matrices(cfg, pd.concat([b, a]))) == 2
     with pytest.raises(KeyError):
         replicate_feature_matrices(cfg, a.drop(columns="se"))
+
+
+# ---------------- D-182: kepekaan normalisasi × linkage ----------------
+from kagami.evaluation.stability import SENSITIVITY_COLUMNS, linkage_sensitivity  # noqa: E402
+
+
+def test_linkage_sensitivity_planted_and_noise(cfg):
+    rng = np.random.default_rng(5)
+    placebo = [rng.normal(0, 1, (N, F)) for _ in range(40)]
+    X, _ = _blobs(3, 10.0)
+    out = linkage_sensitivity(cfg, X, placebo)
+    assert list(out.columns) == SENSITIVITY_COLUMNS and len(out) == 15 and set(out["scaling"]) == {"zscore", "raw", "noise"}
+    ward_z = out[(out["scaling"] == "zscore") & (out["linkage"] == "ward")].iloc[0]
+    assert bool(ward_z["accepted"]) and ward_z["k_best"] == 3 and ward_z["p_placebo"] == 1 / 41
+    assert (out["p_holm"] >= out["p_placebo"] - 1e-12).all() and (out["n_placebo"] == 40).all()
+    # versi z-score Ward = aturan resmi select_k
+    sel = select_k(cfg, _z(X), [_z(A) for A in placebo])
+    assert np.isclose(sel["placebo_p95"].iloc[0], ward_z["placebo_p95"]) and np.isclose(sel["silhouette"].max(), ward_z["silhouette_max"])
+    noise = linkage_sensitivity(cfg, rng.normal(0, 1, (N, F)), placebo)
+    assert not bool(noise[(noise["scaling"] == "zscore") & (noise["linkage"] == "ward")]["accepted"].iloc[0])

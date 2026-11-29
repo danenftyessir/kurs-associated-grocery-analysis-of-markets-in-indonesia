@@ -196,3 +196,43 @@ def test_bootstrap_resume_equals_full_run(cfg):
 
 def test_placebo_resume_equals_full_run(cfg):
     _resume_check(cfg, circular_placebo)
+
+
+# ---------------- D-182: kepekaan panjang blok ----------------
+from functools import partial  # noqa: E402
+
+from kagami.evaluation.inference import BLOCK_COLUMNS, block_replicates, block_sensitivity  # noqa: E402
+
+
+def test_block_replicates_reproduce_official_and_parallel(cfg):
+    drv = _drivers(cfg)
+    panel, world = _panel(cfg, drv), _world(drv)
+    est = partial(national_profiles, cfg, horizons=[4], commodities=[COM])
+    official = joint_bootstrap(cfg, est, panel, drv, 3, world=world, B_nonfocus=3)
+    base = int(cfg.params["inference"]["block_weeks"])
+    same = block_replicates(cfg, est, panel, drv, 3, base, world=world)
+    key = ["rep", "driver", "horizon"]
+    a, b = official.sort_values(key).reset_index(drop=True), same.sort_values(key).reset_index(drop=True)
+    assert np.allclose(a["estimate"], b["estimate"]) and (same["block_weeks"] == base).all()
+    par = block_replicates(cfg, est, panel, drv, 3, base, world=world, n_jobs=2).sort_values(key).reset_index(drop=True)
+    assert np.allclose(par["estimate"], b["estimate"])
+    longer = block_replicates(cfg, est, panel, drv, 3, 2 * base, world=world).sort_values(key).reset_index(drop=True)
+    assert not np.allclose(longer["estimate"], b["estimate"])
+
+
+def test_block_sensitivity_summary():
+    prof = pd.DataFrame({"level": "national", "unit": "ALL", "commodity": "c", "driver": ["e", "w"], "horizon": 8,
+                         "estimate": [1.0, 0.2], "se": [0.2, 0.2]})
+    rng = np.random.default_rng(0)
+    reps = pd.concat([pd.DataFrame({"rep": np.arange(200), "level": "national", "unit": "ALL", "commodity": "c", "driver": d,
+                                    "horizon": 8, "estimate": m + rng.normal(0, 0.1, 200), "block_weeks": b})
+                      for b, d, m in [(13, "e", 0.5), (13, "w", 0.2), (26, "e", 1.0), (26, "w", 0.2)]], ignore_index=True)
+    pl = pd.DataFrame({"rep": np.arange(200), "level": "national", "unit": "ALL", "commodity": "c", "driver": "e",
+                       "horizon": 8, "estimate": rng.normal(0, 0.2, 200)})
+    raw = block_sensitivity(prof, reps, pl, horizons=(8,))
+    out = raw.set_index(["block_weeks", "driver"])
+    assert list(raw.columns) == BLOCK_COLUMNS
+    assert abs(out.loc[(13, "e"), "boot_ratio"] - 0.5) < 0.05 and abs(out.loc[(26, "e"), "boot_ratio"] - 1) < 0.05
+    assert abs(out.loc[(26, "e"), "sd_ratio"] - 0.5) < 0.15 and np.isnan(out.loc[(26, "w"), "sd_ratio"])
+    assert bool(out.loc[(26, "e"), "excludes_zero"]) and out.loc[(26, "e"), "ci_low_rule"] <= 1 - 1.96 * 0.2 + 1e-12
+    assert not bool(out.loc[(26, "w"), "excludes_zero_rule"])

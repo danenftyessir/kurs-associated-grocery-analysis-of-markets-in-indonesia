@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Callable
 
 import numpy as np
@@ -208,3 +209,67 @@ def bootstrap_ci(profiles: pd.DataFrame, reps: pd.DataFrame) -> pd.DataFrame:
     out["ci_low"] = np.fmin(out["ci_low"], out["_lo"])          # fmin/fmax: NaN diabaikan, sisi lain yang dipakai
     out["ci_high"] = np.fmax(out["ci_high"], out["_hi"])
     return out.drop(columns=["_lo", "_hi"])
+
+
+BLOCK_COLUMNS = ["block_weeks", "commodity", "driver", "horizon", "estimate", "se", "boot_mean", "boot_ratio", "sd_boot",
+                 "sd_placebo", "sd_ratio", "ci_low", "ci_high", "ci_low_rule", "ci_high_rule", "excludes_zero",
+                 "excludes_zero_rule", "n_boot"]
+
+
+def _block_chunk(prep: _Prepared, estimator: Callable, items: list[tuple[int, np.ndarray]]) -> list[pd.DataFrame]:
+    out = []
+    for rep, idx in items:
+        pb, db, wb = prep.draw(idx)
+        out.append(_call(estimator, pb, db, wb, None).assign(rep=rep))
+    return out
+
+
+def block_replicates(cfg: Config, estimator: Callable[..., pd.DataFrame], panel: pd.DataFrame, drivers: pd.DataFrame,
+                     B: int, block_weeks: int, world: pd.DataFrame | None = None, n_jobs: int = 1) -> pd.DataFrame:
+    """EKSPLORATIF (D-182). B replikasi moving-block dengan panjang blok `block_weeks` (semua komoditas tiap replikasi) untuk
+    kepekaan panjang blok. Indeks minggu diundi berurutan dengan RNG yang sama dengan `joint_bootstrap` (cfg.seed + 1601), jadi
+    block_weeks = params.inference.block_weeks mereproduksi replikasi resmi; replikasi lalu dievaluasi paralel (joblib, n_jobs
+    potongan). estimator(panel_b, drivers_b[, world_b]) -> baris profil. Output: kolom REP + block_weeks."""
+    prep = _Prepared(panel, drivers, world)
+    rng = np.random.default_rng(cfg.seed + BOOT_OFFSET)
+    items = [(rep, moving_block_indices(prep.n_weeks(), int(block_weeks), rng)) for rep in range(B)]
+    if n_jobs < 0:
+        n_jobs = max(1, (os.cpu_count() or 1) + 1 + n_jobs)
+    if n_jobs <= 1:
+        parts = _block_chunk(prep, estimator, items)
+    else:
+        from joblib import Parallel, delayed
+        chunks = [items[k::n_jobs] for k in range(n_jobs) if items[k::n_jobs]]
+        parts = [d for ch in Parallel(n_jobs=n_jobs)(delayed(_block_chunk)(prep, estimator, c) for c in chunks)
+                 for d in ch]
+    return _stack(parts).sort_values(["rep"] + KEY, kind="stable").reset_index(drop=True).assign(block_weeks=int(block_weeks))
+
+
+def block_sensitivity(profiles: pd.DataFrame, replicates: pd.DataFrame, placebo: pd.DataFrame,
+                      drivers: tuple[str, ...] = ("e", "w"), horizons: tuple[int, ...] = (4, 8, 12)) -> pd.DataFrame:
+    """EKSPLORATIF (D-182). Ringkasan replikasi per panjang blok untuk sel nasional (driver × horizon): rerata & SD replikasi,
+    boot_ratio = rerata / estimasi (menyusut ke nol bila < 1, U107), sd_ratio = SD bootstrap / SD estimasi lintas replikasi plasebo
+    (sebaran sampling di bawah null), interval persentil 2,5–97,5 dan interval aturan resmi (yang lebih lebar dari ±1,96·SE dan
+    persentil), serta apakah keduanya tidak memuat nol. replicates: keluaran `block_replicates` (boleh beberapa block_weeks).
+    -> artefak `block_sensitivity`."""
+    key = ["commodity", "driver", "horizon"]
+
+    def nat(df: pd.DataFrame) -> pd.DataFrame:
+        return df[(df["level"] == "national") & df["driver"].isin(drivers) & df["horizon"].isin(horizons)]
+
+    base = nat(profiles)[key + ["estimate", "se"]]
+    sd_pl = nat(placebo).groupby(key)["estimate"].std().rename("sd_placebo").reset_index()
+    rows = []
+    for b, r in nat(replicates).groupby("block_weeks", sort=True):
+        g = r.groupby(key)["estimate"]
+        agg = pd.DataFrame({"boot_mean": g.mean(), "sd_boot": g.std(), "ci_low": g.quantile(0.025),
+                            "ci_high": g.quantile(0.975), "n_boot": g.size()}).reset_index()
+        rows.append(base.merge(agg, on=key, how="inner").merge(sd_pl, on=key, how="left").assign(block_weeks=int(b)))
+    out = pd.concat(rows, ignore_index=True)
+    out["boot_ratio"] = out["boot_mean"] / out["estimate"]
+    out["sd_ratio"] = out["sd_boot"] / out["sd_placebo"]
+    out["ci_low_rule"] = np.fmin(out["estimate"] - 1.96 * out["se"], out["ci_low"])
+    out["ci_high_rule"] = np.fmax(out["estimate"] + 1.96 * out["se"], out["ci_high"])
+    out["excludes_zero"] = (out["ci_low"] > 0) | (out["ci_high"] < 0)
+    out["excludes_zero_rule"] = (out["ci_low_rule"] > 0) | (out["ci_high_rule"] < 0)
+    return out[BLOCK_COLUMNS].sort_values(["block_weeks", "driver", "commodity", "horizon"]).reset_index(drop=True)

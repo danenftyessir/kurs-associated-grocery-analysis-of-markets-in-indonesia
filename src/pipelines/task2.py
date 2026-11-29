@@ -18,6 +18,20 @@ REQUIRES = ("profiles", "response_features", "placebo_stats", "boot_replicates")
 OPTIONAL = ("province_features",)   # pembanding partisi n_kota (D-140); notebook menariknya juga
 
 
+@tracked("task2")
+def run_extras(cfg: Config) -> None:
+    """EKSPLORATIF (D-182): dekomposisi varians berbobot presisi (komoditas, provinsi, interaksi; semua komoditas) dan
+    kepekaan normalisasi × linkage clustering terhadap plasebo -> artefak `variance_decomposition`, `cluster_sensitivity`.
+    Artefak Task 2 resmi (heterogeneity, cluster_selection, ...) tidak berubah. CLI: `python -m kagami task2 --extras`."""
+    require(cfg, *REQUIRES)
+    profiles, feats, placebo = (read_artifact(cfg, n) for n in ("profiles", "response_features", "placebo_stats"))
+    key_h = tuple(int(h) for h in cfg.params["lp"]["key_horizons"])
+    write_artifact(cfg, "variance_decomposition", heterogeneity.variance_decomposition(profiles, placebo, horizons=key_h))
+    X_raw = cluster_features.feature_matrix(cfg, feats, standardize=False).to_numpy()
+    P_raw = cluster_features.replicate_feature_matrices(cfg, placebo, standardize=False)
+    write_artifact(cfg, "cluster_sensitivity", stability.linkage_sensitivity(cfg, X_raw, P_raw))
+
+
 @tracked("task2")   # log eksekusi & evaluasi terpusat (WP-36, D-137)
 def run(cfg: Config) -> None:
     require(cfg, *REQUIRES)

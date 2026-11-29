@@ -6,10 +6,12 @@ from typing import Sequence
 
 import numpy as np
 import pandas as pd
+from scipy.cluster.hierarchy import fcluster, linkage
 from sklearn.cluster import KMeans
-from sklearn.metrics import adjusted_rand_score
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from kagami.models.clustering import ward_labels
+from kagami.stats.meta import holm
 from kagami.utils.config import Config
 
 CLUSTER_COLUMNS = ["province_id", "method", "k", "cluster", "jaccard", "weak"]
@@ -96,3 +98,71 @@ def compare_partitions(cfg: Config, labels: pd.Series, n_kota: pd.Series | None 
     if labels.nunique(dropna=True) < 2:
         out["ari"] = np.nan
     return out
+
+
+SENSITIVITY_SCALINGS = ("zscore", "raw", "noise")          # D-182: z-score resmi, satuan respons, skala derau plasebo
+SENSITIVITY_METHODS = (("ward", "euclidean"), ("average", "euclidean"), ("complete", "euclidean"),
+                       ("average", "cosine"), ("complete", "cosine"))
+SENSITIVITY_COLUMNS = ["scaling", "linkage", "distance", "k_best", "silhouette_max", "placebo_p95", "p_placebo",
+                       "p_holm", "accepted", "n_placebo"]
+
+
+def _zscore_cols(X: np.ndarray) -> np.ndarray:
+    sd = X.std(axis=0)
+    return np.where(sd > 0, (X - X.mean(axis=0)) / np.where(sd > 0, sd, 1.0), 0.0)
+
+
+def _best_k(X: np.ndarray, ks: Sequence[int], method: str, metric: str) -> tuple[int, float]:
+    if metric == "cosine" and (np.linalg.norm(X, axis=1) == 0).any():
+        return 1, np.nan                                   # kosinus tak terdefinisi untuk vektor nol
+    Z = linkage(X, method=method, metric=metric)
+    best_k, best_s = 1, -np.inf
+    for k in ks:
+        if k < 2 or k >= len(X):
+            continue
+        lab = fcluster(Z, t=k, criterion="maxclust")
+        if len(np.unique(lab)) < 2:
+            continue
+        sc = float(silhouette_score(X, lab, metric=metric))
+        if sc > best_s:
+            best_k, best_s = k, sc
+    return (best_k, best_s) if np.isfinite(best_s) else (1, np.nan)
+
+
+def linkage_sensitivity(cfg: Config, X_raw: np.ndarray, placebo_raw: list[np.ndarray]) -> pd.DataFrame:
+    """EKSPLORATIF (D-182). Kepekaan pemilihan k terhadap normalisasi × linkage/jarak; keputusan praregistrasi k tetap dari
+    `models.clustering.select_k` (Ward, Euclidean, z-score).
+
+    X_raw / placebo_raw = matriks fitur dalam satuan respons (`feature_matrix(..., standardize=False)`,
+    `replicate_feature_matrices(..., standardize=False)`). Normalisasi: zscore (per kolom per matriks, sama dengan resmi), raw, noise
+    (setiap kolom dibagi SD kolom itu di seluruh matriks plasebo, sama untuk asli & plasebo). Metode: SENSITIVITY_METHODS.
+    Untuk tiap varian: silhouette maksimum atas k ∈ params.clustering.k_range (k ≥ 2), ambang persentil
+    params.clustering.silhouette_placebo_pct dari silhouette maksimum tiap matriks plasebo yang diproses sama, p plasebo
+    (1 + #null ≥ asli)/(1 + R), Holm atas semua varian. -> artefak `cluster_sensitivity`.
+    """
+    p = cfg.params["clustering"]
+    ks = [int(k) for k in p["k_range"] if int(k) >= 2]
+    pct = float(p["silhouette_placebo_pct"])
+    X_raw = np.asarray(X_raw, float)
+    P_raw = [np.asarray(A, float) for A in placebo_raw]
+    sd = np.vstack(P_raw).std(axis=0)
+    sd = np.where(sd > 0, sd, 1.0)
+    scale = {"zscore": _zscore_cols, "raw": lambda A: A, "noise": lambda A: A / sd}
+    rows = []
+    for name in SENSITIVITY_SCALINGS:
+        f = scale[name]
+        X, P = f(X_raw), [f(A) for A in P_raw]
+        for method, metric in SENSITIVITY_METHODS:
+            k_star, s_star = _best_k(X, ks, method, metric)
+            null = np.array([_best_k(A, ks, method, metric)[1] for A in P])
+            fin = np.isfinite(null)
+            p95 = float(np.percentile(null[fin], pct)) if fin.any() else np.nan
+            pv = (1 + int((null[fin] >= s_star).sum())) / (1 + int(fin.sum())) if fin.any() and np.isfinite(s_star) \
+                else np.nan
+            rows.append({"scaling": name, "linkage": method, "distance": metric, "k_best": k_star,
+                         "silhouette_max": s_star, "placebo_p95": p95, "p_placebo": pv,
+                         "accepted": bool(np.isfinite(s_star) and np.isfinite(p95) and s_star > p95),
+                         "n_placebo": int(fin.sum())})
+    out = pd.DataFrame(rows)
+    out["p_holm"] = holm(out["p_placebo"].to_numpy(float))
+    return out[SENSITIVITY_COLUMNS]

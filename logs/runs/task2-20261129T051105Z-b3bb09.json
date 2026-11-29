@@ -1,0 +1,139 @@
+{
+ "run_id": "task2-20261129T051105Z-b3bb09",
+ "task_id": "task2",
+ "run_type": "execution",
+ "status": "success",
+ "started_at": "2026-11-29T05:11:05.470383+00:00",
+ "finished_at": "2026-11-29T05:17:26.950695+00:00",
+ "duration_s": 381.017,
+ "evaluation_s": 0.122,
+ "pipeline_id": null,
+ "parent_run_ids": [
+  "task1-20261124T033554Z-6beae2"
+ ],
+ "dataset_id": "raw:c96ce7572b4c",
+ "platform": "local",
+ "python": "3.13.7",
+ "git_commit": "c25ec3cf6c93d819272559a5aa57b1e711e35758",
+ "git_branch": "dev",
+ "config_sha256": {
+  "params.yaml": "43ed1daa3ac854461f6db9ca420b4668601ddf2819e237d6bab1cb4b4f1fb078",
+  "commodities.yaml": "537bb86f32a7d6ac74742c79c36f6b61f6e3fbc320373f83b84dfb19dcba0247"
+ },
+ "code_sha256": "a74b2973bcd1dab74560b1906dd1d02d611e3a3667ef45924097a0125e455def",
+ "git_dirty": true,
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.3.4",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "scikit-learn": "1.8.0"
+ },
+ "evaluator_version": "2026-11-24.d144",
+ "kind": "clustering",
+ "algorithms": [
+  "Q/τ²/I² vs plasebo + BH",
+  "Ward (Euclidean)",
+  "K-Means (pembanding)",
+  "stabilitas bootstrap Jaccard",
+  "uji struktur tertanam"
+ ],
+ "params": {
+  "clustering": {
+   "k_range": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "feature_horizons": [
+    4,
+    8,
+    12
+   ],
+   "silhouette_placebo_pct": 95,
+   "kmeans_restarts": 50,
+   "jaccard_weak": 0.6,
+   "planted_deltas": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "planted_reps": 200
+  },
+  "seed": 20261121
+ },
+ "call_args": {},
+ "inputs": [
+  {
+   "name": "profiles",
+   "path": "results/task1/profiles.parquet",
+   "location": "out_dir",
+   "sha256": "4cb0f1219e9e3ef9be31d0177e5bc0b71f3b3ee4e55938a7b0893eee9828e55f",
+   "bytes": 650669,
+   "rows": null,
+   "columns": null,
+   "missing_cells": null,
+   "memory_mb": null,
+   "producer_run_id": "task1-20261124T033554Z-6beae2"
+  },
+  {
+   "name": "response_features",
+   "path": "results/task1/response_features.parquet",
+   "location": "out_dir",
+   "sha256": "03e750d7073fa5043656343e056b7814c853b77b52ad31a8f653ca753924d124",
+   "bytes": 25295,
+   "rows": null,
+   "columns": null,
+   "missing_cells": null,
+   "memory_mb": null,
+   "producer_run_id": "task1-20261124T033554Z-6beae2"
+  },
+  {
+   "name": "placebo_stats",
+   "path": "results/task1/placebo_stats.parquet",
+   "location": "out_dir",
+   "sha256": "beec0c831c7c1d713ca6a3a2534a05c50ac54cff1386050f65c344785969c86d",
+   "bytes": 14453728,
+   "rows": null,
+   "columns": null,
+   "missing_cells": null,
+   "memory_mb": null,
+   "producer_run_id": "task1-20261124T033554Z-6beae2"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "variance_decomposition",
+   "path": "results/task2/variance_decomposition.csv",
+   "location": "out_dir",
+   "sha256": "85d38c21cfe2bd32a7ac5d8ef78301f98d080636bc059967e5ca4a4b1fda30ab",
+   "bytes": 1189,
+   "rows": 9,
+   "columns": 11,
+   "missing_cells": 0,
+   "memory_mb": 0.001,
+   "producer_run_id": null
+  },
+  {
+   "name": "cluster_sensitivity",
+   "path": "results/task2/cluster_sensitivity.csv",
+   "location": "out_dir",
+   "sha256": "0c02c5d303dc5cb16a2f32b303e220019b84214febd3b6b507d8c4d4f7dab523",
+   "bytes": 1371,
+   "rows": 15,
+   "columns": 10,
+   "missing_cells": 0,
+   "memory_mb": 0.003,
+   "producer_run_id": null
+  }
+ ],
+ "peak_rss_mb": 440.6,
+ "error_type": null,
+ "note": null,
+ "schema_version": 3
+}

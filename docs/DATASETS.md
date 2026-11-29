@@ -94,6 +94,10 @@ Menghapus permanen file lama adalah keputusan Danen (inventaris tim: "Hapus file
   09.00–11.00 WIB; data diharapkan terbit 13.00 WIB; dalam kondisi tertentu revisi masih dapat dilakukan sampai hari berikutnya
   (U110: tidak disebut hari kalender atau hari kerja); bila pasar tidak beroperasi (mis. bencana), harga hari itu diambil dari hari
   sebelumnya (relevan untuk status `carry_forward`, U22).
+- Revisi teramati (validasi prospektif putaran E1, 2026-11-29): unduhan ulang penuh eceran s.d. 2026-11-27 vs snapshot `pihps` = 0 dari
+  2,45 juta harga berubah pada 2017-03-29..2026-11-18, dan tidak ada harga yang hilang atau terisi belakangan. Snapshot `pihps` diambil
+  2026-11-19 00.54 WIB (`MANIFEST.csv`), jadi harga 18 Nov baru berumur ± 12 jam saat diambil dan masih dalam jendela revisi FAQ; harga itu
+  tetap identik. Satu pengamatan, bukan konfirmasi jendela revisi (U110). Rincian `docs/audit/20261127_prospective_validation/FORWARD_VALIDATION_RESULTS.md` §E1.
 
 ### PIHPS pedagang besar (`pihps_wholesale`, opsional, pilot D-150)
 - Zip 34 CSV `pihps_provNN_<Nama>.csv` + `MANIFEST.csv` + `ERRORS.json`, **format sama dengan `pihps`** (lebar: `province_id,

@@ -112,6 +112,11 @@ Profil 7 wilayah: spesifikasi M1.1 pada `panel_weekly_region`.
   h kunci; null = |t*| semua provinsi × replikasi plasebo pada sel (i, driver, h) yang sama (provinsi dapat dipertukarkan di bawah null);
   crit, interval, dan p seperti di atas; q BH per sel atas provinsi. Deskriptif; uji heterogenitas konfirmatori tetap H0-Het (M2 butir 1).
 
+- Kepekaan panjang blok (D-182, eksploratif, `task1 --blocks`, artefak `block_sensitivity`): bootstrap profil nasional h kunci
+  dengan blok 13 (resmi; replikasi 0..198 `boot_replicates`, identik dengan rerun), 26, dan 52 minggu, B = 199, RNG sama. Per sel:
+  boot_ratio = rerata replikasi / estimasi, sd_ratio = SD bootstrap / SD estimasi lintas replikasi plasebo, interval persentil dan
+  interval aturan resmi. Interval resmi praregistrasi tidak diganti.
+
 ### M1.6 Penyusutan EB (WP-17)
 Per (i, driver, h): τ² DerSimonian–Laird dari δ(i,r,h) dan s²(i,r,h) (REML sebagai cek).
 δ̂^EB = μ + τ²/(τ²+s²)·(δ − μ). τ² = 0 → semua provinsi = μ (dilaporkan sebagai temuan).
@@ -140,6 +145,15 @@ A8 = β⁺(8) − β⁻(8) (level komoditas).
    recovery = P(k terpilih = k_true ∧ ARI ≥ 0,8). Batas deteksi = δ terkecil dengan recovery ≥ 0,8 (NaN bila tak tercapai di grid).
    Menanam setelah penyusutan keliru: kolom dengan τ² = 0 menjadi konstan sehingga δ kecil pun terdeteksi (U105).
 6. **Interpretasi (WP-20):** label netral K1, K2, …; ARI vs zona HET beras, Jawa/luar Jawa, kuantil n_kota.
+7. **Dekomposisi varians (D-182, eksploratif, `task2 --extras`, artefak `variance_decomposition`):** respons provinsi
+   $B_{ir} = \beta_i + \delta_{ir}$; varians derau tiap sel = varians estimasi sel itu lintas replikasi `placebo_stats`.
+   σ²_komoditas = τ² REML antar β̂ nasional; σ²_provinsi & σ²_interaksi = REML model acak bersilang pada δ̂ mentah dengan efek
+   tetap komoditas, Var(δ̂) = σ²_provinsi·ZZ' + σ²_interaksi·I + diag(derau) (sel berderau besar berbobot kecil, semua komoditas).
+   Null = estimator sama pada replikasi plasebo yang memuat semua komoditas; p = (1 + #null ≥ asli)/(1 + R); porsi dari excess
+   di atas rerata null. Menggantikan dekomposisi tanpa bobot dengan subset enam komoditas pasca-hoc (D-181).
+8. **Kepekaan normalisasi × linkage (D-182, eksploratif, artefak `cluster_sensitivity`):** 3 normalisasi (z-score resmi, satuan
+   respons, skala derau = kolom dibagi SD plasebonya) × 5 metode (Ward, average, complete dengan Euclidean; average, complete
+   dengan kosinus); ambang p95 plasebo per varian, Holm atas 15 varian. Keputusan k resmi tetap dari langkah 3.
 
 ## M3 — Task 3 asosiasi
 

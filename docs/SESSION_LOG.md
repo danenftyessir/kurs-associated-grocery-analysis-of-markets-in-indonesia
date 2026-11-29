@@ -9,6 +9,38 @@ diubah, yang belum selesai/diblokir. Pesan ke anggota lain (artefak terbit, perm
 
 ## Danen
 
+### 2026-11-29 — Danen: WP-16/18/20 ✅ (perbaikan metode berprinsip, D-182)
+- Permintaan: perbaiki normalisasi & analisis yang tidak lolos. Tidak menukar metode praregistrasi ke varian yang lolos; protokol
+  dibekukan dulu (`docs/audit/20261129_perbaikan_metode/PROTOKOL.md`), lalu `src/`: `heterogeneity.variance_decomposition`/`crossed_reml`,
+  `inference.block_replicates`/`block_sensitivity`, `stability.linkage_sensitivity`; `task2 --extras`, `task1 --blocks`; 6 tes baru (443 lolos).
+- Hasil: komoditas 93% / 96% variasi di atas plasebo (10 komoditas, h 4 / 8); blok 52 boot_ratio 0,65 (resmi 0,43), tahan: minyak goreng
+  ω h 4/8/12 & daging ayam β_e(8); clustering 15 varian, 0 lolos Holm. Makalah Google Docs diperbarui (abstrak, 4.4, 5.3, 5.5, 6.1, T24, T28).
+- `dist/` dibangun ulang sesudah perubahan `src/` ini; belum di-commit.
+
+### 2026-11-29 — Danen: validasi prospektif putaran E1 (interim)
+- Protokol §3 dijalankan untuk target minggu 2026-11-23..27 (h 4 origin 10-26, h 8 origin 09-28): `integrity_check.py` lolos
+  (`hasil/integrity_2026-11-29.json`), snapshot eceran s.d. 2026-11-27 diunduh 02.47–03.16 WIB ke `data/raw/bi_pihps/forward/`
+  (3.978 permintaan, 0 galat), kelengkapan Jumat 328/340 (median 338), 0 revisi historis (skrip baru `scripts/snapshot_check.py`, tanpa label).
+- Evaluator beku: `IW_NAT` KONSISTEN h 4 / h 8; `FR_REF` KONSISTEN; `FR_CITY` KONSISTEN h 4, TIDAK_TERBUKTI h 8; K4-E80 NOT_PROVEN
+  (ΔAP −0,091 / −0,069). Tidak ada kegagalan besar. Rincian D-152/D-158 per komoditas tidak dibuat (PV-3 tidak dibekukan).
+- `results/`, app, makalah tidak diubah. Berkas baru belum di-commit: keluaran evaluator di tiga folder `hasil/`, `snapshot_check.py`.
+- `dist/kagami_submission.zip` dibangun ulang (389 → 394 file, 48,4 MB; tanpa data mentah PIHPS); `kagami_code.zip` tetap (kode tidak berubah).
+- Tinjauan E1 (deskriptif, `scripts/historical_context.py`): C1-tuned dalam rentang origin uji 2024+ (macro F1 persentil 0,70 / 0,47; bias naik
+  0,86 / 0,81 = drift D-148 yang sudah dikenal); K4 ΔAP persentil 0,08 / 0,14, belum di luar sejarah → tidak ada perubahan model. Bukti U110:
+  harga 17 & 18 Nov (diambil ± 12 jam sesudah terbit) identik 11 hari kemudian. PV-10 (commit 2 skrip sebelum E2) & PV-11 (`integrity_check`
+  menimpa berkas hari yang sama) dicatat; tiga baris "perlu di-commit" basi di CLAUDE.md §2 diperbaiki.
+- Berikutnya: E2 Minggu 2026-12-20 (keputusan final h 4); bandingkan harga 23–27 Nov snapshot E2 vs E1 (PV-9).
+
+### 2026-11-29 — Danen: WP-33/34 ✅ (makalah Google Docs menurut feedback juri, D-181)
+- Dokumen dibaca lewat tampilan `mobilebasic` (tanpa unduh), 29 revisi teks lewat Cari & Ganti di editor (tanpa bab/subbab baru),
+  Gambar 8 jaringan eksposur disisipkan lewat Chrome (tempel dari clipboard), Gambar 8–26 lama → 9–27. Verifikasi ulang: setiap teks
+  baru tepat 1×, Gambar 1–27 masing-masing 2×.
+- Analisis eksploratif baru (`docs/audit/20261129_feedback_juri/`): dekomposisi varians (6 komoditas presisi: komoditas 75%, interaksi
+  19%, provinsi 6% excess di atas plasebo, h 8), kepekaan clustering (9/10 varian tidak lolos; 1 lolos tipis = pola daging ayam),
+  resmi vs terkalibrasi (3/4/0/41), daging ayam per episode, penelusuran OpenAlex (1.822 → 43, tidak ada studi serupa).
+- Koreksi angka makalah: studi peristiwa 5,3% (19/360), app 9 halaman hasil, 35 vs 39 artefak. `results/` & `kagami_makalah.tex` tidak diubah.
+- Berikutnya: baca ulang makalah Google Docs bersama tim, ekspor PDF, bangun ulang `dist/` bila laporan audit baru ikut zip.
+
 ### 2026-11-28 — Danen: WP-31 🔶 (audit kata ambigu, D-180)
 - Teks render beranda & Cerita data dibaca ulang: 5 jenis ambiguitas (istilah tanpa penjelasan, makna ganda, rujukan kabur, tanda,
   angka tanpa makna) → istilah tunggal "kebetulan", "rupiah melemah", "paling banyak", kepekaan didefinisikan, "naik/turun x%". Klaim

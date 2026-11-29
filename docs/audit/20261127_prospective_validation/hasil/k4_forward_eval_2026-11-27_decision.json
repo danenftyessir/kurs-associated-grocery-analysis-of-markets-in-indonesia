@@ -1,0 +1,37 @@
+{
+ "data_last_date": "2026-11-27",
+ "pihps_zip_sha256": "24b079be6c36847234e61e8212523148f79b3c21ec75badde3a58c9b9382baa5",
+ "preds_sha256": "eb1f10db5f583a5d4a0137b09471cc6cf352fd772fde822181c88487a22c7199",
+ "decision": {
+  "4": {
+   "flag": "NOT_PROVEN",
+   "d_ap_vs_c1t": -0.0907550821145465,
+   "d_ap_vs_c1t_ci": [
+    -0.26414337194444887,
+    -0.007326038124443795
+   ],
+   "ap_k4_e80": 0.11714766419837547,
+   "ap_c1t": 0.20790274631292197,
+   "ap_clims_e80": 0.05489781711501169,
+   "n_origins": 1,
+   "n_origins_frozen": 4,
+   "interim": true,
+   "fail_threshold": -0.14
+  },
+  "8": {
+   "flag": "NOT_PROVEN",
+   "d_ap_vs_c1t": -0.06862583702034084,
+   "d_ap_vs_c1t_ci": [
+    -0.28284461447093384,
+    0.009532898031527194
+   ],
+   "ap_k4_e80": 0.066019076775031,
+   "ap_c1t": 0.13464491379537183,
+   "ap_clims_e80": 0.033681630546955624,
+   "n_origins": 1,
+   "n_origins_frozen": 8,
+   "interim": true,
+   "fail_threshold": -0.14
+  }
+ }
+}

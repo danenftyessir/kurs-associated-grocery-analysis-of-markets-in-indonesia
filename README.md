@@ -622,6 +622,18 @@ sama dengan Task 4. Hasilnya tercatat di log evaluasi (`python -m kagami runs`, 
 python -m kagami task4 --direction
 ```
 
+Perbaikan metode pasca-feedback juri (D-182, eksploratif; artefak resmi tidak berubah): dekomposisi varians berbobot presisi
+untuk pertanyaan komoditas atau lokasi, kepekaan normalisasi × linkage clustering, dan kepekaan panjang blok bootstrap
+(± 5 menit dengan 12 inti). Laporan: `docs/audit/20261129_perbaikan_metode/RESULTS.md`.
+
+```powershell
+python -m kagami task2 --extras
+```
+
+```powershell
+python -m kagami task1 --blocks
+```
+
 Klasifier arah tuned (D-145, eksploratif): C1 + fitur dinamika harga (deviasi dari rerata bergerak dan antarprovinsi, sinyal
 komoditas nasional, lag panjang, musiman) dengan hyperparameter yang dipilih pada origin 2021–2023 saja. Pada origin uji
 2024–2026, macro F1 arah 0,677 / 0,680 (h 4 / h 8) vs TimesFM 0,618 / 0,621. Laporan: `docs/audit/20261124_task4_optimasi_arah.md`.
