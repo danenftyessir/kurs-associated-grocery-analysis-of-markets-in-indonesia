@@ -21,6 +21,33 @@ REQUIRES = ("drivers_weekly", "world_prices_weekly", "episodes", "panel_weekly_r
 OPTIONAL = ("panel_weekly",)   # dipakai bila ada (profil nasional, provinsi, bootstrap, plasebo); notebook menariknya juga
 
 
+@tracked("task1")
+def run_blocks(cfg: Config, blocks: tuple[int, ...] | None = None, n_jobs: int = -1) -> None:
+    """EKSPLORATIF (D-182): kepekaan panjang blok bootstrap untuk profil nasional pada h kunci (U107). Blok resmi
+    (params.inference.block_weeks) diambil dari `boot_replicates` replikasi 0..bootstrap_B_nonfocus−1 (identik dengan rerun);
+    blok lain (default 2× dan 4× blok resmi) dihitung ulang dengan RNG yang sama, B = bootstrap_B_nonfocus, semua komoditas
+    -> artefak `block_sensitivity`. Interval resmi `profiles` tidak berubah. CLI: `python -m kagami task1 --blocks [26 52]`."""
+    require(cfg, *REQUIRES, "panel_weekly", "profiles", "placebo_stats", "boot_replicates")
+    p = cfg.params["inference"]
+    base, B = int(p["block_weeks"]), int(p["bootstrap_B_nonfocus"])
+    blocks = tuple(int(b) for b in (blocks or (2 * base, 4 * base)) if int(b) != base)
+    drv, world, elig, panel = (read_artifact(cfg, n) for n in
+                               ("drivers_weekly", "world_prices_weekly", "eligibility", "panel_weekly"))
+    key_h = [int(h) for h in cfg.params["lp"]["key_horizons"]]
+
+    def est(pb, db, wb):
+        return lp.national_profiles(cfg, pb, db, wb, elig=elig, horizons=key_h)
+
+    off = read_artifact(cfg, "boot_replicates")
+    reps = [off[(off["level"] == "national") & (off["rep"] < B)].assign(block_weeks=base)]
+    for b in blocks:
+        print(f"[task1] bootstrap blok {b} minggu, B = {B}")
+        reps.append(inference.block_replicates(cfg, est, panel, drv, B, b, world=world, n_jobs=n_jobs))
+    write_artifact(cfg, "block_sensitivity",
+                   inference.block_sensitivity(read_artifact(cfg, "profiles"), pd.concat(reps, ignore_index=True),
+                                               read_artifact(cfg, "placebo_stats"), horizons=tuple(key_h)))
+
+
 @tracked("task1")   # log eksekusi & evaluasi terpusat (WP-36, D-137)
 def run(cfg: Config) -> None:
     require(cfg, *REQUIRES)

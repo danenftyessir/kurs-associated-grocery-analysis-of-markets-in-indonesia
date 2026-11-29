@@ -415,6 +415,42 @@ Hasil (data asli, h = 8): beras −0,14 (−0,55..0,26) p 0,49; daging sapi −0
 daging ayam (q 0,050, tepat di ambang fdr_q → rapuh, tulis apa adanya); 8 komoditas lain tidak terdeteksi. Clustering tetap jalan (D-004):
 k = 1. Batas deteksi struktur tertanam belum boleh dikutip (U105).
 
+### D-182 — Perbaikan metode berprinsip pasca-feedback: dekomposisi varians berbobot presisi 10 komoditas, kepekaan panjang blok bootstrap, kepekaan normalisasi × linkage; masuk pipeline · FINAL · eksploratif · 2026-11-29 (WP-16, WP-18, WP-20) · Danen
+Danen meminta perbaikan untuk normalisasi dan analisis D-181 yang "tidak lolos/bisa dioptimasi". Ditolak: menjadikan varian clustering yang
+kebetulan lolos (satuan asli, average, kosinus) sebagai metode utama, atau mengganti interval resmi (p-hacking, deviasi pasca-hasil).
+Dilakukan, dengan protokol dibekukan sebelum run (`docs/audit/20261129_perbaikan_metode/PROTOKOL.md`, sha256 `534c441c…`, 12.05 WIB):
+(1) `heterogeneity.variance_decomposition` + `crossed_reml`: τ² REML antar β̂ nasional & REML model acak bersilang pada δ̂ mentah, derau sel =
+varians plasebo, null 199 replikasi, semua 10 komoditas (menggantikan dekomposisi tanpa bobot enam komoditas pasca-hoc D-181): komoditas 93% /
+96% variasi di atas plasebo pada h 4 / 8 (p 0,005 / 0,010), interaksi 7% (h 4, p 0,005), provinsi umum ≤ 1% (h 8 p 0,050, tidak terdeteksi),
+h 12 tidak ada komponen. (2) `inference.block_replicates` + `block_sensitivity`: blok 13 (resmi, rerun identik 1,6e-12) / 26 / 52 minggu, B 199,
+48 sel nasional: median boot_ratio 0,43 / 0,61 / 0,65, SD bootstrap/plasebo 1,11 / 1,08 / 0,98, sel tidak memuat nol 3 / 4 / 4; tahan di blok
+panjang: minyak goreng ω h 4/8/12 & daging ayam β_e(8); daging ayam β_e(4) & gula β_e(4) tidak. (3) `stability.linkage_sensitivity`: 15 varian
+(+ normalisasi skala derau), Holm: 0 lolos (terkecil 0,39); skala derau 0/5 → k = 1 tetap. Pipeline `task2.run_extras` (`kagami task2 --extras`)
+dan `task1.run_blocks` (`kagami task1 --blocks`), 3 artefak eksploratif baru (`variance_decomposition`, `cluster_sensitivity`,
+`block_sensitivity`; registri 42), tes di `test_heterogeneity`, `test_clustering`, `test_inference`. Pengecualian pembekuan `results/`: artefak
+baru ditambahkan, 39 artefak lama tidak berubah. Tidak ada kunci `params.yaml` baru (blok = 2× & 4× `inference.block_weeks`). Rincian
+`docs/audit/20261129_perbaikan_metode/RESULTS.md`.
+
+### D-181 — Makalah versi Google Docs direvisi menurut feedback juri: jaringan eksposur (Gambar 8), dekomposisi varians & kepekaan clustering eksploratif, penelusuran pustaka terstruktur · FINAL · eksploratif · 2026-11-29 (WP-33, WP-34) · Danen
+Danen menilai makalah versi Google Docs (`Template_Makalah_Data_Mining_INDONERIS_2026.docx`) sebagai juri (keaslian 17/20, dataset 13/15,
+metode 7/10, manfaat 15/20, lima perhatian, 12 pertanyaan) dan meminta grafik jaringan eksposur di Bab 3.3 tanpa menambah bab/subbab.
+Keputusan Danen: baca dokumen lewat editor (tanpa unduh docx), gambar lewat Chrome, edit langsung, analisis baru boleh sebagai tingkat
+bukti 3 tanpa mengubah `results/`. (1) Gambar 8 baru = jaringan eksposur dari `exposure.csv` + `commodities.yaml`
+(`docs/paper/scripts/make_figure_eksposur.py`): kurs → harga dunia dalam rupiah → 10 komoditas, tebal garis kurs ∝ rasio impor, bobot
+pakan di kotak; Gambar 8–26 lama dinomori ulang 9–27. (2) Dekomposisi varians respons provinsi (β nasional + δ mentah, driver e) terhadap
+499 replikasi plasebo: pada enam komoditas presisi, h 8 komponen komoditas 5,6× plasebo (p 0,002, 75% excess), interaksi 19% (p 0,012),
+provinsi umum 6% (p 0,024); h 4 serupa; 10 komoditas atau h 12 tidak ada komponen di atas plasebo. Pemilihan enam komoditas pasca-hoc.
+(3) Kepekaan k: 10 kombinasi linkage × jarak × normalisasi dengan ambang plasebo dihitung ulang; 9 tidak lolos, 1 (satuan asli, average,
+kosinus) lolos tipis (0,725 vs 0,698, p 0,026; Bonferroni 0,26) = enam provinsi timur yang didorong deviasi daging ayam → k = 1 tetap.
+(4) Penelusuran OpenAlex terstruktur (10 kueri, 1.822 judul unik, 241 saring otomatis, 43 saring judul): tidak ada studi respons harga eceran
+per komoditas × provinsi terhadap kurs. (5) Teks: kriteria simbol matriks SOTA, kebaruan = integrasi bukan algoritma baru, nilai tambah
+dataset, penyelarasan frekuensi, plasebo clustering, pilihan data di dalam origin & DM per origin, LP vs ARDL, mekanisme daging ayam (2 dari 12
+episode), resmi vs terkalibrasi berdampingan (3 keduanya, 4 hanya terkalibrasi, 0 hanya resmi), Rp89 bukan ambang intervensi, tiga tingkat
+manfaat (terverifikasi belum ada), prediksi maju belum bukti. Koreksi angka: studi peristiwa 19/360 = 5,3% (bukan 4,9%), app 9 halaman hasil
+(bukan 8), 35 vs 39 artefak dijelaskan. Ditolak: klaim tinjauan sistematis (satu basis data, bukan PRISMA), mengganti interval resmi dengan
+terkalibrasi (deviasi pasca-hasil), subbab baru. `results/`, artefak, dan `kagami_makalah.tex` tidak diubah. Rincian
+`docs/audit/20261129_feedback_juri/RESULTS.md`.
+
 ### D-180 — Audit kata ambigu di teks app (beranda, Cerita data, halaman terkait) · FINAL (teknis) · 2026-11-28 (WP-31, WP-34) · Danen
 Atas permintaan Danen, semua teks yang tampil di beranda dan Cerita data (dirender dari artefak asli, termasuk judul, subjudul, legenda,
 dan keterangan grafik) dibaca ulang untuk mencari kata yang ambigu. Lima jenis masalah: (1) istilah tanpa penjelasan: "hasil kurs acak"

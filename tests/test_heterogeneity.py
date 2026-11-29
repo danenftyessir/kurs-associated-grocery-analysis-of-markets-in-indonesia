@@ -126,3 +126,57 @@ def test_kendall_exact_ten_commodities(cfg):
     assert r["p_greater"] == pytest.approx(1 / factorial(10))         # hanya urutan identitas
     assert r["p_value"] == pytest.approx(2 / factorial(10))
     assert r["jackknife_min"] == pytest.approx(1.0) and r["ci_high"] <= 1.0
+
+
+# ---------------- D-182: dekomposisi varians berbobot presisi ----------------
+from kagami.evaluation.heterogeneity import DECOMP_COLUMNS, crossed_reml, variance_decomposition  # noqa: E402
+
+
+def _crossed(rng, s_b, s_c, I=10, R=34):
+    com, prov = np.repeat(np.arange(I), R), np.tile(np.arange(R), I)
+    noise = np.repeat(rng.uniform(0.01, 2.0, I), R)                 # komoditas berderau besar & kecil
+    y = 0.3 * com + rng.normal(0, np.sqrt(s_b), R)[prov] + rng.normal(0, np.sqrt(s_c), I * R) + rng.normal(0, np.sqrt(noise))
+    return y, com, prov, noise
+
+
+def test_crossed_reml_recovers_components_and_zero():
+    rng = np.random.default_rng(0)
+    est = np.array([crossed_reml(*_crossed(rng, 0.3, 0.1)) for _ in range(15)])
+    assert abs(est[:, 0].mean() - 0.3) < 0.12 and abs(est[:, 1].mean() - 0.1) < 0.04
+    zero = np.array([crossed_reml(*_crossed(rng, 0.0, 0.0)) for _ in range(15)])
+    assert zero.mean(axis=0).max() < 0.03 and (zero >= 0).all()
+
+
+def _decomp_data(rng, betas, s_b=0.0, s_c=0.0, n_prov=20, rep=None):
+    """β̂ nasional = betas + derau; δ̂ provinsi = b_r + c_ir + derau (derau berbeda per komoditas)."""
+    coms = [f"k{i}" for i in range(len(betas))]
+    u = np.linspace(0.005, 0.5, len(coms))                          # varians derau nasional
+    b = rng.normal(0, np.sqrt(s_b), n_prov) if s_b else np.zeros(n_prov)
+    rows = [{"level": "national", "unit": "ALL", "commodity": c, "driver": "e", "horizon": 8,
+             "estimate": betas[i] + rng.normal(0, np.sqrt(u[i])), "shrunk": False} for i, c in enumerate(coms)]
+    for i, c in enumerate(coms):
+        d = b + (rng.normal(0, np.sqrt(s_c), n_prov) if s_c else 0) + rng.normal(0, np.sqrt(4 * u[i]), n_prov)
+        rows += [{"level": "province", "unit": r + 1, "commodity": c, "driver": "e", "horizon": 8, "estimate": d[r] - d.mean(),
+                  "shrunk": False} for r in range(n_prov)]
+    df = pd.DataFrame(rows)
+    return df.assign(rep=rep) if rep is not None else df
+
+
+def test_variance_decomposition_detects_commodity_component():
+    rng = np.random.default_rng(3)
+    obs = _decomp_data(rng, betas=np.array([-1.5, -0.5, 0.0, 0.4, 1.0, 2.0]))
+    placebo = pd.concat([_decomp_data(rng, betas=np.zeros(6), rep=r) for r in range(39)], ignore_index=True)
+    raw = variance_decomposition(obs, placebo, horizons=(8,))
+    out = raw.set_index("component")
+    assert list(raw.columns) == DECOMP_COLUMNS and set(out.index) == {"commodity", "province", "interaction"}
+    assert out.loc["commodity", "p_placebo"] == 1 / 40 and out.loc["commodity", "share_excess"] > 0.8
+    assert out.loc["province", "p_placebo"] > 0.05 and (out["n_placebo"] == 39).all()
+    assert abs(out["share_excess"].sum() - 1) < 1e-12 and (out["n_commodities"] == 6).all()
+
+
+def test_variance_decomposition_province_signal():
+    rng = np.random.default_rng(4)
+    obs = _decomp_data(rng, betas=np.zeros(6), s_b=0.5)
+    placebo = pd.concat([_decomp_data(rng, betas=np.zeros(6), rep=r) for r in range(39)], ignore_index=True)
+    out = variance_decomposition(obs, placebo, horizons=(8,)).set_index("component")
+    assert out.loc["province", "p_placebo"] <= 0.05 and out.loc["province", "excess"] > 0.2

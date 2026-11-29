@@ -4,6 +4,8 @@
   snapshot          hash semua file mentah -> data/raw/checksums.csv
   download [KEY..]  Tingkat C: unduh ulang sumber http / cetak instruksi manual
   stage0|task1|task2|task3|task4|robustness   jalankan satu tahap (= satu notebook)
+  task1 --blocks [B..]   kepekaan panjang blok bootstrap EKSPLORATIF (D-182) -> block_sensitivity
+  task2 --extras    dekomposisi varians & kepekaan normalisasi/linkage clustering EKSPLORATIF (D-182)
   task4 --direction klasifier arah EKSPLORATIF (D-141) -> direction_preds (uji resmi tidak berubah)
   task4 --direction-tuned [M..]  klasifier arah tuned EKSPLORATIF C1t/C2t (D-145) -> direction_tuned_preds
   task4 --deep [M..] PatchTST/TSMixer/TimesFM 3.0 EKSPLORATIF (D-142) -> deep_preds
@@ -100,6 +102,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="task4: hanya klasifier arah EKSPLORATIF (D-141) -> direction_preds; uji resmi tidak berubah")
     ap.add_argument("--direction-tuned", action="store_true",
                     help="task4: klasifier arah tuned EKSPLORATIF (D-145) -> direction_tuned_preds; keys = C1t/C2t (default keduanya)")
+    ap.add_argument("--blocks", action="store_true",
+                    help="task1: kepekaan panjang blok bootstrap EKSPLORATIF (D-182); keys = panjang blok (default 2x & 4x resmi)")
+    ap.add_argument("--extras", action="store_true",
+                    help="task2: dekomposisi varians & kepekaan clustering EKSPLORATIF (D-182); artefak resmi tidak berubah")
     ap.add_argument("--allow-missing", action="store_true", help="package: izinkan artefak belum lengkap")
     ap.add_argument("--raw", action="store_true", help="bundle: sertakan zip data mentah PRIVAT")
     args = ap.parse_args(argv)
@@ -111,6 +117,10 @@ def main(argv: list[str] | None = None) -> int:
         tracking.run_tracked(cfg, "snapshot", snapshot.run)
     elif args.command == "download":
         download.run(cfg, args.keys or None)
+    elif args.command == "task1" and args.blocks:
+        task1.run_blocks(cfg, tuple(int(k) for k in args.keys) or None)
+    elif args.command == "task2" and args.extras:
+        task2.run_extras(cfg)
     elif args.command == "task4" and args.deep:
         task4.run_deep(cfg, tuple(args.keys) or None)
     elif args.command == "task4" and args.direction_tuned:

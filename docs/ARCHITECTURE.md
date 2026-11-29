@@ -113,6 +113,8 @@ Aturan lapisan: `data` → `features` → `models` → `evaluation`; `stats` & `
 | `python -m kagami snapshot` | hash file mentah → `data/raw/checksums.csv` |
 | `python -m kagami download [KEY ...]` | Tingkat C: unduh ulang sumber http, bandingkan hash; sumber manual → instruksi |
 | `python -m kagami stage0` / `task1` / … / `robustness [--tier2]` | satu tahap (= notebook yang sama) |
+| `python -m kagami task1 --blocks [26 52]` | EKSPLORATIF (D-182): kepekaan panjang blok bootstrap profil nasional (h kunci) → `block_sensitivity`; interval resmi tidak berubah |
+| `python -m kagami task2 --extras` | EKSPLORATIF (D-182): dekomposisi varians berbobot presisi & kepekaan normalisasi × linkage clustering → `variance_decomposition`, `cluster_sensitivity`; artefak Task 2 resmi tidak berubah |
 | `python -m kagami task4 --deep [PTST TSMX TSMX_fx TFM TFM_fx]` | EKSPLORATIF (D-142): model deep & foundation → `deep_preds`; butuh extra `[deep]` |
 | `python -m kagami task4 --direction-tuned [C1t C2t]` | EKSPLORATIF (D-145): klasifier arah tuned (fitur dinamika harga + HGB Optuna) → `direction_tuned_preds`; uji resmi tidak berubah |
 | `python -m kagami task4 --direction` | EKSPLORATIF (D-141): klasifier arah C1/C2 → `direction_preds`; uji resmi Task 4 tidak berubah |
@@ -153,6 +155,7 @@ Stub yang belum diimplementasikan melempar `NotImplementedYet` dengan pesan `WP-
 | `profiles` | results/task1/profiles.parquet | task1 | WP-13 | ya | level, unit, commodity, driver, horizon, estimate, se, ci_low, ci_high, n_weeks, shrunk |
 | `boot_replicates` | results/task1/boot_replicates.parquet | task1 | WP-16 | ya | rep, level, unit, commodity, driver, horizon, estimate |
 | `placebo_stats` | results/task1/placebo_stats.parquet | task1 | WP-16 | ya | rep, level, unit, commodity, driver, horizon, estimate |
+| `block_sensitivity` | results/task1/block_sensitivity.csv | task1 | WP-16 | ya | block_weeks, commodity, driver, horizon, estimate, boot_mean, boot_ratio, sd_ratio, ci_low, ci_high, excludes_zero (EKSPLORATIF, D-182; `task1 --blocks`) |
 | `events` | results/task1/events.parquet | task1 | WP-14 | ya | episode_id, level, unit, commodity, horizon, dlog_price, placebo_lo, placebo_hi, placebo_p |
 | `response_features` | results/task1/response_features.parquet | task1 | WP-17 | ya | level, unit, commodity, R4, R8, R12, W4, W8, W12, PT8, t_half, A8 |
 | `heterogeneity` | results/task2/heterogeneity.csv | task2 | WP-18 | ya | commodity, horizon, statistic, value, p_placebo, q_fdr |
@@ -161,6 +164,8 @@ Stub yang belum diimplementasikan melempar `NotImplementedYet` dengan pesan `WP-
 | `coassign` | results/task2/coassign.parquet | task2 | WP-20 | ya | province_i, province_j, share |
 | `partition_compare` | results/task2/partition_compare.csv | task2 | WP-20 | ya | partition, ari, n_groups |
 | `planted_recovery` | results/task2/planted_recovery.csv | task2 | WP-21 | ya | delta, k_true, recovery_rate, ari_mean |
+| `variance_decomposition` | results/task2/variance_decomposition.csv | task2 | WP-18 | ya | horizon, component, estimate, placebo_mean, placebo_p95, p_placebo, excess, share_excess (EKSPLORATIF, D-182; `task2 --extras`) |
+| `cluster_sensitivity` | results/task2/cluster_sensitivity.csv | task2 | WP-20 | ya | scaling, linkage, distance, k_best, silhouette_max, placebo_p95, p_placebo, p_holm, accepted (EKSPLORATIF, D-182; `task2 --extras`) |
 | `assoc` | results/task3/assoc.csv | task3 | WP-22 | ya | level, feature, outcome, estimate, ci_low, ci_high, p_value, method, jackknife_min, jackknife_max |
 | `regime_profiles` | results/task3/regime_profiles.csv | task3 | WP-22 | ya | commodity, regime_id, regime_start, regime_end, driver, horizon, estimate, ci_low, ci_high, n_weeks |
 | `asymmetry` | results/task3/asymmetry.csv | task3 | WP-13 | ya | commodity, horizon, estimate, se, ci_low, ci_high, p_value, confirmatory, reject |
