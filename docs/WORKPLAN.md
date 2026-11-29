@@ -468,12 +468,17 @@ Pipeline `pipelines.robustness` · notebook `05_robustness` · sedang–berat �
 - [ ] **Danen & Ardell** · Token Drive masing-masing (`drive-auth`) + Kaggle Secret `KAGAMI_DRIVE_TOKEN` (`docs/NOTEBOOKS.md` §Persiapan 2).
 - [ ] **Danen/Abi** · Wawancara validasi kebutuhan TPID (U109) dengan `docs/PANDUAN_WAWANCARA_TPID.md`; hasil → catatan `docs/audit/` + D-xxx.
 - [ ] **Abi** · Pastikan jendela revisi harga harian PIHPS untuk `available_at` (U110).
-- [ ] **Danen** · Konfirmasi nama anggota & afiliasi di blok judul `docs/paper/kagami_makalah.tex`, baca ulang makalah bersama
-      tim, kompilasi ulang (`docs/paper/README.md`), putuskan pernyataan bantuan AI (D-177).
-- [ ] **Danen** · Commit + push perubahan D-170–D-177 (termasuk `data/processed/drivers_weekly.parquet` & `panel_weekly.parquet`,
-      D-176) agar app daring menampilkan halaman Rupiah dari waktu ke waktu & Profil provinsi.
-- [ ] **Abi** · Rekam video demonstrasi dengan naskah `docs/paper/NASKAH_VIDEO.md` (± 6–7 menit).
-- [ ] **Abi** · Unggah makalah PDF + zip + video ke Google Drive dan form pendaftaran Gelombang 2.
+- [x] **Danen** · Terapkan bagian C–D `docs/paper/revisi/REVISI_MAKALAH_29NOV.md` di makalah Google Docs (koreksi angka, jawaban
+      pertanyaan pemandu, studi kasus 2026 + Gambar 30) — diterapkan 2026-11-29 lewat Claude in Chrome, diff teks diverifikasi (D-186).
+- [ ] **Danen** · Sampul & banner header di berkas desain (subjudul, afiliasi, nama lomba, lisensi foto; bagian A), baca ulang bersama
+      tim, putuskan pernyataan bantuan AI (D-177), ekspor PDF ke `docs/paper/KAGAMI_Data_Mining_INDONERIS_2026.pdf`, lalu
+      `python -m kagami package` (D-186).
+- [ ] **Danen** · Commit + push perubahan D-170–D-186 (termasuk `data/processed/drivers_weekly.parquet` & `panel_weekly.parquet`,
+      D-176, dan beranda "Komoditas atau lokasi?", D-186) sebelum video direkam.
+- [ ] **Abi** · Rekam video demonstrasi dengan naskah `docs/paper/NASKAH_VIDEO.md` (versi D-186, ± 7 menit) sesudah push.
+- [ ] **Abi** · Unggah makalah PDF + zip + video ke Google Drive (akses "siapa saja dengan link dapat melihat") dan form pendaftaran
+      Gelombang 2; ubah akses Google Doc makalah menjadi Pelihat.
+- [ ] **Danen/Abi** · Selama penjurian 1–10 Des, buka https://kagami.streamlit.app sekali sehari agar app daring tidak tertidur.
 
 ### WP-36 — Log eksekusi & evaluasi terpusat ✅
 - 2026-11-24 (Danen, D-137): `src/tracking/` (schemas, metrics berpenjaga, lineage sha256, evaluators per tahap, registry +

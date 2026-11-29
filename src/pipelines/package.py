@@ -22,9 +22,12 @@ SUBMISSION_GLOBS = CODE_GLOBS + ("app/**/*.py", ".streamlit/config.toml", "tests
                                  # tetap di repo, kecuali analisis red flag yang hanya membaca artefak ship=True)
                                  "docs/audit/**/*.md", "docs/audit/20261127_redflag_juri/scripts/*.py",
                                  "docs/audit/20261127_redflag_juri/hasil/*.csv",
-                                 # makalah (WP-33): PDF, sumber LaTeX, gambar, dan skrip gambar dari artefak
-                                 "docs/paper/*.pdf", "docs/paper/*.tex", "docs/paper/*.md", "docs/paper/figures/*.pdf",
+                                 # makalah (WP-33): PDF yang dikumpulkan, gambar, dan skrip gambar dari artefak
+                                 "docs/paper/*.pdf", "docs/paper/*.md", "docs/paper/figures/*.pdf",
                                  "docs/paper/scripts/*.py")
+# D-186: makalah yang dikumpulkan adalah PDF ekspor Google Docs (docs/paper/KAGAMI_Data_Mining_INDONERIS_2026.pdf). Draf
+# LaTeX 28 Nov (angka & penomoran lama) tetap di repo tetapi tidak ikut zip agar juri tidak menerima dua makalah berbeda.
+PAPER_DRAFT = frozenset({"docs/paper/kagami_makalah.pdf", "docs/paper/kagami_makalah.tex"})
 
 
 def _code_files(cfg: Config, globs: tuple[str, ...]) -> dict[Path, str]:
@@ -45,8 +48,8 @@ def _write_zip(dest: Path, files: dict[Path, str]) -> Path:
 
 
 def collect_submission(cfg: Config) -> tuple[dict[Path, str], list[str]]:
-    """File zip juri + daftar artefak ship=True yang belum ada (harus kosong saat G7)."""
-    files = _code_files(cfg, SUBMISSION_GLOBS)
+    """File zip juri + daftar artefak ship=True yang belum ada (harus kosong saat G7). Draf makalah LaTeX tidak ikut (D-186)."""
+    files = {p: arc for p, arc in _code_files(cfg, SUBMISSION_GLOBS).items() if arc not in PAPER_DRAFT}
     missing = []
     for art in ARTIFACTS.values():
         if not art.ship:

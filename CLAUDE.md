@@ -322,6 +322,24 @@ Tanggal acuan: 2026-11-29. Papan lengkap: `docs/WORKPLAN.md`.
   Tidak ada kegagalan besar; interim ≠ konfirmasi; tidak masuk `results/`, app, atau makalah. Rincian `FORWARD_VALIDATION_RESULTS.md` §E1;
   E2 2026-12-20, E3 2027-01-17. `dist/kagami_submission.zip` dibangun ulang sesudahnya (394 file, 48,4 MB; + dokumen E1, `RESULTS.md` feedback
   juri, gambar jaringan eksposur); kode tidak berubah sejak bundle 2026-11-28, jadi `dist/kagami_code.zip` tetap.
+- **Pertanyaan pemandu seragam, studi kasus 2026, zip makalah final (D-186, 2026-11-29):** `results/findings.md` (teks saja) kini menjawab
+  pertanyaan pemandu dengan dekomposisi D-182 + kepekaan blok & clustering, bug angka dikoreksi (studi peristiwa 19/360 = 5,3%; M0/M1 gula
+  0,84 & minyak goreng 0,88; H5 input impor 1,11). Beranda app: bagian "Komoditas atau lokasi?" dari `variance_decomposition` (96% / 93%).
+  Studi kasus episode Mei–Juli 2026 (`docs/paper/scripts/make_figure_kasus_2026.py`, rupiah melemah 3,32% pada jendela 11 Mei–13 Juli):
+  beras +Rp247/kg vs rentang konsisten kurs −Rp110..+Rp58, 8 dari 10 komoditas di luar rentang, semua dalam fluktuasi biasa. Zip memuat
+  `docs/paper/KAGAMI_Data_Mining_INDONERIS_2026.pdf` (ekspor Google Docs, ditaruh tim), draf LaTeX tidak ikut (`package.PAPER_DRAFT`).
+  Rujukan Boxology [50]–[52] diverifikasi. Teks pengganti Google Doc: `docs/paper/revisi/REVISI_MAKALAH_29NOV.md`, **sudah diterapkan**
+  lewat Claude in Chrome (C1–C9, D1–D9, Gambar 30; diff teks = rencana persis); sisa sampul & banner header (gambar). pytest 445 lolos
+  (2 tes beranda baru); `dist/kagami_code.zip` dibangun ulang (90 file); zip juri dibangun ulang sesudah PDF final diekspor.
+- **Gambar 28 use case direvisi (D-185, 2026-11-29):** hitam-putih, empat aktor (Analis TPID, Masyarakat & jurnalis, Peneliti, Pengelola;
+  tanpa juri), 11 use case fungsional + «include» (pilih komoditas & wilayah, batas Rupiah, kualitas data) & «extend» (rentang 95%,
+  rincian episode); paragraf aktor 5.7 & keterangan di Google Doc diperbarui.
+- **Gambar 8 bergaya jaringan (D-184, 2026-11-29):** jaringan eksposur digambar ulang polos & ramai: 4 lapis simpul seragam (penggerak
+  mentah → Δe/Δe⁺/Δe⁻/w/Brent → 10 komoditas per jalur → 337 seri provinsi layak), keterangan di Google Doc diperbarui.
+- **Makalah dibaca ulang & aktor (D-183, 2026-11-29):** Google Doc: angka disamakan dengan keadaan akhir (42 artefak, 443 tes,
+  Tabel 19 Mesin statistik 24 & Task 2 35, reproduksi = run ulang 24 Nov + run tercatat sesudahnya), kata yang terdengar galat
+  (kegagalan, rapuh, tidak dapat diuji, tidak ada yang lolos) ditulis ulang, kalimat uji bersama TPID dihapus; aktor di 1.2 & 5.7 +
+  Gambar 28 diagram use case (`docs/paper/scripts/make_figure_use_case.py`). Sampul & nama berkas tidak diubah.
 - **Perbaikan metode berprinsip (D-182, 2026-11-29, eksploratif, masuk pipeline):** protokol beku sebelum run
   (`docs/audit/20261129_perbaikan_metode/`). `kagami task2 --extras` → `variance_decomposition` (REML berbobot presisi, 10 komoditas,
   menggantikan subset enam komoditas D-181: komoditas 93% / 96% variasi di atas plasebo pada h 4 / 8, p 0,005 / 0,010; interaksi 7% h 4;
@@ -408,11 +426,13 @@ Tanggal acuan: 2026-11-29. Papan lengkap: `docs/WORKPLAN.md`.
   Validasi prospektif, Dataset turunan. Ukuran kalibrasi D-129 di bawah null (leave-one-out, 48 sel): 4,4% per sel vs ±1,96·SE 8,8%;
   ≥ 1 temuan BH palsu 0,5% vs 17,1%. Holm atas 10 perbandingan test 2024+: lolos C1-tuned > TimesFM, daftar pantau > aturan naif, K4 h 4.
   Baru `docs/DATASHEET.md`. Angka artefak tidak berubah; `docs/audit/20261127_redflag_juri/`.
-- **Berikutnya — Danen (semua jalur):** konfirmasi nama anggota & afiliasi di blok judul makalah, baca ulang bersama tim, kompilasi
-  ulang (`docs/paper/README.md`); commit perubahan D-169–D-177 (termasuk `data/processed/drivers_weekly.parquet` & `panel_weekly.parquet`)
-  lalu push lewat `feat/` agar app daring memuat halaman baru; unggah `dist/kagami_code.zip` ke `MyDrive/kagami/` & dataset Kaggle
-  `kagami-code` dan `results/findings.md` ke Drive tim (`[HUMAN]`); video dengan `docs/paper/NASKAH_VIDEO.md`; unggah makalah + zip + video
-  (WP-35). Sesudah 27 Nov `results/` hanya berubah karena bug. Config beku sejak G6 → perubahan = DEVIASI PRAREGISTRASI.
+- **Berikutnya — Danen (semua jalur):** sampul & banner header di berkas desain (subjudul, afiliasi, nama lomba, lisensi foto; bagian A
+  `docs/paper/revisi/REVISI_MAKALAH_29NOV.md`; teks makalah sudah direvisi), ekspor PDF ke `docs/paper/KAGAMI_Data_Mining_INDONERIS_2026.pdf`,
+  lalu `python -m kagami package`;
+  commit + push perubahan D-169–D-186 lewat `feat/` sebelum video direkam (beranda baru); unggah `dist/kagami_code.zip` ke `MyDrive/kagami/` &
+  dataset Kaggle `kagami-code` dan `results/findings.md` ke Drive tim (`[HUMAN]`); video dengan `docs/paper/NASKAH_VIDEO.md`; unggah makalah +
+  zip + video (WP-35); akses Google Doc → Pelihat; buka app daring setiap hari selama penjurian 1–10 Des agar tidak tertidur. Sesudah 27 Nov
+  `results/` hanya berubah karena bug. Config beku sejak G6 → perubahan = DEVIASI PRAREGISTRASI.
 - **Izin BI (U13):** diperoleh 2026-11-20, mencakup redistribusi data turunan → `panel_weekly` ikut paket juri (D-104).
 - **Menunggu manusia (WP-35):** cek endpoint PIHPS resmi (U19), setup Kaggle + token Drive per anggota (U100),
   video, unggah.
@@ -1094,7 +1114,7 @@ Saat mengimplementasikan stub: ganti `⬜ WP-xx` menjadi `✔` dan perbarui kete
 - `tier2_inputs` · ✔ · siapkan input Tier 2 dari data mentah & artefak (`pihps_daily`, `exposure`, `province_features` + `ln_km_jakarta`); sumber yang tidak ada dilewati.
 
 #### src/pipelines/package.py
-- `collect_submission` · ✔ · file zip juri + daftar artefak ship yang hilang.
+- `collect_submission` · ✔ · file zip juri + daftar artefak ship yang hilang; draf makalah LaTeX (`PAPER_DRAFT`) tidak ikut (D-186).
 - `submission` · ✔ · `dist/kagami_submission.zip` (gagal bila ada artefak ship hilang, kecuali allow_missing).
 - `code_bundle` · ✔ · `dist/kagami_code.zip` (kode, configs, data/reference, notebook) untuk Kaggle/Colab.
 - `raw_bundle` · ✔ · `dist/kagami_raw_PRIVATE.zip` (isi raw_dir + checksums) untuk dataset Kaggle PRIVAT.
@@ -1547,8 +1567,8 @@ def nama_fungsi(cfg: Config, df: pd.DataFrame) -> pd.DataFrame:
 | `test_neural.py` | D-142 (eksploratif): jendela latih tanpa target belum terealisasi, PatchTST/TSMixer tidak memakai data sesudah origin (ubah masa depan → ramalan sama), adapter TimesFM hanya konteks s.d. origin (forecaster palsu), baris uji = Task 4, resume |
 | `test_task1.py` | `task1.run` end-to-end pada artefak sintetis (B/R kecil): semua artefak tahap tertulis, interval tidak menyempit, tiga level |
 | `test_synthetic.py` | generator sintetis Task 1 (`tests/synthetic.py`): skema = kontrak artefak, jawaban tertanam pulih |
-| `test_app_data.py` | halaman Streamlit terender dengan artefak sintetis berskema kontrak, termasuk `national_calibrated`, `asymmetry`, `regime_profiles` (WP-31); `load` tidak meng-cache artefak hilang & membaca versi baru (D-136); harga acuan Rupiah = tabel batas Rupiah findings, beranda beras +Rp89, `fmt_rp`, `names_list` (D-171); D-172: `plain_text` membuang kode (kurung, kolom tabel, rentang "s.d."), `soften_semicolons` membiarkan titik koma antarangka/tabel/kode, `verdicts`, `fmt_frame` format Indonesia, literal string halaman app tanpa kode D-/U-/WP- & titik koma; D-173: `math_text` notasi → LaTeX (kode & rumus yang ada dibiarkan), `plain_names`; D-175: artefak sintetis `drivers_weekly`, `panel_weekly`, `province_calibrated` untuk halaman lini masa & profil provinsi; D-178: `het_detected` (`reject` atau q BH) & `global_deviations` (BH semua sel); D-179: lima jawaban beranda tidak dibuka dengan vonis negatif & memuat batas Rupiah beras; D-180: literal string app & `viz/plots.py` tanpa istilah ambigu (hasil kurs acak, kurs naik, koreksi semua sel, disusutkan, berderau, Harga acuan Rupiah, paling tinggi Rp) |
-| `test_package.py` | WP-32: isi zip juri, tanpa data tanpa hak redistribusi, artefak ship hilang dilaporkan, CLI jalan dari folder baru; D-176: laporan `docs/audit/**/*.md` ikut, data audit hanya dari red flag, makalah ikut bila sudah dikompilasi |
+| `test_app_data.py` | halaman Streamlit terender dengan artefak sintetis berskema kontrak, termasuk `national_calibrated`, `asymmetry`, `regime_profiles` (WP-31); `load` tidak meng-cache artefak hilang & membaca versi baru (D-136); harga acuan Rupiah = tabel batas Rupiah findings, beranda beras +Rp89, `fmt_rp`, `names_list` (D-171); D-172: `plain_text` membuang kode (kurung, kolom tabel, rentang "s.d."), `soften_semicolons` membiarkan titik koma antarangka/tabel/kode, `verdicts`, `fmt_frame` format Indonesia, literal string halaman app tanpa kode D-/U-/WP- & titik koma; D-173: `math_text` notasi → LaTeX (kode & rumus yang ada dibiarkan), `plain_names`; D-175: artefak sintetis `drivers_weekly`, `panel_weekly`, `province_calibrated` untuk halaman lini masa & profil provinsi; D-178: `het_detected` (`reject` atau q BH) & `global_deviations` (BH semua sel); D-179: lima jawaban beranda tidak dibuka dengan vonis negatif & memuat batas Rupiah beras; D-180: literal string app & `viz/plots.py` tanpa istilah ambigu (hasil kurs acak, kurs naik, koreksi semua sel, disusutkan, berderau, Harga acuan Rupiah, paling tinggi Rp); D-186: beranda menjawab pertanyaan pemandu dengan porsi dihitung dari `variance_decomposition` (sintetis & artefak resmi 96% / 93%, provinsi p 0,050 = belum melampaui kebetulan) |
+| `test_package.py` | WP-32: isi zip juri, tanpa data tanpa hak redistribusi, artefak ship hilang dilaporkan, CLI jalan dari folder baru; D-176: laporan `docs/audit/**/*.md` ikut, data audit hanya dari red flag; D-186: PDF makalah final di `docs/paper/` ikut, draf LaTeX (`PAPER_DRAFT`) dan `docs/paper/revisi/` tidak |
 | `test_paper.py` | D-177: makalah memuat semua bagian wajib juknis §2c berurutan, sitasi = `\defref` = daftar pustaka, frasa terlarang §20 tidak ada, angka utama sama di makalah, `findings.md`, dan PDF (PDF tidak basi), gambar yang dirujuk ada, setiap gambar/tabel dirujuk di teks |
 | `test_runtime.py` | lokasi default, tulis out/baca artefak tahap sebelumnya, override raw, deteksi Kaggle, layout Colab, stdout CLI cp1252 (regresi D-138) |
 | `test_notebooks.py` | satu notebook per tahap, valid, sel 0–1 identik, tanpa output, sel setup jalan lokal |
@@ -1598,7 +1618,7 @@ def nama_fungsi(cfg: Config, df: pd.DataFrame) -> pd.DataFrame:
 ## 18. App Streamlit
 
 - `app/Home.py` = router `st.navigation` (D-170, D-171, D-173, D-175): bagian "Hasil penelitian" = `pages/1_Beranda.py` Ringkasan
-  (default), `pages/12_Cerita_Data.py` Cerita data (peta petak heksagon harga vs respons, peta kecil 10 komoditas, matriks episode × komoditas;
+  (default; jawaban pertanyaan pemandu "Komoditas atau lokasi?" dari `variance_decomposition`, D-186), `pages/12_Cerita_Data.py` Cerita data (peta petak heksagon harga vs respons, peta kecil 10 komoditas, matriks episode × komoditas;
   D-178), `pages/10_Lini_Masa_Rupiah.py` Rupiah dari waktu ke waktu (lini masa kurs, kipas episode), 2 Respons harga,
   `pages/11_Profil_Provinsi.py` Profil provinsi (label harga, tren, kelengkapan, deviasi lolos BH global), 3 Perbedaan
   antarprovinsi, 4 Faktor penjelas, `pages/9_Prediksi.py` Prediksi (url_path `Prediksi`), 5 Simulasi rupiah; bagian "Lampiran" = `pages/8_Data_dan_Metode.py` (sumber, langkah pengolahan + rumus model, kelengkapan,
@@ -1642,7 +1662,8 @@ def nama_fungsi(cfg: Config, df: pd.DataFrame) -> pd.DataFrame:
 - Mentah dengan `redistribute: false` (PIHPS, JISDOR, BPS, Comtrade, Bapanas, BPS pangan) tidak boleh masuk zip juri.
 - Zip juri (`python -m kagami package`): kode, configs, app, tes, docs/*.md, data/reference, artefak `ship=True`,
   mentah `redistribute: true`, log `logs/*/*.json` (WP-36; tanpa data mentah, path relatif), laporan `docs/audit/**/*.md` + skrip & hasil
-  red flag (D-176), dan makalah `docs/paper/` (PDF, .tex, gambar, skrip gambar, D-177). Gagal bila artefak ship belum ada (kecuali `--allow-missing`).
+  red flag (D-176), dan makalah `docs/paper/`: PDF final ekspor Google Docs, gambar, skrip gambar, rujukan, naskah video (D-177, D-186; draf
+  LaTeX `kagami_makalah.pdf`/`.tex` dan catatan kerja `docs/paper/revisi/` tidak ikut). Gagal bila artefak ship belum ada (kecuali `--allow-missing`).
 - Dataset Kaggle mentah wajib **privat**; jangan membagikan tautan (U24). Izin BI (U13) mencakup redistribusi data turunan: `panel_weekly` ikut paket (D-104); PIHPS mentah & `pihps_daily` tidak.
 - Saat menyebut data: "Dataset turunan kami yang dibangun dari PIHPS (Bank Indonesia)", bukan "dataset kami".
 - Tiga tingkat reproduksi: A app dari results; B semua tahap dari data turunan yang dikirim (panel provinsi + wilayah, D-104);
@@ -1664,7 +1685,7 @@ def nama_fungsi(cfg: Config, df: pd.DataFrame) -> pd.DataFrame:
 | "Tidak ada pengaruh kurs" | "Pengaruh di atas X dapat dikesampingkan pada horizon 8 minggu" |
 | "Kerentanan provinsi" | "Kepekaan harga eceran terhadap kurs" |
 | "Dataset kami" (PIHPS mentah) | "Dataset turunan kami yang dibangun dari PIHPS (Bank Indonesia)" |
-| "Komoditas lebih menentukan daripada lokasi" | "Dalam sampel 10 komoditas, estimasi respons bervariasi antarkomoditas, sedangkan heterogenitas provinsi di atas plasebo hanya terdeteksi pada telur & daging ayam" (bukan dekomposisi varians formal) |
+| "Komoditas lebih menentukan daripada lokasi" tanpa batasan | "Dalam sampel ini, kepekaan lebih ditentukan oleh komoditas daripada lokasi: provinsi tidak membentuk kelompok (praregistrasi), heterogenitas di atas plasebo hanya pada telur & daging ayam, dan dekomposisi eksploratif menempatkan 93–96% variasi di atas plasebo pada komoditas" (D-182, D-186: selalu dengan label eksploratif untuk porsinya) |
 | "Sisanya berasal dari faktor lain" (dari hasil nol) | "Bagian yang tidak dijelaskan asosiasi kurs dalam model perlu ditelusuri ke faktor lain (pasokan, musim, kebijakan, faktor tak teramati)" |
 | "DM p = 0,009" tanpa arah | "DM = −2,70: M2 kurang akurat dari M1 (p dua sisi 0,009; p satu sisi untuk keunggulan M2 0,996)" |
 | "Sistem peringatan dini" / "nilai ekonomi daftar pantau" | "Prototipe riset & analitik pendukung keputusan"; tabel rasio biaya = "analisis kepekaan, bukan nilai harapan tervalidasi" |
@@ -1728,6 +1749,10 @@ hipotesis benar. D-172: kalimat app tanpa titik koma (pecah jadi dua kalimat); t
 | D-117 | Pesan commit & PR tanpa `Co-Authored-By`/atribusi AI (permintaan user) | FINAL |
 | D-118 | LP cepat: bagian desain tanpa horizon dibangun sekali, numpy per horizon; hasil identik; `national_profiles` ± 6 dtk | FINAL (teknis) |
 | D-119 | `ols_cluster` membuang baris dengan grup kosong (NaT/NaN) alih-alih crash (regresi D-118) | FINAL (teknis) |
+| D-186 | Jawaban pertanyaan pemandu seragam (findings teks + bug angka, beranda dari `variance_decomposition`), studi kasus pelemahan Mei–Juli 2026 (makalah), zip memuat PDF final bukan draf LaTeX, rujukan Boxology diverifikasi | FINAL |
+| D-185 | Gambar 28 use case: empat aktor tanpa juri, use case fungsional, «include»/«extend», hitam-putih; paragraf aktor 5.7 diperbarui | FINAL |
+| D-184 | Gambar 8 jaringan eksposur digambar ulang polos ala diagram jaringan (4 lapis, 337 seri provinsi), keterangan diperbarui | FINAL |
+| D-183 | Makalah Google Docs: angka diselaraskan (42 artefak, 443 tes), kata yang terdengar galat/belum selesai ditulis ulang, uji bersama TPID tidak dicantumkan, aktor + diagram use case Gambar 28 | FINAL |
 | D-182 | Perbaikan metode berprinsip (protokol beku): dekomposisi varians REML berbobot presisi 10 komoditas, kepekaan panjang blok bootstrap 13/26/52, kepekaan 15 normalisasi × linkage (Holm); `task2 --extras`, `task1 --blocks`, 3 artefak eksploratif | FINAL · eksploratif |
 | D-181 | Makalah Google Docs direvisi menurut feedback juri: Gambar 8 jaringan eksposur, dekomposisi varians & kepekaan clustering eksploratif, penelusuran OpenAlex, kriteria matriks SOTA, resmi vs terkalibrasi berdampingan, tiga tingkat manfaat | FINAL · eksploratif |
 | D-180 | Audit kata ambigu teks app: istilah tunggal "kebetulan", "rupiah melemah", "paling banyak", kepekaan didefinisikan, tanda ditulis naik/turun; dijaga tes | FINAL (teknis) |

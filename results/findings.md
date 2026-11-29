@@ -24,8 +24,8 @@ Setiap angka di laporan ini termasuk salah satu dari tiga tingkat bukti, dan kam
 | Tingkat | Isi | Status |
 |---|---|---|
 | 1. Praregistrasi | Uji konfirmatori H0-Het, H2, H3, dan H5, serta analisis deskriptif E1 dan E2 yang sudah didaftarkan. Interval **resmi** adalah yang lebih lebar antara $\pm 1{,}96 \cdot SE$ cluster minggu dan persentil bootstrap blok 13 minggu | Dibekukan di gerbang G6 (2026-11-20), sebelum estimasi $\beta$ dilihat |
-| 2. Kepekaan inferensi | Interval **terkalibrasi plasebo** | Ditambahkan sesudah G6. Ukurannya kami uji di bawah null (bagian Kalibrasi inferensi) |
-| 3. Eksploratif | Semua model dan klasifier arah Task 4 sesudah praregistrasi (Lampiran A) | Tidak menguji hipotesis. Periode uji 2024+ sudah dipakai berulang |
+| 2. Kepekaan inferensi | Interval **terkalibrasi plasebo**, kepekaan panjang blok bootstrap (13, 26, 52 minggu), dan kepekaan cara clustering (15 kombinasi) | Ditambahkan sesudah G6. Ukuran kalibrasi kami uji di bawah null (bagian Kalibrasi inferensi). Keputusan praregistrasi tidak berubah |
+| 3. Eksploratif | Dekomposisi varians komoditas dan provinsi (Pertanyaan 2), serta semua model dan klasifier arah Task 4 sesudah praregistrasi (Lampiran A) | Tidak menguji hipotesis. Spesifikasi dekomposisi dibekukan sebelum dijalankan. Periode uji Task 4 2024+ sudah dipakai berulang |
 
 Bukti out-of-sample yang bersih untuk tingkat 3 hanya bisa datang dari validasi prospektif, yang sedang berjalan.
 
@@ -37,7 +37,8 @@ Bukti out-of-sample yang bersih untuk tingkat 3 hanya bisa datang dari validasi 
    nol. Tandanya positif di semua pemeriksaan Tier 1.
 2. Respons yang berbeda antarprovinsi melebihi derau hanya pada telur ayam (q 0,04) dan daging ayam (q 0,050, tepat di ambang).
    Provinsi tidak membentuk kelompok (k = 1). Untuk struktur buatan yang kami uji, yaitu 2–3 kelompok provinsi berukuran hampir
-   sama, selisih respons RMS ≥ 0,2 per fitur terdeteksi pada ≥ 96% replikasi. Bentuk struktur lain belum diuji.
+   sama, selisih respons RMS ≥ 0,2 per fitur terdeteksi pada ≥ 96% replikasi. Bentuk struktur lain belum diuji. Dekomposisi
+   varians eksploratif menempatkan 93% dan 96% variasi respons di atas plasebo (h = 4 dan 8) pada perbedaan antarkomoditas.
 3. Kami tidak menemukan asimetri antara pelemahan dan penguatan rupiah. Uji konfirmatori H2 untuk beras dan daging sapi tidak
    menolak hipotesis nol.
 4. Di antara 10 komoditas, rasio impor langsung tidak berasosiasi monoton dengan PT(8) ($\tau_b$ −0,045, p eksak 0,93).
@@ -55,13 +56,18 @@ Bukti out-of-sample yang bersih untuk tingkat 3 hanya bisa datang dari validasi 
    daripada kurs. Klasifier arah berbasis dinamika harga dapat menyusun daftar pantau komoditas per provinsi yang memuat kenaikan
    harga material sekitar dua kali laju-dasar. Fitur kurs tidak menambah akurasi pada model mana pun.
 
-### Jawaban sementara atas pertanyaan pemandu
+### Jawaban atas pertanyaan pemandu
 
-Dalam sampel 10 komoditas, estimasi respons nasional berbeda-beda antarkomoditas, dari −1,67 (daging ayam) sampai 1,37 (cabai
-merah) pada h = 8, dengan sebagian besar interval memuat nol. Heterogenitas antarprovinsi yang melampaui distribusi plasebo hanya
-terdeteksi pada telur ayam dan daging ayam, dan provinsi tidak membentuk kelompok (k = 1). Kami tidak melakukan dekomposisi
-varians formal, jadi temuan ini belum membuktikan bahwa komoditas lebih menentukan daripada lokasi. Yang kami amati adalah variasi
-titik estimasi antarkomoditas dan heterogenitas provinsi yang jarang terdeteksi, dengan daya deteksi yang berbeda.
+Dalam sampel 10 komoditas, kepekaan harga eceran terhadap rupiah lebih ditentukan oleh komoditasnya daripada oleh lokasinya. Dua
+hasil praregistrasi menunjuk ke arah itu. Heterogenitas antarprovinsi yang melampaui distribusi plasebo hanya terdeteksi pada telur
+ayam dan daging ayam, dan provinsi tidak membentuk kelompok (k = 1). Estimasi respons nasional sendiri berbeda-beda antarkomoditas,
+dari −1,67 (daging ayam) sampai 1,37 (cabai merah) pada h = 8, dengan sebagian besar interval memuat nol.
+
+Porsinya kami ukur dengan dekomposisi varians berbobot presisi yang ditambahkan sesudah praregistrasi (tingkat 3, spesifikasi
+dibekukan sebelum dijalankan). Perbedaan antarkomoditas mencakup 96% variasi respons di atas plasebo pada h = 8 dan 93% pada
+h = 4. Komponen provinsi yang sama untuk semua komoditas paling banyak 1% dan tidak terdeteksi. Lokasi berperan sebagai perbedaan
+khusus per komoditas, misalnya daging ayam di provinsi kepulauan timur, bukan sebagai tipe provinsi yang peka untuk semua
+komoditas. Rinciannya ada di bagian Pertanyaan 2.
 
 ## Makna bagi pengguna: batas atas dalam Rupiah
 
@@ -90,6 +96,14 @@ Misalkan harga beras naik Rp500/kg dalam 8 minggu setelah rupiah melemah 5%. Bag
 paling banyak sekitar +Rp89/kg, yaitu batas atas interval 95%. Interval lengkapnya −Rp170..+Rp89/kg dan tidak simetris. Sisa
 kenaikan yang tidak dijelaskan asosiasi kurs perlu ditelusuri ke faktor lain, seperti pasokan, musim, kebijakan, atau faktor yang
 tidak teramati. Hasil nol tidak mengidentifikasi penyebab lain itu. Angka ini hanya mengarahkan penelusuran.
+
+Contoh nyatanya ada pada episode pelemahan Mei–Juli 2026. Antara 11 Mei dan 13 Juli 2026, yaitu dari minggu sebelum episode sampai
+8 minggu sesudah awalnya, rupiah melemah 3,3%. Harga beras naik 1,6% atau Rp247/kg, sedangkan perubahan yang konsisten dengan
+asosiasi kurs historis untuk pelemahan sebesar itu berada pada rentang −Rp110..+Rp58/kg. Kenaikan daging sapi, bawang putih, dan
+minyak goreng juga melampaui rentangnya, sedangkan harga telur, bawang merah, dan cabai turun lebih dalam dari rentangnya. Semua
+perubahan itu masih berada di dalam rentang 95% jendela tanpa episode, jadi besarnya sama dengan fluktuasi biasa. Perhitungannya
+memakai rumus tabel di atas dengan artefak `episodes`, `events`, `profiles`, dan `panel_weekly`
+(`docs/paper/scripts/make_figure_kasus_2026.py`).
 
 ### Harga dunia untuk minyak goreng
 
@@ -153,8 +167,8 @@ berubah menjadi −0,03 tanpa Mar–Jun 2020 dan −0,03 sesudah April 2021 (`ro
 
 ### Studi peristiwa
 
-Dari 390 sel nasional (13 episode × 10 komoditas × h 4/8/12), 19 sel (4,9%) memiliki p plasebo < 0,05. Jumlah ini setara dengan
-yang diharapkan dari kebetulan. Tidak ada respons episode yang dapat dibedakan dari jendela plasebo.
+Dari 390 sel nasional (13 episode × 10 komoditas × h 4/8/12), 360 sudah teramati, dan 19 di antaranya (5,3%) memiliki p plasebo
+< 0,05. Jumlah ini setara dengan yang diharapkan dari kebetulan. Tidak ada respons episode yang dapat dibedakan dari jendela plasebo.
 
 ## Pertanyaan 2 — Komoditas atau lokasi?
 
@@ -184,6 +198,12 @@ Silhouette Ward maksimum 0,184 (k = 3) berada di bawah persentil 95 plasebo, yai
 regional yang terdeteksi. Perbandingan dengan zona HET, Jawa dan luar Jawa, kuantil jumlah kota sampel, dan 7 wilayah tidak
 berlaku karena k = 1 (`partition_compare`).
 
+Keputusan k = 1 juga bertahan pada analisis kepekaan sesudah praregistrasi (tingkat 2) dengan 15 kombinasi normalisasi (z-score,
+satuan respons asli, skala derau plasebo), linkage (Ward, average, complete), dan jarak (Euclidean, kosinus). Ambang plasebo setiap
+kombinasi dihitung ulang dengan prosedur yang sama. Hanya satu kombinasi (satuan respons asli, average linkage, kosinus) melampaui
+ambangnya secara tipis, 0,725 terhadap 0,698 (p plasebo 0,026), dan tidak bertahan setelah koreksi Holm atas 15 kombinasi (0,39)
+(`cluster_sensitivity`).
+
 ### Batas deteksi
 
 Struktur buatan dengan selisih respons RMS 0,2 per fitur kami temukan kembali pada 99,5% (k = 2) dan 96,5% (k = 3) replikasi.
@@ -193,6 +213,26 @@ fitur. Struktur ditanam pada deviasi plasebo, lalu diproses persis seperti data 
 
 Struktur berbentuk ini dengan selisih ≥ 0,2 dapat dikesampingkan. Bentuk lain belum diuji dan bisa lolos dari deteksi walaupun
 selisihnya ≥ 0,2, misalnya kelompok kecil atau tidak seimbang, gradien geografis, atau perbedaan pada sebagian komoditas saja.
+
+### Dekomposisi varians (tingkat 3)
+
+Untuk menjawab pertanyaan pemandu lebih langsung, kami memecah variasi respons provinsi, yaitu respons nasional ditambah deviasi
+provinsi, menjadi komponen komoditas, komponen provinsi yang sama untuk semua komoditas, dan interaksi komoditas × provinsi.
+Varians derau setiap sel diambil dari sebaran plasebonya, dan komponen diestimasi dengan REML model acak bersilang, sehingga sel
+yang berderau besar berbobot kecil tanpa harus dikeluarkan. Setiap komponen dibandingkan dengan nilainya pada 199 replikasi
+plasebo yang memuat ke-10 komoditas. Spesifikasi ini dibekukan sebelum dijalankan, dan komponen disebut terdeteksi bila p plasebo
+< 0,05.
+
+| Horizon | Komoditas | Provinsi umum | Interaksi komoditas × provinsi |
+|---|---|---|---|
+| h = 4 | 93% (p 0,005) | 0% (p 0,48) | 7% (p 0,005) |
+| h = 8 | 96% (p 0,010) | 1% (p 0,050, tidak terdeteksi) | 2% (p 0,09) |
+| h = 12 | tidak di atas plasebo (p 1,000) | tidak di atas plasebo (p 0,265) | tidak di atas plasebo (p 0,265) |
+
+Porsi dari variasi di atas plasebo, yaitu estimasi dikurangi rerata plasebo. Sumber: `variance_decomposition`.
+
+Pembobotan presisi menggantikan pemilihan komoditas, sehingga hasilnya tidak bergantung pada komoditas yang dipilih sesudah melihat
+data. Analisis ini tidak menguji hipotesis praregistrasi.
 
 ### Arti bagi pengguna
 
@@ -270,14 +310,14 @@ nyata lebih buruk dari M1 di kedua horizon (MAE +0,9% dan +1,3%). Untuk hipotesi
 Pada h = 8, rasio M2/M1 terburuk ada pada daging sapi (1,26), gula (1,10), dan beras (1,08), sedangkan cabai dan bawang merah
 berada di sekitar 1.
 
-Uji H5 pada h = 8 untuk origin dengan pergerakan kurs besar memberi rasio 1,11 untuk impor langsung (p satu sisi 0,93) dan 1,12
+Uji H5 pada h = 8 untuk origin dengan pergerakan kurs besar memberi rasio 1,11 untuk impor langsung (p satu sisi 0,93) dan 1,11
 untuk input impor (0,86), dengan p Holm 1,0. H5 tidak didukung. Hanya ada 8 origin dengan pergerakan besar (7 tidak tumpang
 tindih), sehingga daya ujinya rendah.
 
 Pada studi kasus 2026, rasio M2/M1 adalah 1,005 pada h = 4 (10 origin) dan 1,004 pada h = 8 (9 origin) (`robustness`).
 
 Model tanpa perubahan (M0) lebih akurat daripada M1 pada h = 4 untuk komoditas yang harganya diatur atau kaku: daging sapi 0,78,
-beras 0,82, gula 0,85, minyak goreng 0,89, dan bawang putih 0,93.
+beras 0,82, gula 0,84, minyak goreng 0,88, dan bawang putih 0,93.
 
 Bagian ini menjawab pertanyaan 5. Lampiran A membahas pertanyaan lanjutan yang berbeda, yaitu informasi apa yang membantu
 memprioritaskan pemantauan bila kurs tidak membantu. Lampiran itu tidak mengubah jawaban di sini.
@@ -327,6 +367,16 @@ rata-rata 2,0 sel dan 0,01 temuan BH, sedangkan data asli memberi 7 sel dan 4 te
 Dua klaim **hanya** bergantung pada tingkat 2: daging ayam $\beta_e(8)$ (q 0,058) dan minyak goreng $\omega(8)$ (q 0,024). Klaim
 lain sudah didukung interval resmi, yaitu minyak goreng $\omega(4)$ dan $\omega(12)$, serta daging ayam $\beta_e(4)$ dengan batas
 atas −0,00 yang tepat di ambang.
+
+### Kepekaan panjang blok bootstrap
+
+Panjang blok 13 minggu dibekukan di praregistrasi. Sebagai kepekaan, bootstrap diulang dengan blok 26 dan 52 minggu (199
+replikasi, pengacakan yang sama). Penyusutan replikasi ke arah nol berkurang: median rasio rerata replikasi terhadap estimasi atas
+48 sel nasional naik dari 0,43 (blok 13) menjadi 0,61 dan 0,65. Sebaran bootstrap juga mendekati sebaran plasebo (rasio simpangan
+baku 1,11, 1,08, dan 0,98), dan jumlah sel yang intervalnya tidak memuat nol naik dari 3 menjadi 4. Pada kedua blok panjang,
+minyak goreng $\omega(4)$, $\omega(8)$, $\omega(12)$ dan daging ayam $\beta_e(8)$ terdeteksi, sedangkan daging ayam $\beta_e(4)$ dan
+gula $\beta_e(4)$ tidak (`block_sensitivity`). Interval persentil tetap konservatif, dan kalibrasi plasebo tetap menjadi analisis
+kepekaan utama.
 
 Kalibrasi yang sama tersedia untuk PT nasional dan untuk deviasi provinsi (`province_calibrated`). Pada PT nasional, 3 dari 30 sel
 tidak memuat nol, dibanding 1 pada interval resmi. Interval resmi provinsi hampir selalu memuat nol (hanya 0–2,4% sel yang tidak),
@@ -636,8 +686,8 @@ data vintage tidak tersedia. Kenaikan material bersifat relatif per komoditas da
 | Bagian | Berkas hasil |
 |---|---|
 | Tahap 0 | `eligibility`, `episodes`, `mde` |
-| Task 1 | `profiles`, `events`, `placebo_stats` |
-| Task 2 | `heterogeneity`, `cluster_selection`, `partition_compare`, `planted_recovery` |
+| Task 1 | `profiles`, `events`, `placebo_stats`, `block_sensitivity` |
+| Task 2 | `heterogeneity`, `cluster_selection`, `partition_compare`, `planted_recovery`, `variance_decomposition`, `cluster_sensitivity` |
 | Task 3 | `assoc`, `asymmetry`, `regime_profiles`, `national_calibrated`, `province_calibrated` |
 | Task 4 | `forecast_eval` |
 | Ketahanan | `robustness` |
@@ -646,5 +696,5 @@ Batas Rupiah, uji ukuran kalibrasi, dan buku besar periode uji dihitung di `docs
 tanpa menulis ke `results/`. Lampiran A memakai `forecast_preds`, `direction_preds`, `deep_preds`, dan log evaluasi Task 4 di
 `logs/evaluations/`. `direction_tuned_preds` tidak dikirim dan dapat dibangun ulang dengan
 `python -m kagami task4 --direction-tuned`. Definisi dan kriteria Lampiran A tercatat di `docs/DECISIONS.md`. Validasi prospektif
-ada di `docs/audit/20261127_prospective_validation/`. Rambu klaim mengikuti CLAUDE.md §20. Folder `docs/audit/` berisi laporan,
-skrip, dan hasil analisis tambahan, dan hanya ada di repository git proyek.
+ada di `docs/audit/20261127_prospective_validation/`. Laporan teks di `docs/audit/` ikut paket proyek. Skrip dan hasil antara
+analisis tambahan hanya ada di repository git proyek, kecuali analisis red flag yang ikut paket.

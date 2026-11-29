@@ -92,6 +92,11 @@ def _artifacts():
                                          "q_fdr": [.5, .3]}),
         "planted_recovery": pd.DataFrame({"delta": [.1, .5], "k_true": [2, 2], "recovery_rate": [.1, .9],
                                           "ari_mean": [.2, .9]}),
+        "variance_decomposition": pd.DataFrame({
+            "horizon": [4, 4, 4, 8, 8, 8], "component": ["commodity", "province", "interaction"] * 2,
+            "estimate": [.17, .0001, .014, .23, .004, .007], "placebo_mean": [.005, .0007, .001, .011, .001, .0017],
+            "placebo_p95": [.028, .0036, .0055, .075, .0035, .0099], "p_placebo": [.005, .48, .005, .01, .05, .09],
+            "excess": [.165, 0., .013, .218, .003, .005], "share_excess": [.93, 0., .07, .96, .013, .023]}),
         "exposure": pd.DataFrame({"commodity": COMS, "exposure_path": ["direct_import"] * 3,
                                   "import_ratio_direct": [.9, .5, .01], "imported_input_ordinal": [0, 0, 2],
                                   "world_price_link": [False, True, True], "source": "dummy"}),
@@ -197,6 +202,40 @@ def test_home_answers_lead_with_usable_finding(monkeypatch, cfg):
     bad = ("Tidak", "Belum", "Hanya sedikit")
     assert not [f for f in first if f.startswith(bad)], first
     assert "Rp89 per kg untuk beras" in answers[0]
+    sys.modules.pop("common", None)
+    st.cache_data.clear()
+
+
+def test_home_answers_guiding_question(with_artifacts):
+    """D-186: beranda menjawab pertanyaan pemandu (komoditas atau lokasi) dengan porsi dari `variance_decomposition` (dihitung,
+    bukan ditulis tangan), komponen provinsi di batas p 0,05 = belum melampaui kebetulan (aturan beku p < 0,05), komoditas
+    yang heterogenitasnya terdeteksi, dan k = 1 dari `cluster_selection`."""
+    at = AppTest.from_file(str(APP / "pages" / "1_Beranda.py"), default_timeout=120).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert "## Komoditas atau lokasi?" in [m.value for m in at.markdown]
+    text = next(m.value for m in at.markdown if "Jawabannya komoditasnya" in m.value)
+    assert "96% dari variasi yang melampaui batas kebetulan untuk 8 minggu dan 93% untuk 4 minggu" in text
+    assert "paling banyak 1% dan belum melampaui batas kebetulan" in text
+    assert "terutama daging ayam" in text and "7% dari variasi untuk 4 minggu" in text
+    assert any("provinsi tidak membentuk kelompok kepekaan" in m.value for m in at.markdown)
+
+
+def test_home_guiding_answer_matches_artifact(monkeypatch, cfg):
+    """D-186: dengan artefak resmi, jawaban pemandu beranda = angka `variance_decomposition` di findings dan makalah
+    (komoditas 96% / 93% pada h 8 / 4, provinsi umum paling banyak 1%, heterogenitas pada daging ayam dan telur ayam)."""
+    from kagami.utils.io import exists
+    if not all(exists(cfg, n) for n in ("profiles", "variance_decomposition", "heterogeneity", "cluster_selection")):
+        pytest.skip("artefak hasil belum ada")
+    monkeypatch.syspath_prepend(str(APP))
+    sys.modules.pop("common", None)
+    st.cache_data.clear()
+    at = AppTest.from_file(str(APP / "pages" / "1_Beranda.py"), default_timeout=120).run()
+    assert not at.exception
+    text = next(m.value for m in at.markdown if "Jawabannya komoditasnya" in m.value)
+    assert "mencakup 96%" in text and "dan 93% untuk 4 minggu" in text and "paling banyak 1%" in text
+    assert "daging ayam dan telur ayam" in text
+    findings = (cfg.root / "results" / "findings.md").read_text(encoding="utf-8")
+    assert "96% variasi respons di atas plasebo pada h = 8 dan 93% pada" in findings
     sys.modules.pop("common", None)
     st.cache_data.clear()
 

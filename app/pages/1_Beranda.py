@@ -1,6 +1,7 @@
 """Halaman 1 -- Ringkasan (D-170, D-171): jawaban lebih dulu. Kalimat pembuka dalam Rupiah + grafik batas perubahan harga
-per komoditas, lima pertanyaan penelitian beserta jawabannya, dan cara menguji. Semua angka dibaca dari artefak saat
-halaman dimuat (harga acuan Rupiah dari tabel batas Rupiah `findings`); tidak ada angka hasil yang ditulis tangan."""
+per komoditas, jawaban pertanyaan pemandu komoditas atau lokasi (D-186), lima pertanyaan penelitian beserta jawabannya, dan
+cara menguji. Semua angka dibaca dari artefak saat halaman dimuat (harga acuan Rupiah dari tabel batas Rupiah `findings`);
+tidak ada angka hasil yang ditulis tangan."""
 
 import pandas as pd
 import streamlit as st
@@ -161,6 +162,46 @@ def _hex_teaser(prof: pd.DataFrame, labels: dict) -> None:
                                        "rupiah dari angka nasional.", zmax=zmax, legend="selisih dari nasional", height=340, text="code"), **STRETCH)
 
 
+def _guiding(labels: dict) -> tuple[str, str] | None:
+    """Jawaban pertanyaan pemandu, komoditas atau lokasi (D-186): porsi variasi respons di atas plasebo per komponen dari
+    `variance_decomposition` (eksploratif D-182, terdeteksi bila p plasebo < 0,05 sesuai protokol beku), ditambah komoditas
+    yang heterogenitas provinsinya terdeteksi dan jumlah kelompok provinsi (praregistrasi). None bila artefak belum ada,
+    tidak lengkap, atau komponen komoditas tidak terdeteksi pada horizon utama."""
+    vd = load("variance_decomposition")
+    if vd is None or not isinstance(vd, pd.DataFrame) or vd.empty:
+        return None
+    try:
+        s = vd.set_index(["component", "horizon"])
+        share, p = s["share_excess"], s["p_placebo"]
+        c_main, c_short = float(share[("commodity", H)]), float(share[("commodity", 4)])
+        if not (p[("commodity", H)] < 0.05 and c_main >= 0.5):
+            return None
+        prov = max(float(share[("province", 4)]), float(share[("province", H)]))
+        prov_found = bool(p[("province", 4)] < 0.05 or p[("province", H)] < 0.05)
+        inter, inter_found = float(share[("interaction", 4)]), bool(p[("interaction", 4)] < 0.05)
+    except (KeyError, TypeError, ValueError):
+        return None
+    text = ("Pertanyaan utama kami: apakah kepekaan harga pangan terhadap rupiah lebih ditentukan oleh komoditasnya atau oleh "
+            "lokasinya? Jawabannya komoditasnya. Saat variasi kepekaan kami pecah, perbedaan antarkomoditas mencakup "
+            f"{fmt_num(100 * c_main, 0)}% dari variasi yang melampaui batas kebetulan untuk {H} minggu dan "
+            f"{fmt_num(100 * c_short, 0)}% untuk 4 minggu. Perbedaan antarprovinsi yang sama untuk semua komoditas paling "
+            f"banyak {fmt_num(100 * prov, 0)}% dan " + ("melampaui batas kebetulan." if prov_found
+                                                       else "belum melampaui batas kebetulan."))
+    rej = [c for c in labels if c in het_detected(load("heterogeneity"))]
+    if rej:
+        text += f" Lokasi berperan lewat perbedaan yang khusus untuk komoditas tertentu, terutama {names_list(rej, labels)}."
+        if inter_found:
+            text += f" Bagian ini mencakup {fmt_num(100 * inter, 0)}% dari variasi untuk 4 minggu."
+    extra = ("Pemecahan variasi ini analisis tambahan sesudah hipotesis dibekukan, dengan aturan yang kami tetapkan sebelum "
+             "analisis dijalankan.")
+    sel = load("cluster_selection")
+    if isinstance(sel, pd.DataFrame) and not sel.empty:
+        k = int(sel.loc[sel["accepted"], "k"].max()) if sel["accepted"].any() else 1      # aturan yang sama dengan _rq2
+        if k == 1:
+            extra += " Uji yang dibekukan sejak awal memberi arah yang sama: provinsi tidak membentuk kelompok kepekaan."
+    return text, extra
+
+
 def _answers(nat: pd.DataFrame) -> list[tuple[str, str, str, str]]:
     """(pertanyaan, jawaban, halaman, label tautan) per pertanyaan penelitian. Jawaban dihitung dari artefak; artefak atau
     kolom yang belum ada (deploy sebagian, data uji sintetis) → kalimat netral, halaman tetap tampil."""
@@ -230,6 +271,13 @@ if got:
                 x_title="perubahan harga nasional (%)", x_range=(-10, 10),
                 # baris baru eksplisit: kolom kanan hanya ± 270 px di layar 1024 px; catatan kausal di baris sendiri
                 subtitle="Titik: perkiraan. Garis: rentang 95%.\nSegitiga: rentang lewat batas grafik.\n"), **STRETCH)
+
+    guiding = _guiding(labels)
+    if guiding:
+        st.markdown("## Komoditas atau lokasi?")
+        st.markdown(f'<p class="kg-lead">{guiding[0]}</p>', unsafe_allow_html=True)
+        note(guiding[1])
+        nav_link(PAGE["laporan"], "Rincian pemecahan variasi di laporan lengkap", ":material/arrow_forward:")
 
     st.markdown("## Jawaban atas lima pertanyaan penelitian")
     for question, answer, page, link in _answers(nat):

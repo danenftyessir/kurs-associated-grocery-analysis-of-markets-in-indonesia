@@ -9,6 +9,42 @@ diubah, yang belum selesai/diblokir. Pesan ke anggota lain (artefak terbit, perm
 
 ## Danen
 
+### 2026-11-29 — Danen: WP-31/32/33 ✅ (audit makalah, pertanyaan pemandu seragam, studi kasus 2026, D-186)
+- Makalah Google Docs dibaca penuh (mobilebasic) dan angkanya dicocokkan dengan artefak: abstrak, Tabel 13–19, 23, 25 cocok; koreksi kecil:
+  "rupiah melemah 35%" (kurs +35,4%, nilai rupiah −26,2%), pembulatan ganda M0/M1 gula 0,84 & minyak goreng 0,88, H5 input impor 1,11,
+  "114 keputusan". Sampul: subjudul "Supply Chain Mitigation" bertentangan dengan batasan, afiliasi & nama lomba, foto berlogo BI.
+- `results/findings.md` (teks): jawaban pertanyaan pemandu + dekomposisi/kepekaan D-182, studi peristiwa 19/360 = 5,3%. Beranda app: bagian
+  "Komoditas atau lokasi?" dari `variance_decomposition`; 2 tes baru di `test_app_data`. Zip: draf LaTeX keluar, PDF final masuk (`PAPER_DRAFT`).
+- Baru: `docs/paper/scripts/make_figure_kasus_2026.py` (episode 12, rupiah −3,32% pada 11 Mei–13 Jul: beras +Rp247/kg vs rentang kurs
+  −Rp110..+Rp58; 8/10 komoditas di luar rentang, semua dalam fluktuasi biasa), `docs/paper/revisi/REVISI_MAKALAH_29NOV.md` (17 teks Cari unik
+  pada versi 18.05), naskah video versi baru. Rujukan Boxology [50]–[52] diverifikasi (Crossref, OpenAlex). Angka artefak tidak berubah.
+- Revisi diterapkan di Google Doc lewat Claude in Chrome (akun Danen, sesudah verifikasi login oleh Danen): C1–C9, D1–D9, Gambar 30 +
+  keterangan; Cari & Ganti lewat menu Edit (tanpa pintasan), sel Tabel 19 dengan regex `^52$`/`^443$`, gambar ditempel dari clipboard
+  (PowerShell `Clipboard.SetImage`). Diff mobilebasic vs versi 18.05 = rencana persis; Gambar 1–30, Tabel 1–28 berurutan.
+- Belum: sampul & banner header (gambar), ekspor PDF, `python -m kagami package`, push, video (`[HUMAN]`).
+
+### 2026-11-29 — Danen: WP-33 ✅ (Gambar 28 use case fungsional hitam-putih, D-185)
+- `make_figure_use_case.py` ditulis ulang: 4 aktor (juri dihapus), 11 use case fungsional, 3 «include» + 2 «extend», hitam-putih; gambar,
+  paragraf aktor 5.7, dan keterangan Gambar 28 di Google Doc diganti. Sel Tabel 26 diubah editor lain bersamaan (dibiarkan).
+
+### 2026-11-29 — Danen: WP-33 ✅ (Gambar 8 bergaya diagram jaringan, D-184)
+- `docs/paper/scripts/make_figure_eksposur.py` ditulis ulang (polos, 4 lapis, 337 seri provinsi dari `eligibility`); gambar & keterangan
+  Gambar 8 di Google Doc diganti, diff teks lain 0. Catatan alat: pintasan Ctrl+E di Claude in Chrome mengetik huruf "e"; ketik ke kotak
+  cari/dialog hanya sesudah tangkapan layar memastikan kotak itu terbuka (dua kali teks masuk ke dokumen, dibatalkan dengan Ctrl+Z).
+
+### 2026-11-29 — Danen: WP-33/34 ✅ (makalah dibaca ulang, aktor & diagram use case, D-183)
+- Makalah Google Doc dibaca untuk bagian yang membuat project tampak bergalat/belum selesai; tiga kelompok dilaporkan lalu diperbaiki
+  (sampul & nama berkas tidak diubah): angka disamakan (42 artefak, 443 tes, Tabel 19 24/35, kalimat reproduksi), kata galat ditulis ulang,
+  kalimat uji bersama TPID & tiga tingkat manfaat dihapus, aktor di 1.2 & 5.7, validasi prospektif terjadwal.
+- Baru: `docs/paper/scripts/make_figure_use_case.py` → `docs/paper/figures/use_case.png`/`.pdf` (Gambar 28, 5.7). Angka hasil & `src/` tidak berubah.
+
+### 2026-11-29 — Danen: README diperbarui ke keadaan akhir (docs saja)
+- `README.md` ditulis ulang dari proposal menjadi ringkasan proyek akhir, diselaraskan dengan makalah Google Docs (D-181) dan D-182:
+  bagian baru Hasil utama (jawaban RQ1–RQ5, batas Rupiah, kualitas inferensi, eksplorasi Task 4, validasi prospektif), kebaruan &
+  penelusuran OpenAlex, kolom keputusan hipotesis, 42 artefak, 9 halaman hasil, model eksploratif, tabel keterbatasan. Angka dari
+  `results/findings.md` & makalah; tidak ada kode/artefak berubah. `test_docs_sync` + `test_package` lolos.
+- `docs/paper/README.md` masih menyebut `kagami_makalah.pdf` sebagai berkas yang dikumpulkan (basi sejak D-181).
+
 ### 2026-11-29 — Danen: WP-16/18/20 ✅ (perbaikan metode berprinsip, D-182)
 - Permintaan: perbaiki normalisasi & analisis yang tidak lolos. Tidak menukar metode praregistrasi ke varian yang lolos; protokol
   dibekukan dulu (`docs/audit/20261129_perbaikan_metode/PROTOKOL.md`), lalu `src/`: `heterogeneity.variance_decomposition`/`crossed_reml`,

@@ -415,6 +415,83 @@ Hasil (data asli, h = 8): beras −0,14 (−0,55..0,26) p 0,49; daging sapi −0
 daging ayam (q 0,050, tepat di ambang fdr_q → rapuh, tulis apa adanya); 8 komoditas lain tidak terdeteksi. Clustering tetap jalan (D-004):
 k = 1. Batas deteksi struktur tertanam belum boleh dikutip (U105).
 
+### D-186 — Jawaban pertanyaan pemandu seragam di findings, beranda, dan makalah; studi kasus pelemahan rupiah Mei–Juli 2026; zip memuat makalah final, bukan draf LaTeX · FINAL · 2026-11-29 (WP-31, WP-32, WP-33) · Danen
+Sesudah audit makalah Google Docs (dibaca penuh; abstrak, Tabel 13–19, 23, 25, dekomposisi varians, kalibrasi, dan kepekaan cocok
+dengan artefak sampai digit terakhir), Danen meminta perbaikan dikerjakan ("Ya, kerjakan").
+(1) `results/findings.md`, pengecualian pembekuan untuk teks seperti D-174: bagian "Jawaban sementara atas pertanyaan pemandu" masih
+menulis "Kami tidak melakukan dekomposisi varians formal", bertentangan dengan makalah 5.3 sejak D-182 dan tampil di app halaman Laporan
+lengkap. Ditulis ulang menjadi "Jawaban atas pertanyaan pemandu", plus subbagian Dekomposisi varians (tingkat 3, tabel h 4/8/12),
+kepekaan clustering 15 kombinasi dan kepekaan panjang blok 13/26/52 (tingkat 2), baris tabel tiga tingkat bukti, Sumber angka, dan contoh
+nyata episode Mei–Juli 2026 di "Cara memakai tabel ini" (angka dari butir 3). Bug
+angka ikut dikoreksi: studi peristiwa 19 dari 390 sel (4,9%) menjadi 19 dari 360 sel teramati (5,3%, sama dengan makalah D-181);
+pembulatan ganda M0/M1 gula 0,85 → 0,84 (0,8445), minyak goreng 0,89 → 0,88 (0,8849), H5 input impor 1,12 → 1,11 (1,1148); kalimat
+`docs/audit/` "hanya di repo" basi sejak D-176. Angka artefak tidak berubah.
+(2) Beranda app: bagian "Komoditas atau lokasi?" sebelum lima pertanyaan penelitian. Angka dihitung dari `variance_decomposition`
+(komoditas 96% / 93% pada h 8 / 4; provinsi umum paling banyak 1% dan belum melampaui kebetulan menurut aturan beku p < 0,05),
+`heterogeneity` (daging ayam dan telur ayam), dan `cluster_selection` (k = 1). Tanpa artefak atau bila komponen komoditas tidak
+terdeteksi, bagian ini tidak tampil.
+(3) Studi kasus 2026 di makalah (terapan dari artefak beku, bukan estimasi baru): `docs/paper/scripts/make_figure_kasus_2026.py` →
+`figures/kasus_2026.png/.pdf/.csv`. Episode 2026 terakhir yang hasil 8 minggunya teramati (episode 12, mulai 2026-05-18); jendela = minggu
+sebelum episode sampai 8 minggu sesudah awal (2026-05-11..07-13), rupiah melemah 3,32% (JISDOR 17.475 → 18.056). Rentang konsisten kurs
+= `viz.plots.scenario_change` atas PT(8) resmi (rumus Tabel 25); perubahan aktual = `events` h 8; Rupiah dari median harga minggu sebelum
+episode. Beras +1,6% (+Rp247/kg) vs rentang −Rp110..+Rp58, daging sapi +Rp2.836 vs batas atas Rp626, bawang putih +Rp5.002 vs Rp1.982,
+minyak goreng +Rp326 vs Rp223 (harga sawit dunia dalam rupiah −0,6%, jadi juga tidak menjelaskan); telur, bawang merah, dan kedua cabai
+turun di bawah rentang; gula dan daging ayam di dalamnya. Semua perubahan di dalam rentang 95% jendela tanpa episode (p plasebo ≥ 0,09).
+Ditolak: pelemahan 5,28% dari `cum_dlog_e` (jendela 8 minggu maksimum yang memuat minggu sebelum episode, tidak sejendela dengan perubahan
+harga) dan jalur implikasi LP superposisi (`robustness` V2) karena tanpa interval.
+(4) Zip juri: makalah yang dikumpulkan = PDF ekspor Google Docs (`docs/paper/KAGAMI_Data_Mining_INDONERIS_2026.pdf`, ditaruh tim).
+`package.PAPER_DRAFT` mengeluarkan draf LaTeX 28 Nov (21 halaman, 35 artefak, tanpa dekomposisi varians) dari zip agar juri tidak menerima
+dua makalah berbeda; draf tetap di repo dan `tests/test_paper.py` tetap menjaganya.
+(5) Tiga rujukan Boxology versi Google Docs ([50]–[52]) belum ada di `docs/paper/RUJUKAN.md`; diverifikasi lewat Crossref (DOI [50], [52])
+dan OpenAlex ([51], CEUR 2025), ditambahkan §1a.
+(6) `docs/paper/revisi/REVISI_MAKALAH_29NOV.md` (tidak ikut zip): 17 teks Cari yang unik pada versi dokumen 18.05 WIB → teks pengganti untuk
+koreksi angka, jawaban pemandu (abstrak, 6.1), studi kasus (5.7 + Gambar 30), arah deviasi daging ayam provinsi timur, URL repo, serta
+catatan sampul (subjudul "Supply Chain Mitigation" bertentangan dengan batasan 1.3, afiliasi, nama lomba di header, lisensi foto dan logo
+BI). `docs/paper/NASKAH_VIDEO.md` dibuka dengan jawaban pemandu dan memakai kasus 2026; rekam sesudah perubahan beranda di-push.
+Tidak ada perubahan `params.yaml`, artefak, atau keputusan uji praregistrasi. pytest 445 lolos (443 + 2 tes beranda); `dist/kagami_code.zip`
+dibangun ulang (90 file); zip juri menunggu PDF final.
+(7) Atas permintaan Danen, bagian C–D dan Gambar 30 diterapkan di Google Doc lewat Claude in Chrome (akun Danen) pada 2026-11-29 sore.
+Teks dokumen sesudahnya (mobilebasic) sama persis dengan versi 18.05 ditambah 17 penggantian, sel Tabel 19 (54, 445), dan keterangan
+Gambar 30; Gambar 1–30 dan Tabel 1–28 berurutan. Sampul dan banner header berupa gambar sehingga tetap tugas manual.
+
+### D-185 — Gambar 28 (use case) direvisi: empat aktor tanpa juri, use case fungsional, «include»/«extend», hitam-putih · FINAL · 2026-11-29 (WP-33) · Danen
+Danen meminta use case memakai «include» dan «extend», aktor tanpa juri (empat aktor), use case fungsional (bukan teknis seperti "menjalankan
+ulang pipeline & tes"), dan warna polos hitam-putih. `docs/paper/scripts/make_figure_use_case.py` ditulis ulang. Tidak ada dokumen proyek yang
+mendaftar aktor secara eksplisit; empat aktor dipertahankan dari D-183 dengan "Peneliti & juri" menjadi "Peneliti": Analis TPID (pemda & KPw BI),
+Masyarakat & jurnalis, Peneliti, Pengelola KAGAMI. Sebelas use case fungsional dalam satu batas "Sistem KAGAMI" (ringkasan, respons harga,
+simulasi pelemahan, profil provinsi, banding antarprovinsi, lini masa rupiah, faktor penjelas & prediksi, laporan/data/metode, unduh dataset &
+datasheet, reproduksi hasil, perbarui data & terbitkan hasil); «include»: respons harga & simulasi → memilih komoditas & wilayah, simulasi →
+menghitung batas perubahan dalam Rupiah, perbarui data → memeriksa kualitas data; «extend»: rentang 95% & rincian teknis → respons harga,
+rincian satu episode → lini masa. Google Doc: gambar diganti, paragraf aktor 5.7 & keterangan Gambar 28 ditulis ulang (tanpa juri, tanpa
+pipeline/tes); diff teks lain 0, kecuali sel Tabel 26 "Aplikasi web streamlit"/"tes halaman" yang diubah editor lain bersamaan (tidak disentuh).
+
+### D-184 — Gambar 8 (jaringan eksposur) digambar ulang bergaya polos ala diagram jaringan: empat lapis simpul seragam, 337 seri provinsi · FINAL · 2026-11-29 (WP-33) · Danen
+Danen meminta Gambar 8 "polos dan lebih ramai" seperti diagram jaringan saraf. `docs/paper/scripts/make_figure_eksposur.py` ditulis ulang:
+simpul lingkaran seragam dan garis hitam tipis tanpa kotak, pita warna, atau panah, dalam empat lapis: penggerak mentah (JISDOR, enam seri
+Pink Sheet USD, Brent) → penggerak dalam model (Δe, Δe⁺, Δe⁻, lima seri w, Δ Brent) → 10 komoditas berkelompok menurut jalur paparan (label
+rasio impor) → 34 provinsi dengan garis hanya untuk seri layak (337, dari `results/stage0/eligibility.csv`; cabai rawit 31). Tebal garis Δe
+tetap ∝ rasio impor langsung; bobot pakan 0,6/0,4 ditulis pada garis jagung & bungkil kedelai; Brent putus-putus sebagai kontrol. Semua garis
+sesuai spesifikasi yang dipakai (LP simetris & asimetris untuk semua komoditas, w hanya untuk enam komoditas berpadanan, kontrol Brent).
+Google Doc: gambar diganti dan keterangan Gambar 8 diperbarui (kalimat "kotak jagung" diganti penjelasan lapis kedua, bobot pakan, dan 337 seri);
+diff teks dokumen lain = 0. Angka hasil tidak berubah.
+
+### D-183 — Makalah Google Docs: angka diselaraskan dengan keadaan akhir, kata yang terdengar galat atau belum selesai ditulis ulang, aktor & diagram use case (Gambar 28) · FINAL · 2026-11-29 (WP-33, WP-34) · Danen
+Danen meminta makalah dibaca ulang untuk bagian yang membuat project tampak masih bergalat atau belum selesai, lalu: (1) memperbaiki
+inkonsistensi kecuali sampul & nama berkas, (2) menulis ulang kata yang terdengar seperti galat secara menyeluruh, (3) tidak mencantumkan
+uji bersama TPID, cukup menyebut siapa aktor pemakainya, dengan diagram use case. Dilakukan di Google Doc (Find & Replace, tanpa bab/subbab baru):
+(1) 39 → 42 artefak; kalimat reproduksi 3.1 dan sel Tabel 26 = run ulang folder kosong 24 Nov (17 identik byte, 16 ≤ 3,5×10⁻¹¹) + artefak
+sesudahnya dari run tercatat (35/42 sinkron sha256); pytest 437 → 443 di 4.8 & Tabel 19 (Mesin statistik 22 → 24, Task 2 31 → 35, menurut
+pemetaan `docs/paper/scripts/make_figures_bab45.py`); mekanisme daging ayam di Tabel 24. (2) "kegagalan"/"Kasus gagal"/"di mana model gagal"
+→ kesalahan/kasus sulit/kondisi paling sulit; "tidak dapat diuji" → "tidak berlaku (tanpa replikasi null)"; "tanpa perbaikan ini" → penjelasan
+pengelompokan menurut urutan baris; "tidak ada yang lolos" → "tidak ada yang menambah daya prediksi"; "rapuh" → "tepat di ambang q = 0,05";
+"belum terbukti" → "tidak berbeda nyata"; "lemah sebagai validasi" → "dukungan, bukan validasi independen"; interval resmi "konservatif".
+(3) Kalimat "belum diuji bersama staf TPID", tiga tingkat manfaat, panduan wawancara, dan butir uji kegunaan Tabel 28 dihapus; diganti:
+pengguna utama (analis TPID provinsi & kabupaten/kota dari unsur pemda & KPw BI) di 1.2, paragraf aktor di 5.7 (TPID, publik & jurnalis,
+peneliti & juri, tim pengelola) + Gambar 28 (`docs/paper/scripts/make_figure_use_case.py` → `figures/use_case.png`/`.pdf`, isi dari halaman
+app & paket), validasi prospektif ditulis terjadwal (20 Des 2026, 17 Jan 2027), abstrak "aplikasi web pendukung keputusan". Ditolak: menulis
+bahwa KAGAMI sudah divalidasi pengguna (tidak benar) — teks baru tidak mengklaim validasi maupun menyebut ketiadaannya. Angka hasil tidak berubah;
+`kagami_makalah.tex` tidak ikut direvisi (D-181).
+
 ### D-182 — Perbaikan metode berprinsip pasca-feedback: dekomposisi varians berbobot presisi 10 komoditas, kepekaan panjang blok bootstrap, kepekaan normalisasi × linkage; masuk pipeline · FINAL · eksploratif · 2026-11-29 (WP-16, WP-18, WP-20) · Danen
 Danen meminta perbaikan untuk normalisasi dan analisis D-181 yang "tidak lolos/bisa dioptimasi". Ditolak: menjadikan varian clustering yang
 kebetulan lolos (satuan asli, average, kosinus) sebagai metode utama, atau mengganti interval resmi (p-hacking, deviasi pasca-hasil).
