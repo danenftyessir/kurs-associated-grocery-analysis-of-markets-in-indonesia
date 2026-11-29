@@ -415,6 +415,28 @@ Hasil (data asli, h = 8): beras −0,14 (−0,55..0,26) p 0,49; daging sapi −0
 daging ayam (q 0,050, tepat di ambang fdr_q → rapuh, tulis apa adanya); 8 komoditas lain tidak terdeteksi. Clustering tetap jalan (D-004):
 k = 1. Batas deteksi struktur tertanam belum boleh dikutip (U105).
 
+### D-188 — Gambar 10 baru di Subbab 3.3.4: model prediksi Task 4 sebagai jaringan input → model → keluaran → evaluasi; Gambar 10–30 lama menjadi 11–31 · FINAL · 2026-11-29 (WP-33) · Danen
+Danen meminta Gambar 9 (Task 1) dibiarkan, dan jaringan serupa dibuat untuk Task 4 sebagai Gambar 10 di 3.3.4. Baru
+`docs/paper/scripts/make_figure_task4_network.py` → `figures/jaringan_task4.png`: 16 fitur pada origin t (`features.forecast.FEATURE_GROUPS`:
+dasar 7, kurs & harga dunia 7, identitas 2) → M0–M3 menurut `models.forecasting.GROUPS_OF` (ridge = garis utuh/koefisien, gradient boosting =
+putus-putus/pemisahan pohon, M0 tanpa fitur) → ramalan p_{t+h} − p_t untuk `params.forecast.horizons` → evaluasi (MAE/RMSE, rasio vs M1, DM HAC,
+H5 Holm). Task 1 tetap satu lapis bobot (input → keluaran; regresi linear per horizon, tanpa lapisan tersembunyi) — lapisan tambahan tidak
+digambar karena akan menyesatkan. Task 2 dan Task 3 tidak dibuatkan diagram jaringan: keduanya bukan model input–bobot–keluaran (uji
+heterogenitas & clustering terhadap plasebo; korelasi peringkat, meta-regresi, uji Wald), dan alurnya sudah ada di Gambar 5–6.
+Google Doc: Gambar 30→31 … 10→11 lewat Cari & ganti regex `Gambar N\b` menurun (dua rujukan per gambar), kalimat pengantar Gambar 10 di awal
+paragraf 3.3.4 setelah Tabel 8, gambar + keterangan (tengah, "Gambar 10." tebal). Diff teks lain 0 sesudah penomoran dinormalkan.
+
+### D-187 — Gambar 8 menjadi diagram Sankey eksposur, Gambar 9 menjadi proyeksi lokal sebagai jaringan input–bobot–keluaran; gambar rincian Task 4 dilepas · FINAL · 2026-11-29 (WP-33) · Danen
+Danen memilih (1) Sankey untuk Gambar 8 dan (2) gambar bergaya jaringan saraf (input, bobot, lapisan) sebagai Gambar 9, lalu "Replace with mine"
+atas versi editor lain (Gambar 8 "jaringan komputasi Task 1–3" dan Gambar 9 "rincian Task 4", REVISI_MAKALAH_29NOV §B). Dilakukan di Google Doc,
+tanpa penomoran ulang (Gambar 1–30 tetap): Gambar 8 = `docs/paper/scripts/make_figure_eksposur.py` (Sankey, 16 pita = pasangan penggerak ×
+komoditas dalam spesifikasi: kurs ke 10, w ke 6; penggerak → 4 jalur paparan → 10 komoditas; rasio impor di samping); Gambar 9 =
+`make_figure_lp_network.py` (baru, `figures/jaringan_lp.png`): 22 simpul input (Δe & Δw t..t−4, Δp t−1..t−4, Brent t..t−4, dummy Idulfitri
+& bulan, α seri sebagai bias) → 13 simpul Σ y⁽ʰ⁾, h 0–12, bobot Δe_t = β(h) dan Δw_t = ω(h); tanpa lapisan tersembunyi, aktivasi identitas,
+sesuai `local_projection.build_design` dan `params.lp`. Teks 3.3 menjelaskan kedua gambar (OLS per horizon, bobot ber-SE & interval); rujukan
+"rinciannya ada pada Gambar 9" → Subbab 3.3.4; kalimat 3.3.4 yang merujuk gambar Task 4 dihapus bersama gambar & keterangannya. Diff teks
+dokumen lain = 0. Gambar bergaya jaringan 4 lapis D-184 tidak lagi dipakai (skrip ditimpa versi Sankey).
+
 ### D-186 — Jawaban pertanyaan pemandu seragam di findings, beranda, dan makalah; studi kasus pelemahan rupiah Mei–Juli 2026; zip memuat makalah final, bukan draf LaTeX · FINAL · 2026-11-29 (WP-31, WP-32, WP-33) · Danen
 Sesudah audit makalah Google Docs (dibaca penuh; abstrak, Tabel 13–19, 23, 25, dekomposisi varians, kalibrasi, dan kepekaan cocok
 dengan artefak sampai digit terakhir), Danen meminta perbaikan dikerjakan ("Ya, kerjakan").
