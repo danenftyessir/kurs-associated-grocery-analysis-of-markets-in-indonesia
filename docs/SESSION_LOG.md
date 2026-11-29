@@ -9,6 +9,9 @@ diubah, yang belum selesai/diblokir. Pesan ke anggota lain (artefak terbit, perm
 
 ## Danen
 
+### 2026-11-30 — Danen: WP-33 ✅ (Gambar 10 diperdalam, D-189)
+- `make_figure_task4_network.py` → tujuh lapis langkah kode; gambar & keterangan Gambar 10 di Google Doc diganti (dicek lewat mobilebasic).
+
 ### 2026-11-29 — Danen: WP-33 ✅ (Gambar 10 jaringan Task 4, D-188)
 - Baru `make_figure_task4_network.py` → `figures/jaringan_task4.png`; Google Doc: Gambar 10–30 → 11–31 (regex `Gambar N\b` menurun), Gambar 10
   + kalimat pengantar di 3.3.4. Task 1 tetap satu lapis bobot; Task 2 & 3 tidak dibuatkan diagram jaringan. Diff teks lain 0.

@@ -415,6 +415,13 @@ Hasil (data asli, h = 8): beras −0,14 (−0,55..0,26) p 0,49; daging sapi −0
 daging ayam (q 0,050, tepat di ambang fdr_q → rapuh, tulis apa adanya); 8 komoditas lain tidak terdeteksi. Clustering tetap jalan (D-004):
 k = 1. Batas deteksi struktur tertanam belum boleh dikutip (U105).
 
+### D-189 — Gambar 10 (Task 4) diperdalam menjadi tujuh lapis langkah kode · FINAL · 2026-11-30 (WP-33) · Danen
+Danen meminta diagram jaringan Task 4 diperdalam. Lapisan tambahan diambil dari langkah yang benar-benar dijalankan, bukan lapisan tersembunyi
+buatan: fitur (16) → praproses (`fit_predict`: isi median latih + z-score untuk ridge; kode kategori untuk HGB) → bagian dalam model (`_ridge_alpha`:
+α dari `params.forecast.ridge_alphas`, CV berurut waktu 3 lipatan; HGB: ansambel `hgb.max_iter` pohon, ≤ `max_leaf_nodes` daun, laju
+`learning_rate`) → Σ ramalan M0–M3 → horizon 4/8 → subset origin (semua, kurs besar > p`large_move_pct` latih, studi kasus 2026) → metrik & uji
+(MAE/RMSE, rasio vs M1, DM HAC+HLN, ablasi kurs, H5 Holm). `make_figure_task4_network.py` ditimpa; keterangan Gambar 10 di Google Doc diganti.
+
 ### D-188 — Gambar 10 baru di Subbab 3.3.4: model prediksi Task 4 sebagai jaringan input → model → keluaran → evaluasi; Gambar 10–30 lama menjadi 11–31 · FINAL · 2026-11-29 (WP-33) · Danen
 Danen meminta Gambar 9 (Task 1) dibiarkan, dan jaringan serupa dibuat untuk Task 4 sebagai Gambar 10 di 3.3.4. Baru
 `docs/paper/scripts/make_figure_task4_network.py` → `figures/jaringan_task4.png`: 16 fitur pada origin t (`features.forecast.FEATURE_GROUPS`:
