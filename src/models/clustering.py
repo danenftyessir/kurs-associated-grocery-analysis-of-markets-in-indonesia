@@ -1,4 +1,4 @@
-"""Clustering provinsi + pemilihan k vs plasebo (WP-19). docs/METHODS.md §M2.2-3.
+"""Clustering provinsi + pemilihan k vs plasebo (WP-19).
 
 Clustering SELALU dijalankan (tidak bergantung pada G-het, D-004). Matriks fitur: features/clustering.py.
 """

@@ -1,4 +1,4 @@
-"""Sistem tampilan bersama grafik & app (PLAN.md §18.4): palet tervalidasi, label bahasa pengguna, format angka Indonesia.
+"""Sistem tampilan bersama grafik & app: palet tervalidasi, label bahasa pengguna, format angka Indonesia.
 
 Palet kategoris = 3 slot pertama palet referensi skill dataviz (lolos validator semua-pasangan di mode terang & gelap:
 CVD ΔE terburuk 9,2, normal 24,0). Aqua < 3:1 di permukaan terang → selalu dipasangkan dengan label/tabel.

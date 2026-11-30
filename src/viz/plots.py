@@ -1,6 +1,6 @@
 """Grafik bersama (plotly) untuk notebook dan app Streamlit. Input = artefak dari utils/artifacts.py.
 
-Aturan tampilan (proposal §7.1, PLAN.md §18): setiap grafik menampilkan interval bila ada (pita/whisker tipis, tidak
+Aturan tampilan (proposal §7.1): setiap grafik menampilkan interval bila ada (pita/whisker tipis, tidak
 mengalahkan estimasi), satuan di sumbu, judul berbahasa pengguna, dan catatan "asosiasi, bukan kausalitas" sebagai
 subjudul grafik respons. Warna & label dari `viz.style` (palet tervalidasi; warna mengikuti entitas).
 """
@@ -710,7 +710,7 @@ def asymmetry_plot(profiles: pd.DataFrame, asymmetry: pd.DataFrame, commodity: s
 def scenario_change(pt, shock_pct: float):
     """Perubahan harga (%) yang konsisten dengan PT(h) untuk pelemahan rupiah x% (D-169): 100·(exp(PT·ln(1 + x/100)) − 1).
     PT = Δlog harga per 1 Δlog kurs, jadi pelemahan x% = Δlog kurs ln(1 + x/100), lalu hasilnya dikembalikan ke persen. Rumus
-    yang sama dipakai tabel batas Rupiah di `results/findings.md` (`docs/audit/20261127_redflag_juri/`). Pendekatan linear PT·x
+    yang sama dipakai tabel batas Rupiah di `results/findings.md`. Pendekatan linear PT·x
     (app sebelum D-169) menyimpang di ekor, mis. PT −4,18 dan x = 5: −20,9% vs −18,4%. Skalar → float; array/Series → ndarray;
     NaN tetap NaN. Untuk x > 0 fungsi ini naik monoton dalam PT, jadi batas interval PT dipetakan langsung."""
     c = np.log1p(shock_pct / 100.0)

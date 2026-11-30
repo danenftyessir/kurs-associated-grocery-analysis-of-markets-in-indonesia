@@ -1,4 +1,4 @@
-"""Matriks fitur provinsi untuk clustering Task 2 (WP-19). docs/METHODS.md §M2.2."""
+"""Matriks fitur provinsi untuk clustering Task 2 (WP-19)."""
 
 from __future__ import annotations
 

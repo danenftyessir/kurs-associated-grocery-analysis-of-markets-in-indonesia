@@ -3,7 +3,6 @@ mengambil metrik yang sudah dihitung tahap itu, dan menambah metrik generik berp
 datanya mendukung. Artefak yang tidak ada → `not_applicable` + alasan; galat satu bagian → `failed` tanpa menghentikan
 bagian lain. Hitung ulang (silhouette, MAE) dipakai sebagai cek integritas terhadap artefak resmi.
 
-Matriks tahap × metrik: docs/TRACKING.md §2.
 """
 
 from __future__ import annotations

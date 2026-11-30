@@ -1,4 +1,4 @@
-"""Fitur prediktif dengan as-of join (WP-25). docs/METHODS.md §M4, aturan kebocoran §6.5 proposal."""
+"""Fitur prediktif dengan as-of join (WP-25). Aturan kebocoran: §6.5 proposal."""
 
 from __future__ import annotations
 

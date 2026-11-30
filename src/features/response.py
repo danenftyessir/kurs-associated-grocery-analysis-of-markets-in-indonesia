@@ -1,4 +1,4 @@
-"""Penyusutan EB deviasi provinsi + ekstraksi fitur respons (WP-17). docs/METHODS.md §M1e-f."""
+"""Penyusutan EB deviasi provinsi + ekstraksi fitur respons (WP-17)."""
 
 from __future__ import annotations
 

@@ -370,7 +370,7 @@ def unit_names() -> dict[str, str]:
 
 def picker(label: str, options: list, key: str, format_func=str, default=None, container=None, radio: bool = False,
            help: str | None = None):
-    """Selectbox/radio yang pilihannya disimpan di URL (`?key=nilai`) agar tampilan bisa dibagikan (PLAN.md §18.5)."""
+    """Selectbox/radio yang pilihannya disimpan di URL (`?key=nilai`) agar tampilan bisa dibagikan."""
     c = container or st
     opts = list(options)
     want = st.query_params.get(key)

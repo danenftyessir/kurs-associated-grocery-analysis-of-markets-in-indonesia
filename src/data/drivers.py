@@ -1,5 +1,5 @@
 """Penggerak mingguan: kurs, harga dunia dalam rupiah, Brent, indeks dolar, kalender, episode.
-(WP-05, WP-06). Spesifikasi: docs/METHODS.md §M0.
+(WP-05, WP-06).
 """
 
 from __future__ import annotations

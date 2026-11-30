@@ -1,4 +1,4 @@
-"""Ketidakpastian bersama (bootstrap blok) dan null plasebo geser-melingkar (WP-16). docs/METHODS.md §M1d."""
+"""Ketidakpastian bersama (bootstrap blok) dan null plasebo geser-melingkar (WP-16)."""
 
 from __future__ import annotations
 

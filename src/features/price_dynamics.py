@@ -3,7 +3,7 @@
 Ditambahkan ke `features.forecast.feature_table`. Setiap fitur minggu t hanya memakai log harga (dan status sel) s.d. minggu t:
 selisih/rolling ke belakang, rerata lintas provinsi pada minggu yang sama, dan perubahan h minggu yang sama 1 & 2 tahun lalu
 (p_{t-52+h} − p_{t-52}, sudah terealisasi pada t). Kelompok dipilih lewat ablation pada origin pengembangan (target ≤ 2023),
-laporan `docs/audit/20261124_task4_optimasi_arah.md`; `vol` dan `cf` dihitung tetapi tidak dipakai (SELECTED_GROUPS).
+laporan eksperimen di riwayat git (commit 6668b0c); `vol` dan `cf` dihitung tetapi tidak dipakai (SELECTED_GROUPS).
 """
 
 from __future__ import annotations

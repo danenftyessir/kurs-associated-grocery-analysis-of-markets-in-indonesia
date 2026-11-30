@@ -48,18 +48,10 @@ def test_submission_contents_and_data_rights(cfg, tmp_path):
                    for n in names)
     assert not any(n.startswith(("docs/handoff", "docs/arsip", "docs/spec", ".git", "dist/")) for n in names)
     assert not any(n.endswith((".pyc", ".json")) and "token" in n for n in names)
-    # D-176: laporan audit yang dirujuk findings.md ikut (teks), hasil antara eksperimen tidak (kecuali red flag, dari
-    # artefak ship=True)
-    assert "docs/audit/20261127_redflag_juri/REPORT.md" in names
-    assert "docs/audit/20261127_prospective_validation/SUMMARY.md" in names
-    audit_data = {n for n in names if n.startswith("docs/audit/") and not n.endswith(".md")}
-    assert all(n.startswith("docs/audit/20261127_redflag_juri/") for n in audit_data), sorted(audit_data)
-    # D-186: makalah yang dikumpulkan (PDF ekspor Google Docs) ikut bila sudah ada; draf LaTeX tidak pernah ikut, dan
-    # catatan revisi kerja tim (subfolder docs/paper/revisi/) juga tidak
-    assert not (package.PAPER_DRAFT & names), sorted(package.PAPER_DRAFT & names)
-    finals = {f"docs/paper/{p.name}" for p in (cfg.root / "docs" / "paper").glob("*.pdf")} - package.PAPER_DRAFT
+    # D-186: makalah yang dikumpulkan (PDF ekspor Google Docs) ikut bila sudah ada
+    finals = {f"docs/paper/{p.name}" for p in (cfg.root / "docs" / "paper").glob("*.pdf")}
     assert finals <= names, sorted(finals - names)
-    assert "docs/paper/NASKAH_VIDEO.md" in names and not any(n.startswith("docs/paper/revisi/") for n in names)
+    assert "docs/paper/NASKAH_VIDEO.md" in names
 
 
 def test_missing_ship_artifacts_are_reported_and_blocked(cfg, tmp_path):

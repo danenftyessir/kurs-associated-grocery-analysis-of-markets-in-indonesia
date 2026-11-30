@@ -14,7 +14,7 @@ sebagai PDF. Aplikasi daring: https://kagami.streamlit.app.
 | M. Abizzar Gamadrian            | Naskah makalah dan praregistrasi, data manual, audit klaim, administrasi                                                |
 
 Sejak 23 November 2026 Danendra mengambil alih pekerjaan yang tersisa di ketiga jalur, termasuk aplikasi dan paket juri. Pembagian
-awal dan pengalihannya tercatat di [docs/PEMBAGIAN_TUGAS.md](docs/PEMBAGIAN_TUGAS.md).
+awal dan pengalihannya tercatat di riwayat git proyek (commit `6668b0c`).
 
 Semua hasil KAGAMI bersifat asosiasional. Kami tidak meramal kurs, tidak mengamati rantai pasok, dan tidak mengklaim hubungan
 sebab-akibat. Jika respons suatu komoditas tidak terdeteksi, kami melaporkannya sebagai batas atas kepekaan. KAGAMI adalah
@@ -60,8 +60,8 @@ seri, episode kurs, dan daya uji, lalu dimodelkan, dievaluasi terhadap plasebo d
 aplikasi web serta paket yang dapat dijalankan ulang.
 
 Kami membekukan hipotesis, parameter, varian komoditas, dan aturan keputusan pada 20 November 2026 pukul 23.29 WIB, sebelum satu
-pun koefisien respons dilihat (praregistrasi G6; hash konfigurasi di [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md)). Setiap
-perubahan sesudahnya kami catat sebagai deviasi praregistrasi di [docs/DECISIONS.md](docs/DECISIONS.md).
+pun koefisien respons dilihat (praregistrasi G6; dokumen praregistrasi dan hash konfigurasinya ada di riwayat git proyek (commit `6668b0c`)). Setiap
+perubahan sesudahnya kami catat sebagai deviasi praregistrasi di log keputusan pada riwayat yang sama.
 
 ## 2. Hasil utama
 
@@ -147,8 +147,8 @@ sudah dipakai berulang, jadi angka ini bukan validasi independen.
 
 Prediksi maju untuk origin 28 September–16 November 2026 kami bekukan dan commit ke git sebelum targetnya teramati. Putaran
 interim pertama (29 November 2026, satu origin per horizon) tidak menemukan kegagalan besar. Putaran berikutnya dijadwalkan
-20 Desember 2026 dan 17 Januari 2027. Hasil interim tidak masuk `results/`, aplikasi, maupun makalah; rinciannya di
-[docs/audit/20261127_prospective_validation/FORWARD_VALIDATION_RESULTS.md](docs/audit/20261127_prospective_validation/FORWARD_VALIDATION_RESULTS.md).
+20 Desember 2026 dan 17 Januari 2027. Hasil interim tidak masuk `results/`, aplikasi, maupun makalah; rinciannya,
+beserta skrip pemeriksa integritasnya, ada di folder `docs/audit/20261127_prospective_validation/` pada riwayat git proyek (commit `6668b0c`).
 
 ## 3. Latar belakang dan kebaruan
 
@@ -183,7 +183,7 @@ tepat waktu pada informasi pasar.
 Kami membedakan tiga tingkat manfaat. Manfaat potensial, yaitu kerangka yang masuk akal bagi TPID, sudah ditunjukkan. Manfaat
 operasional didukung bukti awal: aplikasi berjalan daring dan fungsinya diuji otomatis. Manfaat terverifikasi belum ada karena
 kebutuhan pengguna (ambang kenaikan yang penting, kapasitas pemantauan, toleransi alarm palsu) belum divalidasi bersama TPID.
-Panduan wawancaranya ada di [docs/PANDUAN_WAWANCARA_TPID.md](docs/PANDUAN_WAWANCARA_TPID.md).
+Panduan wawancaranya ada di riwayat git proyek (commit `6668b0c`).
 
 ### 3.3 Posisi dan kebaruan
 
@@ -211,7 +211,7 @@ perumusan masalah dan integrasi, bukan algoritma baru.
 | RQ4  | Karakteristik terukur apa yang berasosiasi dengan perbedaan respons?                                                                           | 3     |
 | RQ5  | Apakah fitur kurs dan harga dunia memperbaiki prediksi perubahan harga 4 dan 8 minggu out-of-sample?                                           | 4     |
 
-Rincian hipotesis yang kami bekukan di G6 ada di [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md). Kolom terakhir adalah
+Tabel berikut merangkum hipotesis yang kami bekukan di G6. Kolom terakhir adalah
 keputusannya.
 
 | Kode   | Hipotesis                                                                                                            | Uji                                                                       | Jenis                                                                           | Keputusan |
@@ -245,7 +245,7 @@ analisis utama. MDE asimetri memenuhi syarat konfirmatori hanya untuk beras (0,4
 
 Sumber opsional untuk eksplorasi Task 4 (harga grosir, produsen, dan 110 kota PIHPS; cuaca NASA POWER; stok jagung SIJAGUNG;
 Comtrade 2023 untuk QA konkordansi) terdaftar di [configs/sources.yaml](configs/sources.yaml) tetapi tidak dipakai analisis
-praregistrasi. Format, keanehan, dan asal setiap file ada di [docs/DATASETS.md](docs/DATASETS.md).
+praregistrasi.
 
 ### 5.2 Komoditas dan varian representatif
 
@@ -274,8 +274,8 @@ Dibanding mengunduh PIHPS dan JISDOR sendiri, dataset ini menambahkan seri mingg
 pengelompokan varian yang ditaruh PIHPS di akhir berkas), status pengamatan per sel, harga dunia dalam rupiah dengan tanggal
 ketersediaan, episode depresiasi, riwayat HET/HAP bertanggal dengan status verifikasi, serta kontrak kolom dan checksum sha256.
 Separuh sel (49,2%) berupa rangkaian harga identik, terutama pada komoditas yang diatur (beras 92%, daging sapi 90%, minyak goreng
-87%, gula 85%). Isi, praproses, hak, dan keterbatasan dataset ini dirangkum dalam format *datasheet* di
-[docs/DATASHEET.md](docs/DATASHEET.md).
+87%, gula 85%). Isi, praproses, hak, dan keterbatasan dataset ini dirangkum di bagian Dataset turunan
+[results/findings.md](results/findings.md).
 
 ## 6. Alur sistem
 
@@ -326,9 +326,9 @@ flowchart LR
 ```
 
 Setiap kotak menulis artefak dengan kontrak kolom tetap; ada 42 artefak, dan kontraknya di
-[src/utils/artifacts.py](src/utils/artifacts.py) dengan salinan tabel di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Setiap tahap
+[src/utils/artifacts.py](src/utils/artifacts.py). Setiap tahap
 punya satu modul `kagami.pipelines.<tahap>`, satu perintah CLI, dan satu notebook. Setiap eksekusi tercatat di `logs/` bersama
-sidik jari sha256 masukan dan keluarannya ([docs/TRACKING.md](docs/TRACKING.md)). Aplikasi hanya membaca artefak dan tidak
+sidik jari sha256 masukan dan keluarannya ([src/tracking/](src/tracking/)). Aplikasi hanya membaca artefak dan tidak
 menjalankan estimasi apa pun.
 
 Kode tersusun berlapis: `utils`, `stats` (mesin statistik numpy/scipy yang kami tulis sendiri), `data`, `features`, `models`,
@@ -337,8 +337,8 @@ ambang, horizon, jumlah replikasi, dan tanggal, tersimpan di [configs/params.yam
 
 ## 7. Metode
 
-Notasi: komoditas $i$, provinsi $r$, minggu ISO $t$, horizon $h = 0,\dots,12$. Semua harga memakai log natural. Rumus lengkap
-dan detail implementasi ada di [docs/METHODS.md](docs/METHODS.md).
+Notasi: komoditas $i$, provinsi $r$, minggu ISO $t$, horizon $h = 0,\dots,12$. Semua harga memakai log natural. Detail
+implementasi ada di docstring modul `src/`.
 
 ### 7.1 Tahap 0: panel, penggerak, dan daya deteksi
 
@@ -540,7 +540,7 @@ terdeteksi".
 Untuk menjawab pertanyaan pemandu lebih langsung, kami memecah variasi respons provinsi menjadi komponen komoditas, komponen
 provinsi yang sama untuk semua komoditas, dan interaksi komoditas × provinsi. Komponen diestimasi dengan REML model acak bersilang
 berbobot presisi (varians derau tiap sel dari sebaran plasebonya), lalu setiap komponen dibandingkan dengan nilainya pada 199
-replikasi plasebo. Spesifikasinya dibekukan sebelum dijalankan ([protokol](docs/audit/20261129_perbaikan_metode/PROTOKOL.md)).
+replikasi plasebo. Spesifikasinya dibekukan sebelum dijalankan (protokol di riwayat git proyek (commit `6668b0c`)).
 
 ### 7.4 Task 3: asimetri dan karakteristik yang berasosiasi
 
@@ -626,7 +626,7 @@ dengan metode Holm. Kami selalu melaporkan jumlah origin dan jumlah origin yang 
 Eksplorasi sesudah praregistrasi memakai rolling-origin dan baris uji yang sama: klasifier arah HistGradientBoosting (C1 tanpa
 kurs, C2 dengan kurs, C1-tuned dengan fitur dinamika harga dan hyperparameter yang dipilih hanya pada origin dengan target sampai
 2023), PatchTST, TSMixer, dan TimesFM 3.0 tanpa pelatihan. Alur eksperimennya (kartu 8 komponen, layar Data Understanding sebelum
-modeling) ada di [docs/EKSPERIMEN.md](docs/EKSPERIMEN.md).
+modeling) tercatat di riwayat git proyek (commit `6668b0c`).
 
 ### 7.6 Robustness dan validasi
 
@@ -768,7 +768,7 @@ python -m kagami robustness
 
 Task 1 paling lama: sekitar 7 detik per replikasi bootstrap atau plasebo, atau 1,5–2 jam di laptop untuk B = R = 499. Run penuh
 semua tahap sekitar 1,9 jam. Task 2 dan Task 4 juga berat. Jika ingin, Anda bisa menjalankan pipeline yang sama lewat notebook di
-[notebooks/](notebooks/) di Kaggle atau Colab; langkahnya ada di [docs/NOTEBOOKS.md](docs/NOTEBOOKS.md).
+[notebooks/](notebooks/) di Kaggle atau Colab; langkahnya ada di sel markdown setiap notebook.
 
 Tingkat C memerlukan data mentah yang tidak boleh kami redistribusikan (lihat bagian 14). Perintah `python -m kagami download`
 mengunduh sumber yang tersedia daring dan menampilkan instruksi untuk sumber manual. Anda dapat mencocokkan keaslian file dengan
@@ -778,7 +778,7 @@ mengunduh sumber yang tersedia daring dan menampilkan instruksi untuk sumber man
 
 Kepekaan metode sesudah praregistrasi (artefak resmi tidak berubah): dekomposisi varians berbobot presisi dan kepekaan
 normalisasi × linkage clustering, lalu kepekaan panjang blok bootstrap. Keduanya sekitar 5 menit dengan 12 inti; laporannya di
-[docs/audit/20261129_perbaikan_metode/RESULTS.md](docs/audit/20261129_perbaikan_metode/RESULTS.md).
+riwayat git proyek (commit `6668b0c`).
 
 ```powershell
 python -m kagami task2 --extras
@@ -789,7 +789,7 @@ python -m kagami task1 --blocks
 ```
 
 Klasifier arah perubahan harga dengan rolling-origin yang sama dengan Task 4: C1 dan C2, lalu versi tuned C1t dan C2t
-(laporan [docs/audit/20261124_task4_optimasi_arah.md](docs/audit/20261124_task4_optimasi_arah.md)).
+(laporan di riwayat git proyek (commit `6668b0c`)).
 
 ```powershell
 python -m kagami task4 --direction
@@ -843,7 +843,6 @@ data mentah tidak ada. Seluruh suite memakan sekitar 8–9 menit bila data menta
 ```
 datmin/
 ├── README.md            dokumen ini
-├── CLAUDE.md            buku pegangan operasional untuk sesi agent (status, aturan, inventaris fungsi)
 ├── pyproject.toml       dependensi dan paket `kagami` (isi paket ada di folder src/)
 ├── configs/             params.yaml (semua angka analisis, beku sejak G6), commodities.yaml, sources.yaml, runtime.yaml
 ├── data/
@@ -856,9 +855,8 @@ datmin/
 ├── notebooks/           00_stage0_data sampai 05_robustness (satu per tahap; lokal, Kaggle, Colab)
 ├── app/                 aplikasi Streamlit (9 halaman hasil + 2 lampiran; Riwayat eksekusi hanya dengan KAGAMI_DEV=1)
 ├── tests/               tes pytest
-└── docs/                metode, dataset, datasheet, arsitektur, praregistrasi, keputusan, isu terbuka, rencana kerja
-    ├── paper/           sumber LaTeX makalah, skrip gambar dari artefak, verifikasi rujukan, naskah video
-    └── audit/           laporan audit, eksperimen, dan validasi prospektif bertanggal yang dirujuk results/findings.md
+└── docs/                juknis & proposal (spec/), inventaris dataset (arsip/), registri eksperimen Task 4
+    └── paper/           makalah PDF, skrip gambar dari artefak, verifikasi rujukan, naskah video
 ```
 
 ## 13. Batasan dan cara menulis hasil
@@ -901,7 +899,7 @@ Pink Sheet (Bank Dunia) dan FAOSTAT berlisensi CC BY 4.0, NASA POWER terbuka den
 FRED. Tabel buatan tim di `data/reference/` (termasuk tata letak heksagon `province_hex.csv`) kami rilis dengan lisensi CC BY 4.0,
 kecuali geometri peta `data/reference/indonesia_provinces.geojson`: © OpenStreetMap contributors, ODbL 1.0, via geoBoundaries
 (disederhanakan tim). Bobot TimesFM 3.0 tidak ikut paket dan berlisensi non-komersial. Rincian per sumber ada di
-[docs/DATASETS.md](docs/DATASETS.md).
+[configs/sources.yaml](configs/sources.yaml).
 
 ## 15. Dokumentasi lanjutan
 
@@ -911,18 +909,3 @@ kecuali geometri peta `data/reference/indonesia_provinces.geojson`: © OpenStree
 | [docs/paper/README.md](docs/paper/README.md)         | Sumber makalah, skrip gambar, dan cara membangunnya ulang |
 | [docs/paper/RUJUKAN.md](docs/paper/RUJUKAN.md)       | Verifikasi setiap rujukan makalah                  |
 | [docs/paper/NASKAH_VIDEO.md](docs/paper/NASKAH_VIDEO.md) | Naskah video demo                              |
-| [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) | Ringkasan desain penelitian                        |
-| [docs/METHODS.md](docs/METHODS.md)                   | Spesifikasi metode dan rumus lengkap               |
-| [docs/DATASETS.md](docs/DATASETS.md)                 | Sumber data, format, keanehan, hak data            |
-| [docs/DATASHEET.md](docs/DATASHEET.md)               | Datasheet dataset turunan (isi, praproses, hak)    |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)         | Arsitektur kode, kontrak artefak, cara menjalankan |
-| [docs/TRACKING.md](docs/TRACKING.md)                 | Log eksekusi dan evaluasi, lineage sha256          |
-| [docs/EKSPERIMEN.md](docs/EKSPERIMEN.md)             | Alur eksperimen eksploratif Task 4 (CRISP-DM, kartu, aturan evaluasi) |
-| [docs/NOTEBOOKS.md](docs/NOTEBOOKS.md)               | Menjalankan tahap berat di Kaggle atau Colab       |
-| [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md)   | Hipotesis dan aturan keputusan yang dibekukan      |
-| [docs/DECISIONS.md](docs/DECISIONS.md)               | Log keputusan dan deviasi praregistrasi            |
-| [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md)           | Isu terbuka dan risiko                             |
-| [docs/PANDUAN_WAWANCARA_TPID.md](docs/PANDUAN_WAWANCARA_TPID.md) | Panduan validasi kebutuhan pengguna TPID |
-| [docs/WORKPLAN.md](docs/WORKPLAN.md)                 | Rencana kerja dan status                           |
-| [docs/PEMBAGIAN_TUGAS.md](docs/PEMBAGIAN_TUGAS.md)   | Pembagian tugas tim                                |
-| [docs/HANDOFF.md](docs/HANDOFF.md)                   | Format serah-terima antar anggota                  |

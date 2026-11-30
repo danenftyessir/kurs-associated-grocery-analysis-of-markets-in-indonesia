@@ -1,4 +1,4 @@
-"""Robustness Tier 1/2 dan validasi V2-V4 (WP-28, WP-29, WP-30). docs/METHODS.md §M5.
+"""Robustness Tier 1/2 dan validasi V2-V4 (WP-28, WP-29, WP-30).
 
 Tier 1 TIDAK BOLEH dipotong (D-014). Semua keluaran -> artefak 'robustness'.
 """

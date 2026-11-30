@@ -1,6 +1,6 @@
 # Registry sumber data mentah. `path` relatif terhadap Config.raw_dir (lokal: data/raw/).
 # Dipakai oleh: snapshot (checksum), download (Tingkat C),
-# loaders (path), dan docs/DATASETS.md. Path relatif terhadap root project.
+# dan loaders (path). Path relatif terhadap root project.
 # redistribute: boleh ikut zip juri? (false = hanya skrip unduh + checksum)
 # availability: aturan as-of untuk Task 4 (lihat kagami.task4.features.as_of_join)
 
@@ -36,7 +36,7 @@ pihps_wholesale:
   retrieval: manual
   url: https://www.bi.go.id/hargapangan/TabelHarga/PedagangBesarDaerah
   availability: same_day
-  optional: true     # pilot; format zip sama dengan pihps (price_type_id=3), skrip docs/audit/20261125_pilot_grosir/scripts/fetch_pihps.py
+  optional: true     # pilot; format zip sama dengan pihps (price_type_id=3), skrip fetch_pihps.py di riwayat git (commit 6668b0c)
 
 pihps_producer:
   path: bi_pihps/pihps_produsen_harian_2018-2026_retrieved_2026-11-25.zip
@@ -48,7 +48,7 @@ pihps_producer:
   retrieval: manual
   url: https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetGridDataDaerah?price_type_id=4
   availability: same_day
-  optional: true     # pilot; format zip sama dengan pihps (price_type_id=4), skrip docs/audit/20261125_pilot_grosir/scripts/fetch_pihps.py
+  optional: true     # pilot; format zip sama dengan pihps (price_type_id=4), skrip fetch_pihps.py di riwayat git (commit 6668b0c)
 
 ditjenpkh_sijagung:
   path: ditjenpkh_pakan
@@ -61,7 +61,7 @@ ditjenpkh_sijagung:
   retrieval: manual
   url: https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-stok
   availability: lag_days_90
-  optional: true     # skrip docs/audit/20261126_sumber_baru/scripts/fetch_pakan.py, MANIFEST.csv (url, sha256); SPORA export gagal (HTTP 500)
+  optional: true     # skrip fetch_pakan.py di riwayat git (commit 6668b0c), MANIFEST.csv (url, sha256); SPORA export gagal (HTTP 500)
 
 pihps_city:
   path: bi_pihps/pihps_kota_harian_2017-2026_retrieved_2026-11-26.zip
@@ -73,7 +73,7 @@ pihps_city:
   retrieval: manual
   url: https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetGridDataDaerah?price_type_id=1
   availability: same_day
-  optional: true     # pilot; skrip docs/audit/20261126_nasional_lokal/scripts/fetch_kota.py (per kota per bulan), MANIFEST.csv di zip
+  optional: true     # pilot; skrip fetch_kota.py di riwayat git (commit 6668b0c) (per kota per bulan), MANIFEST.csv di zip
 
 nasa_power:
   path: nasa_power
@@ -86,7 +86,7 @@ nasa_power:
   retrieval: manual
   url: https://power.larc.nasa.gov/api/temporal/daily/point
   availability: lag_days_7
-  optional: true     # pilot; skrip docs/audit/20261126_pilot_cuaca_impor/scripts/fetch_power.py, MANIFEST.csv (url, sha256)
+  optional: true     # pilot; skrip fetch_power.py di riwayat git (commit 6668b0c), MANIFEST.csv (url, sha256)
 
 
 pinksheet:

@@ -1,4 +1,4 @@
-"""Uji pemulihan struktur tertanam (WP-21) -- batas deteksi struktur regional. docs/METHODS.md §M2 langkah 5."""
+"""Uji pemulihan struktur tertanam (WP-21) -- batas deteksi struktur regional."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from kagami.features.clustering import feature_columns
 from kagami.stats.meta import dersimonian_laird, eb_shrink
 from kagami.utils.config import Config
 
-K_TRUE = (2, 3)              # jumlah kelompok buatan (proposal §5.3 langkah 5, WORKPLAN WP-21)
+K_TRUE = (2, 3)              # jumlah kelompok buatan (proposal §5.3 langkah 5, WP-21)
 RECOVERY_ARI = 0.8           # ambang ARI "ditemukan kembali" (METHODS §M2 langkah 5)
-DETECTION_RATE = 0.8         # recovery_rate minimum untuk "batas deteksi" (WORKPLAN WP-21)
+DETECTION_RATE = 0.8         # recovery_rate minimum untuk "batas deteksi" (WP-21)
 PLANTED_COLUMNS = ["delta", "k_true", "recovery_rate", "ari_mean"]
 _SEED_OFFSET = 2101          # rng = default_rng(seed + 2101)
 _DRIVER = {"R": "e", "W": "w"}

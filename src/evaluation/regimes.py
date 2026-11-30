@@ -1,4 +1,4 @@
-"""E2 (eksploratif): profil respons per rezim HET/HAP (PREREGISTRATION §2, D-124). docs/METHODS.md §M3.
+"""E2 (eksploratif): profil respons per rezim HET/HAP (PREREGISTRATION §2, D-124).
 
 Rezim = selang di antara tanggal penetapan/perubahan harga acuan konsumen (HET, HAP, HAP konsumen) yang terverifikasi
 untuk satu komoditas. Per rezim, LP nasional (spesifikasi utama) diestimasi ulang hanya pada observasi yang seluruh
@@ -24,7 +24,7 @@ REGIME_COLUMNS = ["commodity", "regime_id", "regime_start", "regime_end", "drive
                   "ci_low", "ci_high", "n_weeks"]
 _EXTRA = ["label", "se", "n_obs", "baseline_estimate", "baseline_in_ci", "crit", "p_placebo", "q_fdr", "n_placebo"]
 _KEY = ["commodity", "regime_id", "driver", "horizon"]
-_PLACEBO_OFFSET = 2401      # rng = default_rng(seed + 2401): pergeseran plasebo E2 (CLAUDE.md §15)
+_PLACEBO_OFFSET = 2401      # rng = default_rng(seed + 2401): pergeseran plasebo E2 (offset unik per fungsi)
 _Z = 1.96
 
 

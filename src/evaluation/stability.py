@@ -1,4 +1,4 @@
-"""Stabilitas klaster: K-Means ARI, ko-asignasi bootstrap, Jaccard per klaster (WP-20). docs/METHODS.md §M2.4."""
+"""Stabilitas klaster: K-Means ARI, ko-asignasi bootstrap, Jaccard per klaster (WP-20)."""
 
 from __future__ import annotations
 

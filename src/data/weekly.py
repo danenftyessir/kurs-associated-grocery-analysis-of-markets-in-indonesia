@@ -1,4 +1,4 @@
-"""Agregasi mingguan PIHPS + kode status + kelayakan seri (WP-03, WP-04). Spesifikasi: docs/METHODS.md §M0."""
+"""Agregasi mingguan PIHPS + kode status + kelayakan seri (WP-03, WP-04)."""
 
 from __future__ import annotations
 
