@@ -581,8 +581,7 @@ def b4_pengujian(junit: Path | None) -> None:
          "12 halaman tanpa exception (artefak ada/hilang), angka app = findings, istilah"),
         ("Reproduksi & paket", ["test_package", "test_runtime", "test_notebooks", "test_drive", "test_tracking"],
          "zip juri tanpa data tanpa hak, lokal/Kaggle/Colab, log & lineage sha256"),
-        ("Dokumen & integritas", ["test_docs_sync", "test_claude_md", "test_handoff", "test_wiring", "test_paper"],
-         "dokumen tidak basi, semua modul terpakai, makalah = findings"),
+        ("Integritas kode", ["test_wiring"], "semua modul terpakai, setiap artefak punya produsen"),
     ]
     stats: dict[str, dict] = {}
     run_note = "Hitungan dari pengumpulan pytest."

@@ -1,4 +1,4 @@
-"""Setiap loader berjalan pada snapshot mentah dan menghasilkan kolom yang didokumentasikan (docs/DATASETS.md)."""
+"""Setiap loader berjalan pada snapshot mentah dan menghasilkan kolom yang didokumentasikan di docstring loader."""
 
 import pytest
 

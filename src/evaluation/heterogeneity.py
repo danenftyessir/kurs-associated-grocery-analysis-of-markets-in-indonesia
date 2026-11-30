@@ -1,4 +1,4 @@
-"""Dekomposisi heterogenitas vs plasebo (WP-18) -- gerbang G-het. docs/METHODS.md §M2.1."""
+"""Dekomposisi heterogenitas vs plasebo (WP-18) -- gerbang G-het."""
 
 from __future__ import annotations
 

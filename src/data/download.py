@@ -57,7 +57,7 @@ def resolve_url(src: dict) -> str:
 def download(cfg: Config, key: str) -> Path | None:
     src = cfg.sources[key]
     if src["retrieval"] != "http":
-        print(f"[download] {key}: unduh manual dari {src['url'] or '(lihat docs/DATASETS.md)'} "
+        print(f"[download] {key}: unduh manual dari {src['url'] or '(lihat configs/sources.yaml)'} "
               f"-> simpan sebagai snapshot baru di {(cfg.raw_dir / src['path']).parent}/ lalu jalankan `snapshot`.")
         return None
     dest_dir = cfg.out_dir / "data" / "raw" / "_redownload" / key
@@ -80,7 +80,7 @@ def _compare(cfg: Config, key: str, new_file: Path) -> None:
     old = prev.loc[prev["source"] == key, "sha256"]
     new = sha256_file(new_file)
     same = (not old.empty) and new == old.iloc[0]
-    print(f"[download] {key}: {'IDENTIK' if same else 'BERBEDA (revisi sumber? catat di docs/DATASETS.md)'} "
+    print(f"[download] {key}: {'IDENTIK' if same else 'BERBEDA (revisi sumber?)'} "
           f"sha256={new[:12]}...")
 
 

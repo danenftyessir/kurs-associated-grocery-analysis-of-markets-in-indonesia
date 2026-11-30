@@ -1,4 +1,4 @@
-"""Metrik, uji Diebold-Mariano, ablation (WP-27). docs/METHODS.md §M4.
+"""Metrik, uji Diebold-Mariano, ablation (WP-27).
 
 Kontrak masukan (WP-26, `data/interim/forecast_preds.parquet`): origin, horizon, model, province_id ATAU region, commodity,
 y_true, y_pred, large_move. Model = MODELS (M0..M3) + ABLATION_MODEL (M2 tanpa kelompok fitur 'fx').

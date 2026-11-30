@@ -3,7 +3,7 @@
 Setiap artefak punya: path, tahap produsen, WP, kolom wajib, dan flag ``ship``
 (ikut zip juri atau tidak; mengikuti hak redistribusi, proposal §7.2).
 Pipeline menulis lewat ``kagami.utils.io.write_artifact`` (validasi kolom), aplikasi Streamlit
-membaca lewat ``kagami.utils.io.read_artifact``. Ubah kontrak di sini DAN di docs/ARCHITECTURE.md.
+membaca lewat ``kagami.utils.io.read_artifact``. Ubah kontrak di sini.
 """
 
 from __future__ import annotations

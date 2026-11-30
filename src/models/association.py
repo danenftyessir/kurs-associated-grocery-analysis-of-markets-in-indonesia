@@ -1,4 +1,4 @@
-"""Task 3 -- asosiasi profil respons dengan eksposur & karakteristik provinsi. docs/METHODS.md §M3.
+"""Task 3 -- asosiasi profil respons dengan eksposur & karakteristik provinsi.
 
 (3a) kendall_exact, level komoditas N = 10 (WP-22); (3b) meta_regression, level provinsi (WP-23);
 (3c) fe_interaction, robustness efek tetap komoditas x minggu (WP-24).

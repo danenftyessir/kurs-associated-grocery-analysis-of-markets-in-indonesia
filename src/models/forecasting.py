@@ -1,4 +1,4 @@
-"""Model M0-M3 (WP-26). docs/METHODS.md §M4."""
+"""Model M0-M3 (WP-26)."""
 
 from __future__ import annotations
 

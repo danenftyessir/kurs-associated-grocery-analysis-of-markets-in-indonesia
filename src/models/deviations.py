@@ -1,4 +1,4 @@
-"""Deviasi provinsi & wilayah dari respons nasional (WP-15). docs/METHODS.md §M1c."""
+"""Deviasi provinsi & wilayah dari respons nasional (WP-15)."""
 
 from __future__ import annotations
 

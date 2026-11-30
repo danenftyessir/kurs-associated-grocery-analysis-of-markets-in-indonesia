@@ -2,7 +2,7 @@
 
 Loader TIDAK membuang data dan TIDAK mengubah satuan; hanya parsing format.
 Semua pembersihan/agregasi ada di weekly.py, drivers.py, reference.py.
-Kolom keluaran setiap loader didokumentasikan di docs/DATASETS.md.
+Kolom keluaran setiap loader didokumentasikan di docstring fungsinya.
 """
 
 from __future__ import annotations

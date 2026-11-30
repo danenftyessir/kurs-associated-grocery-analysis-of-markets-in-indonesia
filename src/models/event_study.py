@@ -1,4 +1,4 @@
-"""Event study per episode depresiasi (WP-14). docs/METHODS.md §M1.3."""
+"""Event study per episode depresiasi (WP-14)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pandas as pd
 from kagami.utils.config import Config
 from kagami.stats.resampling import placebo_windows
 
-_RNG_OFFSET = 1401   # offset RNG khusus placebo_bands (CLAUDE.md §15)
+_RNG_OFFSET = 1401   # offset RNG khusus placebo_bands (offset unik per fungsi)
 _EXCLUDE_WEEKS = 12  # minggu di sekitar episode yang tidak boleh jadi awal plasebo (METHODS §M1.3)
 
 

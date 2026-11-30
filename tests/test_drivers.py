@@ -160,7 +160,7 @@ def test_episodes_real_data(cfg):
     drv = build_national_drivers(cfg, load_jisdor(cfg), load_fred(cfg, "brent"), load_fred(cfg, "dollar_index"))
     eps = find_episodes(cfg, drv)
     years = set(eps["start_week"].dt.year)
-    assert {2018, 2020, 2022, 2024, 2026} <= years                   # WORKPLAN WP-06
+    assert {2018, 2020, 2022, 2024, 2026} <= years                   # WP-06
     assert (eps["cum_dlog_e"] >= cfg.params["episodes"]["cum_depreciation"]).all()
     t = fx_variation_table(cfg, mark_episode_weeks(drv, eps)).set_index("period")
     assert t.loc["total", "n_dep_weeks"] == 259 and t.loc["total", "n_app_weeks"] == 200

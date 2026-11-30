@@ -136,7 +136,11 @@ def fig_respons() -> None:
 
 def fig_batas() -> None:
     """Gambar 4: perubahan harga nasional 8 minggu untuk rupiah melemah 5% (PT(8) resmi), dalam % dan batas atas Rp."""
-    b = pd.read_csv(ROOT / "docs" / "audit" / "20261127_redflag_juri" / "hasil" / "batas_rupiah.csv")
+    src = ROOT / "docs" / "audit" / "20261127_redflag_juri" / "hasil" / "batas_rupiah.csv"
+    if not src.exists():   # laporan audit dihapus dari repo; berkasnya ada di riwayat git (commit 6668b0c)
+        print(f"[paper] lewati batas_rupiah: {src.relative_to(ROOT).as_posix()} tidak ada")
+        return
+    b = pd.read_csv(src)
     b = b[(b["scenario"] == "rupiah melemah 5%") & (b["horizon"] == 8)].set_index("commodity")
     order = ["beras", "daging_sapi", "daging_ayam", "minyak_goreng", "telur_ayam", "gula_pasir", "bawang_putih",
              "bawang_merah", "cabai_merah", "cabai_rawit"]

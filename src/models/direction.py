@@ -14,7 +14,7 @@ Keluaran = probabilitas naik (`p_up`).
 
 Varian tuned (D-145, juga eksploratif): C1t = C1 + fitur dinamika harga (`features.price_dynamics`, kelompok terpilih) dengan
 hyperparameter HGB dari Optuna pada origin pengembangan (target ≤ 2023); C2t = C1t + fx (ablation kurs). Konstanta TUNED_HGB
-dibekukan dari eksperimen itu (bukan `params.yaml`, yang beku sejak G6); laporan `docs/audit/20261124_task4_optimasi_arah.md`.
+dibekukan dari eksperimen itu (bukan `params.yaml`, yang beku sejak G6); laporan eksperimen di riwayat git (commit 6668b0c).
 """
 
 from __future__ import annotations

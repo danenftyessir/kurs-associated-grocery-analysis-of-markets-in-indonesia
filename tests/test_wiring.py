@@ -1,4 +1,4 @@
-"""Penjaga skeleton: semua modul terpakai, setiap stub & artefak menunjuk WP yang ada, setiap artefak punya produsen."""
+"""Penjaga skeleton: semua modul terpakai, tidak ada stub tersisa, setiap artefak punya produsen."""
 
 import ast
 import importlib
@@ -16,8 +16,6 @@ from kagami.utils.artifacts import ARTIFACTS
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-WORKPLAN = (ROOT / "docs" / "WORKPLAN.md").read_text(encoding="utf-8")
-WP_IN_PLAN = set(re.findall(r"^#{2,4} (WP-\d{2})\b", WORKPLAN, flags=re.M))
 
 
 def _all_modules() -> set[str]:
@@ -57,28 +55,18 @@ def test_every_viz_function_used():
     assert not unused, f"Fungsi viz tidak dipakai app/notebook: {unused}"
 
 
-def test_todo_ids_exist_in_workplan():
-    ids = set()
-    for f in SRC.rglob("*.py"):
-        ids |= set(re.findall(r'todo\("(WP-\d{2})"\)', f.read_text(encoding="utf-8")))
-    missing = ids - WP_IN_PLAN
-    assert not missing, f"todo() menunjuk WP yang tidak ada di WORKPLAN.md: {sorted(missing)}"
+def test_no_stub_left():
+    """Semua paket kerja sudah diimplementasikan: tidak ada pemanggilan todo() di src/."""
+    stubs = [f.name for f in SRC.rglob("*.py") if re.search(r'todo\("WP-\d{2}"\)', f.read_text(encoding="utf-8"))]
+    assert not stubs, stubs
 
 
-def test_artifact_wps_exist_in_workplan():
-    missing = {a.wp for a in ARTIFACTS.values()} - WP_IN_PLAN
-    assert not missing, sorted(missing)
-
-
-def test_every_artifact_has_producer_and_is_documented():
+def test_every_artifact_has_producer():
     code = "\n".join(f.read_text(encoding="utf-8") for f in SRC.rglob("*.py"))
-    arch = (ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
     for name, art in ARTIFACTS.items():
         if art.stage == "report":   # ditulis manual/agent (WP-33), bukan pipeline
             continue
         assert re.search(rf'write_artifact\(cfg, "{name}"', code), f"{name} tidak pernah ditulis"
-    for name in ARTIFACTS:
-        assert f"`{name}`" in arch, f"{name} tidak didokumentasikan di ARCHITECTURE.md"
 
 
 def test_app_pages_present_and_import_common():

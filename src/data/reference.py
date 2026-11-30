@@ -1,6 +1,6 @@
 """Tabel buatan tim (WP-07): concordance, exposure, regulation, province_features.
 
-Semua tabel ini CC BY 4.0 dan ikut zip juri. Spesifikasi: docs/METHODS.md §M0, docs/DATASETS.md.
+Semua tabel ini CC BY 4.0 dan ikut zip juri.
 Input manual (penduduk, n_kota, gkg_beras) boleh belum ada: kolom terkait NaN + pesan `[reference]`.
 """
 

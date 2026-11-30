@@ -88,7 +88,7 @@ Hasil nol tetap berguna bila diterjemahkan ke batas atas dalam Rupiah. Tabel ber
 | Cabai rawit (kg) | 89.660 | +2,84% (−18,44..+16,09%) | +2.545 (−16.532..+14.424) | tidak |
 
 Angka ini skenario bersyarat dari pola historis, bukan ramalan. Rumusnya: perubahan = $\exp(PT(8) \cdot \ln 1{,}05) - 1$.
-Sumber: `profiles` dan `panel_weekly`. Perhitungannya, termasuk untuk h = 4, ada di `docs/audit/20261127_redflag_juri/`.
+Sumber: `profiles` dan `panel_weekly`. Perhitungannya, termasuk untuk h = 4, ada di folder `docs/audit/20261127_redflag_juri/` pada riwayat git proyek (commit `6668b0c`).
 
 ### Cara memakai tabel ini
 
@@ -358,7 +358,7 @@ komoditas lain 199. Keluarga BH dinilai pada 199 replikasi yang memuat ke-48 sel
 | Terkalibrasi plasebo | 4,4% (maks 4,8%) | 0,5% | 7 | 4 |
 | Resmi praregistrasi | tidak dapat diuji (butuh bootstrap per replikasi) | – | 3 | – |
 
-Sumber: `placebo_stats`, `profiles`, `national_calibrated`, dan `docs/audit/20261127_redflag_juri/`.
+Sumber: `placebo_stats`, `profiles`, `national_calibrated`, dan analisis red flag di riwayat git proyek (commit `6668b0c`).
 
 Kalibrasi tidak memilih metode yang paling banyak memberi hasil signifikan. Ambangnya lebih ketat daripada 1,96 pada 41 dari 48
 sel (median crit 2,28, maksimum 2,74), dan ukurannya di bawah null tidak melebihi 5% (4,4%). Di bawah null kami mengharapkan
@@ -436,8 +436,8 @@ prediksi untuk minggu yang belum terjadi. Kami sudah membekukan prediksi berikut
 
 ### Cara memeriksa
 
-Pemeriksaan ini membutuhkan clone repository git proyek, karena zip juri tidak memuat riwayat git maupun folder `docs/audit/`.
-Perintah `python -X utf8 docs/audit/20261127_prospective_validation/scripts/integrity_check.py` memeriksa bahwa sha256 setiap
+Pemeriksaan ini membutuhkan clone repository git proyek yang di-checkout ke commit `6668b0c`, karena folder `docs/audit/` sudah
+dihapus dari versi terbaru dan zip juri tidak memuat riwayat git. Perintah `python -X utf8 docs/audit/20261127_prospective_validation/scripts/integrity_check.py` memeriksa bahwa sha256 setiap
 berkas prediksi dan evaluator sama dengan manifest dan dengan commit sebelum target ada. Perintah ini keluar dengan kode 0 bila
 semua utuh. Hasil terakhir pada 2026-11-27 18.20 WIB: semua pemeriksaan wajib lolos.
 
@@ -465,7 +465,7 @@ Kontribusi data proyek ini adalah panel turunan yang terintegrasi dan terdokumen
 - tabel buatan tim: konkordansi PIHPS–HS–Pink Sheet–FAOSTAT, rasio impor per komoditas, riwayat HET/HAP bertanggal dan berstatus
   verifikasi, serta fitur provinsi (keterpencilan, kecukupan beras, jumlah kota sampel).
 
-Rincian, hak redistribusi, dan keterbatasannya ada di `docs/DATASHEET.md`.
+Datasheet lengkapnya (rincian, hak redistribusi, dan keterbatasan) ada di riwayat git proyek (commit `6668b0c`).
 
 ## Keterbatasan
 
@@ -536,7 +536,7 @@ dibuat. Sesudah itu, periode uji dibuka lagi untuk lima perbandingan dan satu la
 | average precision K4 − C1-tuned | +0,045 / +0,015 | 0,045 / 1,0 |
 
 Nilai p berasal dari q BH yang dilaporkan (konservatif, p ≤ q) atau dari interval bootstrap dengan pendekatan normal. Rinciannya
-ada di `docs/audit/20261127_redflag_juri/hasil/buku_besar_test.csv`.
+ada di `docs/audit/20261127_redflag_juri/hasil/buku_besar_test.csv` pada riwayat git proyek (commit `6668b0c`).
 
 Seleksi model, fitur, hyperparameter, dan threshold selalu kami lakukan pada origin pengembangan (target ≤ 2023). Pemilihan
 keluarga fitur tetap dipengaruhi eksplorasi seluruh periode sebelumnya, jadi angka 2024+ adalah evaluasi eksploratif yang belum
@@ -692,9 +692,8 @@ data vintage tidak tersedia. Kenaikan material bersifat relatif per komoditas da
 | Task 4 | `forecast_eval` |
 | Ketahanan | `robustness` |
 
-Batas Rupiah, uji ukuran kalibrasi, dan buku besar periode uji dihitung di `docs/audit/20261127_redflag_juri/` dari artefak resmi,
+Batas Rupiah, uji ukuran kalibrasi, dan buku besar periode uji dihitung dari artefak resmi,
 tanpa menulis ke `results/`. Lampiran A memakai `forecast_preds`, `direction_preds`, `deep_preds`, dan log evaluasi Task 4 di
 `logs/evaluations/`. `direction_tuned_preds` tidak dikirim dan dapat dibangun ulang dengan
-`python -m kagami task4 --direction-tuned`. Definisi dan kriteria Lampiran A tercatat di `docs/DECISIONS.md`. Validasi prospektif
-ada di `docs/audit/20261127_prospective_validation/`. Laporan teks di `docs/audit/` ikut paket proyek. Skrip dan hasil antara
-analisis tambahan hanya ada di repository git proyek, kecuali analisis red flag yang ikut paket.
+`python -m kagami task4 --direction-tuned`. Definisi dan kriteria Lampiran A (log keputusan), skrip dan hasil analisis red flag, laporan audit, serta validasi prospektif
+(`docs/audit/`) tidak lagi ada di versi terbaru proyek. Semuanya tersimpan di riwayat git proyek (commit `6668b0c`).

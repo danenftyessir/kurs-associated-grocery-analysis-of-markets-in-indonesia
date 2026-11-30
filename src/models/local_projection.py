@@ -1,4 +1,4 @@
-"""Local projections dengan lag-augmentation (WP-13). Persamaan: docs/METHODS.md §M1."""
+"""Local projections dengan lag-augmentation (WP-13)."""
 
 from __future__ import annotations
 
